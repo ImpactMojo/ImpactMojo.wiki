@@ -12,6 +12,7 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 | [Deployment Guide](Deployment-Guide) | Netlify setup, Supabase config, environment variables |
 | [Contributing](Contributing) | How to contribute code, content, and translations |
 | [Roadmap](Roadmap) | Planned features and improvements |
+| [Changelog](Changelog) | Release history and recent updates |
 
 ## About ImpactMojo
 
