@@ -18,6 +18,8 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 
 ImpactMojo is a free learning platform providing rigorous, practical educational content on MEAL, Theory of Change, research methods, gender studies, and development economics for NGOs, impact practitioners, and students across South Asia.
 
+**Current version:** v10.0.0 (March 2026)
+
 - **Live site:** [impactmojo.in](https://www.impactmojo.in)
 - **Repository:** [github.com/Varnasr/ImpactMojo](https://github.com/Varnasr/ImpactMojo)
 - **Issues:** [Bug Tracker](https://github.com/Varnasr/ImpactMojo/issues)
@@ -34,4 +36,4 @@ python -m http.server 8000
 
 ## License
 
-All content is released under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Educational use and adaptation is encouraged with attribution.
+Dual license: **MIT** for source code, **CC BY-NC-ND 4.0** for educational content. See [LICENSE](https://github.com/Varnasr/ImpactMojo/blob/main/LICENSE).
