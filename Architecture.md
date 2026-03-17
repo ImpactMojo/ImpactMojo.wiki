@@ -107,6 +107,43 @@ professional:  [rq-builder, code-convert-pro, qual-insights, vaniscribe, devdata
 organization:  [same as professional]
 ```
 
+## MiroFish AI Agent System (Games)
+
+The 12 self-hosted economics games in `/Games/` use the MiroFish AI agent system for AI-powered opponents.
+
+```
+┌──────────────────────────────────────────────────────────┐
+│            Browser (Game HTML)                            │
+│            js/game-agents.js                             │
+│                                                          │
+│  IMGameAgents class → getDecision() → getAllDecisions()  │
+└──────────┬──────────────────────────┬────────────────────┘
+           │ Primary                  │ Fallback
+           ▼                          ▼
+┌─────────────────────────┐  ┌─────────────────────────────┐
+│  Supabase Edge Function │  │  Local Personality Engine    │
+│  game-agent/index.ts    │  │  (personality weights only)  │
+│                         │  │                              │
+│  LLM fallback chain:    │  │  cooperation_bias            │
+│  DeepSeek → Groq →      │  │  risk_tolerance              │
+│  Gemini → Together →     │  │  memory_weight               │
+│  OpenAI                  │  └─────────────────────────────┘
+└─────────────────────────┘
+```
+
+### Game Agent Secrets (Supabase)
+
+| Variable | Description |
+|----------|-------------|
+| `GROQ_API_KEY` | Groq inference (Llama 3.1 70B) |
+| `GEMINI_API_KEY` | Google Gemini Flash |
+| `DEEPSEEK_API_KEY` | DeepSeek chat model |
+
+### Agent Data
+
+- `/data/game-agents.json` — 30+ AI agent personas with personalities and backstories
+- `/js/game-agents.js` — Client library with LLM + local fallback
+
 ## File Structure
 
 See [README → Project Structure](https://github.com/Varnasr/ImpactMojo#project-structure) for the full directory layout.

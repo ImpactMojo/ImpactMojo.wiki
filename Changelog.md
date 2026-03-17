@@ -2,6 +2,30 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.2.0 — March 17, 2026
+
+### 12 Self-Hosted Economics Games
+- All 12 games now self-hosted in `/Games/` folder, replacing old Netlify-hosted apps
+- Each game is a standalone HTML file with inline CSS/JS
+
+### MiroFish AI Agent System
+- **30+ AI agent personas** — South Asian development practitioners with distinct personalities and strategies
+- **Multi-provider LLM fallback**: DeepSeek → Groq → Gemini → Together → OpenAI
+- **Supabase Edge Function** (`game-agent/index.ts`) with rate limiting and CORS
+- **Client library** (`js/game-agents.js`) with local personality engine fallback
+- **Agent data** (`data/game-agents.json`) — personality weights, backstories, strategy hints
+
+### Games Built
+- Public Good Game, Prisoners' Dilemma, Commons Crisis, Cooperation Paradox
+- Opportunity Cost, Risk & Reward Explorer, Bidding Wars, Information Asymmetry
+- Network Effects, Externality Game, The Real Middle, Econ Concepts Puzzle
+
+## v10.1.0 — March 16, 2026
+
+### Git Best Practices
+- Propagated `.gitattributes`, `.editorconfig`, hooks, templates, dependabot across all 29 repos
+- Fixed broken GitBook sidebar links (`/impactmojo/*` → `/docs/*` redirects)
+
 ## v10.0.0 — March 16, 2026
 
 ### Typography Overhaul (80 files)

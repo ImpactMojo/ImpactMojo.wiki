@@ -39,6 +39,15 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 - [ ] Live workshops integration with calendar booking
 - [ ] Impact measurement dashboard — track real-world outcomes
 
+## Completed (v10.2.0 — March 2026)
+
+- [x] **12 self-hosted economics games** in `/Games/` — replacing Netlify-hosted apps
+- [x] **MiroFish AI agent engine** — Supabase Edge Function with multi-provider LLM fallback
+- [x] **30+ AI agent personas** — South Asian practitioners across 10 games
+- [x] **Game agents client library** (`js/game-agents.js`) with local fallback
+- [x] **Git best-practice standards** across all 29 repos (hooks, templates, dependabot, CODEOWNERS)
+- [x] **GitBook sidebar links** fixed (`/impactmojo/*` → `/docs/*` redirects)
+
 ## Completed (v10.0.0 — March 2026)
 
 - [x] **Font standardization** — Amaranth (body) + Inter (headings) + JetBrains Mono (code) across 80 files ([#140](https://github.com/Varnasr/ImpactMojo/issues/140))

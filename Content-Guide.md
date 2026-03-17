@@ -62,9 +62,12 @@ Labs are HTML/JS workbenches that let practitioners apply concepts. Each lab:
 
 ## Learning Games
 
-Games are economics simulations built as single HTML pages:
+Games are economics simulations built as single HTML pages, self-hosted in `/Games/`:
 
-- **Self-contained** — each game is one HTML file
+- **Self-contained** — each game is one HTML file (only external dep: `/js/game-agents.js`)
+- **MiroFish AI agents** — 30+ AI-powered opponents with South Asian identities and distinct strategies
+- **Multi-provider LLM** — DeepSeek → Groq → Gemini → Together → OpenAI fallback chain
+- **Offline-capable** — local personality engine works without LLM access
 - **Data-driven** — real economic parameters where possible
 - **Debriefable** — designed for classroom or workshop use
 - **Mobile-friendly** — responsive layouts
@@ -80,9 +83,10 @@ Games are economics simulations built as single HTML pages:
 
 ### Adding a new game
 
-1. Create a single HTML file with the game logic
-2. Host it in the appropriate directory or as a separate Netlify site
-3. Add it to the games section in `index.html` and `catalog.html`
+1. Create a single HTML file in `/Games/` with the game logic
+2. Include `<script src="/js/game-agents.js"></script>` if using AI agents
+3. Add agent personas to `/data/game-agents.json` with personality weights
+4. Add the game to `index.html`, `catalog.html`, and `docs/content-catalog.md`
 
 ### Adding handouts
 
