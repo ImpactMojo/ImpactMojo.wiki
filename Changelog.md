@@ -2,6 +2,25 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.6.0 — March 19, 2026
+
+### Field Notes Pro & Workshop Pro
+- **Field Notes Pro** — 70 curated development economics field notes as premium tool
+- **Workshop Pro** — 7 interactive workshop templates (ToC, Logframe, Chart Selector, Stakeholder, Empathy, Policy Canvas, AI Canvas)
+- Both deployed as separate Netlify sites with server-side JWT auth-gate
+
+### Platform Updates
+- **19 interactive labs** (7 new: Design Thinking, Impact Partnerships, Resource Sustainability, Policy Advocacy, MEL Design, MEL Plan Builder, Gender Analysis)
+- **16 games** (3 new beyond economics: Climate Action, Gender Equity, Public Health)
+- **Admin tier protection** — database trigger prevents client-side downgrades
+- **Field Notes JSON editor** added to admin dashboard
+- **Removed `mobile-index.html`** — index.html is now fully responsive
+
+### Documentation
+- Updated all doc counts (labs 10→19, games 12→16, Dataverse 215→247)
+- Architecture docs updated with full tier access matrix (16 resource IDs)
+- All sitemap timestamps refreshed
+
 ## v10.2.0 — March 17, 2026
 
 ### 12 Self-Hosted Economics Games
