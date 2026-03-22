@@ -5,8 +5,7 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 ## In Progress
 
 - [ ] Professional translations of course content in Hindi, Tamil, Bengali, Marathi ([#29](https://github.com/Varnasr/ImpactMojo/issues/29))
-- [ ] Cohort-based learning with scheduled deadlines ([#144](https://github.com/Varnasr/ImpactMojo/issues/144))
-- [ ] Email notifications and streak reminders ([#145](https://github.com/Varnasr/ImpactMojo/issues/145))
+- [ ] Remaining 16 foundational course decks via Gamma API (awaiting credit replenishment)
 
 ## Planned — Q2 2026
 
@@ -38,6 +37,27 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 - [ ] Community-contributed courses — allow verified practitioners to publish
 - [ ] Live workshops integration with calendar booking
 - [ ] Impact measurement dashboard — track real-world outcomes
+
+## Completed (v10.7–v10.8 — March 2026)
+
+- [x] **BookSummaries** — 3 interactive book companions (Social Protection, Development Economics, Design Thinking) with AI Q&A via Gemini
+- [x] **101 Course Decks** — 23 of 39 foundational courses as 60-slide Gamma presentations with Indian folk art
+- [x] **Cohort-Based Learning** ([#144](https://github.com/Varnasr/ImpactMojo/issues/144)) — training cohorts with deadlines, enrollment, progress, discussion threads
+- [x] **Notification System** ([#145](https://github.com/Varnasr/ImpactMojo/issues/145)) — in-app notifications, email via Resend, streak reminders, cohort alerts, per-user preferences
+- [x] **Auth improvements** — faster session recovery, token refresh debouncing, localStorage fallback
+- [x] **Blog illustrations** — 10 napkin.ai illustrations across 5 blog posts
+- [x] **Docs consistency sweep** — fixed stale counts (labs, games, Dataverse) across all GitBook docs
+- [x] **Claude Code integration** — 6 repo-level skills, SessionStart hook, API key management
+
+## Completed (v10.6.0 — March 2026)
+
+- [x] **Gamma API integration** — 23 of 38 course decks synced as Gamma presentations
+- [x] **Field Notes Pro** — 70 curated development economics field notes (premium)
+- [x] **Workshop Pro** — 7 interactive workshop templates (premium)
+- [x] **7 new interactive labs** — Design Thinking, Impact Partnerships, Resource Sustainability, Policy Advocacy, MEL Design, MEL Plan Builder, Gender Analysis
+- [x] **19 total labs** aligned to ImpactMojo standard design
+- [x] **16 total games** (3 new social impact games)
+- [x] **Admin tier protection** — database trigger prevents client-side downgrades
 
 ## Completed (v10.2.0 — March 2026)
 

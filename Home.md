@@ -6,19 +6,31 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 
 | Page | Description |
 |------|-------------|
-| [Architecture](Architecture) | System design, JWT auth flow, tech stack decisions |
-| [Content Guide](Content-Guide) | How courses, labs, games, and resources are structured |
+| [Architecture](Architecture) | System design, JWT auth flow, Gamma API, tech stack |
+| [Content Guide](Content-Guide) | Courses, labs, games, BookSummaries, 101 Decks |
+| [Book Summaries](Book-Summaries) | Interactive book companions with AI Q&A |
+| [101 Course Decks](101-Course-Decks) | Visual Gamma presentations for foundational courses |
 | [Premium & Business Models](Premium-and-Business-Models) | Tiers, workshops, coaching, dojos |
 | [Deployment Guide](Deployment-Guide) | Netlify setup, Supabase config, environment variables |
 | [Contributing](Contributing) | How to contribute code, content, and translations |
 | [Roadmap](Roadmap) | Planned features and improvements |
 | [Changelog](Changelog) | Release history and recent updates |
 
+## What's New in v10.7 -- v10.8
+
+- **BookSummaries** — 3 interactive book companions (Handbook of Social Protection, Development Economics by Debraj Ray, Design Thinking by Andrew Pressman) with chapter navigation, AI-powered Q&A, and interactive data tools
+- **101 Course Decks** — 23 of 39 foundational courses now available as 60-slide Gamma presentations with Indian folk art illustrations (Warli, Gond, Kalamkari, Madhubani, Pattachitra, Pichwai)
+- **Cohort-Based Learning** — Organization admins can create training cohorts with deadlines, member enrollment, progress tracking, and discussion threads
+- **Notification System** — In-app notifications, email digests via Resend, streak reminders, and cohort deadline alerts with per-user preferences
+- **Auth Improvements** — Faster session recovery, improved token refresh debouncing, localStorage fallback
+- **Blog Illustrations** — All 10 blog posts now have napkin.ai illustrations
+- **Documentation Overhaul** — Stale content counts fixed across all GitBook docs
+
 ## About ImpactMojo
 
 ImpactMojo is a free learning platform providing rigorous, practical educational content on MEAL, Theory of Change, research methods, gender studies, and development economics for NGOs, impact practitioners, and students across South Asia.
 
-**Current version:** v10.6.0 (March 2026)
+**Current version:** v10.8.4 (March 2026)
 
 - **Live site:** [impactmojo.in](https://www.impactmojo.in)
 - **Repository:** [github.com/Varnasr/ImpactMojo](https://github.com/Varnasr/ImpactMojo)

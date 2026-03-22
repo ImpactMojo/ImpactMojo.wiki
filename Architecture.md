@@ -147,6 +147,45 @@ The 16 self-hosted games (12 economics + 3 social impact + 1 digital ethics) in 
 - `/data/game-agents.json` — 30+ AI agent personas with personalities and backstories
 - `/js/game-agents.js` — Client library with LLM + local fallback
 
+## Gamma API Integration (101 Course Decks)
+
+The 39 foundational courses are being converted to 60-slide Gamma presentation decks via the [Gamma API](https://gamma.app). The sync pipeline is automated:
+
+```
+scripts/gamma-sync.js
+  ├── Reads course metadata from catalog_data.json
+  ├── Calls Gamma API to generate/update decks
+  ├── Maps learning tracks → Indian folk art styles
+  │     Warli (MEL), Gond (Data), Kalamkari (Policy),
+  │     Madhubani (Gender), Pattachitra (Health), Pichwai (Governance)
+  └── Stores deck URLs in data/gamma-decks.json
+```
+
+- **23 of 39 decks** currently available (18 with PDF exports, 5 on Gamma directly)
+- **Access pattern:** `https://101.impactmojo.in/{course-slug}`
+- **API key:** `$GAMMA_API_KEY` (Bearer token)
+
+## BookSummaries Architecture
+
+Interactive book companions in `/BookSummaries/`, each a self-contained HTML file with:
+
+```
+BookSummaries/
+  ├── index.html              ← landing page (3 books)
+  ├── social-protection.html  ← Handbook of Social Protection (24 chapters)
+  ├── development-economics.html ← Debraj Ray (18 chapters)
+  └── design-thinking.html    ← Andrew Pressman (10 chapters)
+```
+
+**Features per book:**
+- Chapter-by-chapter navigation with collapsible sections
+- AI-powered Q&A via Gemini API (`$GEMINI_API_KEY`, query param auth)
+- Interactive data tools (varies by book — e.g., SP Spending Explorer, Targeting Simulator)
+- Glossary with 40–65 concepts per book
+- ImpactMojo standard theming (floating SVG decorations, 4-section footer, responsive + reduced-motion)
+
+**No server dependency** — runs entirely in the browser. Gemini API calls are made client-side.
+
 ## File Structure
 
 See [README → Project Structure](https://github.com/Varnasr/ImpactMojo#project-structure) for the full directory layout.

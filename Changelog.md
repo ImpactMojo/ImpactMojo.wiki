@@ -2,6 +2,72 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.8.4 — March 22, 2026
+
+### Book Summaries Expansion
+- Added **Development Economics** (Debraj Ray, Princeton 1998) — 18-chapter interactive companion with models, concepts, and exercises
+- Added **Design Thinking** (Andrew Pressman, Routledge 2019) — 10-chapter interactive companion covering creative problem-solving methodology
+- Updated BookSummaries landing page: 1 to 3 books, 30+ to 55+ chapters
+- Applied ImpactMojo theming: floating paper airplane SVG, standard 4-section footer, responsive + reduced-motion support
+
+## v10.8.3 — March 22, 2026
+
+### GitBook Documentation Fixes
+- Fixed stale lab counts (10 to 19) in 6 docs
+- Fixed stale game counts (12 to 16) in 3 docs
+- Fixed stale Dataverse counts (215 to 247) in 3 docs
+
+### Developer Experience
+- Added `.claude/.env.keys.example` template documenting all 6 API keys
+
+## v10.8.2 — March 21, 2026
+
+### Documentation & Consistency
+- Fixed stale content counts across admin dashboard, analytics, transparency, and catalog pages (courses: 41 to 48, games: 11 to 16, labs: 15 to 19)
+- Updated Dataverse count from 215 to 247 in index.html and transparency page
+- Updated catalog.html header to reflect 9 flagship courses and 19 labs
+- Refreshed sitemap.xml lastmod dates
+
+## v10.8.1 — March 21, 2026
+
+### Blog Illustrations
+- Generated 10 napkin.ai illustrations (2 per post) for 5 blog posts
+- Fixed 4 mismatched thumbnail paths in blog.html
+
+## v10.8.0 — March 20, 2026
+
+### Cohort-Based Learning (#144)
+- Organization admins can create training cohorts with start/end dates, member enrollment, and deadline tracking
+- Per-member progress bars, average cohort progress, color-coded deadline countdown
+- Discussion threads within each cohort
+- Database tables: `cohorts`, `cohort_members`, `cohort_discussions` with full RLS
+
+### Notification System (#145)
+- In-app notifications on account page with unread badges and mark-as-read
+- Email notifications via Resend with branded HTML templates
+- Streak reminders — automatic email when users with active streaks go inactive for 2+ days
+- Cohort deadline alerts — notifies enrolled members when cohorts end within 3 days
+- Per-user notification preferences for 6 categories plus digest frequency
+- New Edge Function: `send-notification`
+
+### Auth & Login Fixes
+- Faster session recovery (1.5s + 4s safety nets)
+- Increased SIGNED_OUT debounce to 1000ms for slow token refresh
+- Aggressive session recovery from localStorage
+- Window `load` event recovery for `defer` script timing
+
+## v10.7.0 — March 20, 2026
+
+### BookSummaries
+- New `BookSummaries/` directory for self-contained interactive book companions
+- First entry: **The Handbook of Social Protection** — 24 chapters, 17 evidence findings, 5 learning pathways, 40+ glossary concepts
+- Interactive data tools: SP Spending Explorer, Targeting Simulator, Transfer Size Calculator, Cost-Effectiveness chart
+- Added to Specials dropdown navigation, content catalog, sitemap, and search index
+
+### Claude Code Integration
+- 6 repo-level skills for Claude Code (github-ops, netlify-ops, supabase-ops, gemini-ai, gamma-ops, housekeeping)
+- SessionStart hook auto-loads API keys for Gemini, Gamma, DeepSeek, Grok, and Sarvan.ai
+
 ## v10.6.0 — March 19, 2026
 
 ### Field Notes Pro & Workshop Pro

@@ -8,8 +8,10 @@ This page documents how educational content is structured in ImpactMojo, for con
 |------|-------|--------|--------|
 | Flagship Courses | 9 | Multi-module (12–13 modules each) | Free |
 | Foundational Courses | 39 | Single-page or multi-section | Free |
-| Interactive Labs | 10 | HTML/JS workbenches | Free |
-| Learning Games | 12 | HTML/JS simulations | Free |
+| 101 Course Decks | 23 (of 39) | 60-slide Gamma presentations | Free |
+| Interactive Labs | 19 | HTML/JS workbenches | Free |
+| Learning Games | 16 | HTML/JS simulations | Free |
+| BookSummaries | 3 | Interactive HTML companions with AI Q&A | Free |
 | Premium Tools | 9 | Separate Netlify sites | Paid tiers |
 | ImpactLex | 500+ terms | PWA dictionary | Free |
 | Dev Case Studies | 200 | Curated library | Free |
@@ -103,6 +105,30 @@ Content is available in 6 languages:
 - Marathi
 
 Translation contributions are welcome. See [Contributing](Contributing) for guidelines.
+
+## BookSummaries
+
+Interactive book companions that turn key development texts into self-guided learning experiences. Each summary includes chapter-by-chapter navigation, AI-powered Q&A (via Gemini), interactive data tools, and glossary concepts. Files are self-contained HTML in `/BookSummaries/`.
+
+| Book | Author | Chapters | Category |
+|------|--------|----------|----------|
+| The Handbook of Social Protection | Barrientos et al. | 24 | Social Protection & Policy |
+| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development |
+| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving |
+
+See the full [Book Summaries](Book-Summaries) wiki page for features and how to suggest new books.
+
+## 101 Course Decks
+
+Visual presentation decks for the 39 foundational courses, generated via the [Gamma API](https://gamma.app). Each deck is approximately 60 slides with Indian folk art illustrations matching the course's learning track.
+
+- **23 decks available** (18 with PDF exports, 5 on Gamma directly)
+- **16 decks coming soon** (queued for Gamma API credit replenishment)
+- **Access:** `https://101.impactmojo.in/{course-slug}`
+
+Each track uses a distinct folk art tradition: Warli (MEL & Research), Gond (Data & Technology), Kalamkari (Policy & Economics), Madhubani (Gender & Equity), Pattachitra (Health & Communication), Pichwai (Philosophy & Governance).
+
+See the full [101 Course Decks](101-Course-Decks) wiki page for the complete list and educator tips.
 
 ## Style Guide
 
