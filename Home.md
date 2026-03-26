@@ -16,21 +16,20 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 | [Roadmap](Roadmap) | Planned features and improvements |
 | [Changelog](Changelog) | Release history and recent updates |
 
-## What's New in v10.7 -- v10.8
+## What's New in v10.7 -- v10.9
 
-- **BookSummaries** — 3 interactive book companions (Handbook of Social Protection, Development Economics by Debraj Ray, Design Thinking by Andrew Pressman) with chapter navigation, AI-powered Q&A, and interactive data tools
+- **Sitewide Design Audit (v10.9.0)** — Unified fonts, 3-mode theme toggle, floating paper plane, sticky nav bar, and full footer across all 242 pages
+- **BookSummaries** — 5 interactive book companions (Social Protection, Development Economics, Design Thinking, Basic Econometrics, Econometrics by Example) with chapter navigation, AI-powered Q&A, and interactive data tools
 - **101 Course Decks** — 23 of 39 foundational courses now available as 60-slide Gamma presentations with Indian folk art illustrations (Warli, Gond, Kalamkari, Madhubani, Pattachitra, Pichwai)
 - **Cohort-Based Learning** — Organization admins can create training cohorts with deadlines, member enrollment, progress tracking, and discussion threads
 - **Notification System** — In-app notifications, email digests via Resend, streak reminders, and cohort deadline alerts with per-user preferences
-- **Auth Improvements** — Faster session recovery, improved token refresh debouncing, localStorage fallback
-- **Blog Illustrations** — All 10 blog posts now have napkin.ai illustrations
-- **Documentation Overhaul** — Stale content counts fixed across all GitBook docs
+- **Housekeeping (v10.9.1)** — Fixed lab count (19→11), completed sitemap (all 16 games), 9 stale branches deleted, docs consistency sweep
 
 ## About ImpactMojo
 
 ImpactMojo is a free learning platform providing rigorous, practical educational content on MEAL, Theory of Change, research methods, gender studies, and development economics for NGOs, impact practitioners, and students across South Asia.
 
-**Current version:** v10.8.4 (March 2026)
+**Current version:** v10.9.1 (March 2026)
 
 - **Live site:** [impactmojo.in](https://www.impactmojo.in)
 - **Repository:** [github.com/Varnasr/ImpactMojo](https://github.com/Varnasr/ImpactMojo)

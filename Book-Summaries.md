@@ -6,11 +6,13 @@ Interactive book companions that turn key development texts into self-guided lea
 
 | Book | Author | Chapters | Category | URL |
 |------|--------|----------|----------|-----|
-| The Handbook of Social Protection | Barrientos et al. | 24 | Social Protection & Policy | [View](https://www.impactmojo.in/BookSummaries/social-protection.html) |
-| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development | [View](https://www.impactmojo.in/BookSummaries/development-economics.html) |
-| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving | [View](https://www.impactmojo.in/BookSummaries/design-thinking.html) |
+| The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection & Policy | [View](https://www.impactmojo.in/BookSummaries/handbook-social-protection.html) |
+| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development | [View](https://www.impactmojo.in/BookSummaries/debraj-ray-companion.html) |
+| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving | [View](https://www.impactmojo.in/BookSummaries/dt-companion.html) |
+| Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [View](https://www.impactmojo.in/BookSummaries/basic-econometrics-companion.html) |
+| Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics | [View](https://www.impactmojo.in/BookSummaries/econometrics-by-example-companion.html) |
 
-**Total:** 3 books, 52 chapters, 100+ glossary concepts
+**Total:** 5 books, 100+ chapters, 200+ glossary concepts
 
 ## Features
 

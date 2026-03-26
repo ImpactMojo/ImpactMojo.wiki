@@ -9,9 +9,9 @@ This page documents how educational content is structured in ImpactMojo, for con
 | Flagship Courses | 9 | Multi-module (12–13 modules each) | Free |
 | Foundational Courses | 39 | Single-page or multi-section | Free |
 | 101 Course Decks | 23 (of 39) | 60-slide Gamma presentations | Free |
-| Interactive Labs | 19 | HTML/JS workbenches | Free |
+| Interactive Labs | 11 | HTML/JS workbenches | Free |
 | Learning Games | 16 | HTML/JS simulations | Free |
-| BookSummaries | 3 | Interactive HTML companions with AI Q&A | Free |
+| BookSummaries | 5 | Interactive HTML companions with AI Q&A | Free |
 | Premium Tools | 9 | Separate Netlify sites | Paid tiers |
 | ImpactLex | 500+ terms | PWA dictionary | Free |
 | Dev Case Studies | 200 | Curated library | Free |
@@ -112,9 +112,11 @@ Interactive book companions that turn key development texts into self-guided lea
 
 | Book | Author | Chapters | Category |
 |------|--------|----------|----------|
-| The Handbook of Social Protection | Barrientos et al. | 24 | Social Protection & Policy |
+| The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection & Policy |
 | Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development |
 | Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving |
+| Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics |
+| Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics |
 
 See the full [Book Summaries](Book-Summaries) wiki page for features and how to suggest new books.
 

@@ -2,6 +2,35 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.9.1 — March 26, 2026
+
+### Housekeeping & Documentation Sweep
+- Fixed **lab count** from 19 → 11 across 12 files (only 11 lab HTML files exist in `/Labs/`)
+- Added **13 missing games** to sitemap.xml (was 3, now all 16 listed)
+- Fixed stale counts: docs version 10.1.0→10.9.0, Dataverse 215→247, BookSummaries 1→5, foundational courses 47→39
+- Added 4 missing games + Gender Studies Lab to content-catalog.md
+- Deleted 9 stale remote branches with no open PRs
+- Updated GitHub Wiki: Home, Content-Guide, Changelog, Roadmap, Book-Summaries
+
+## v10.9.0 — March 24, 2026
+
+### Sitewide Design Audit (242 pages)
+- Applied ImpactMojo font stack (Amaranth body, Inter headings, JetBrains Mono code) across all 242 inner pages
+- Added 3-mode theme toggle (System / Light / Dark) with localStorage persistence
+- Added floating paper plane SVG, sticky top bar, and full 4-section footer to all pages
+- Fixed mobile viewport meta tag on BookSummary React pages
+
+## v10.8.5 — March 22, 2026
+
+### Book Summaries
+- Added **Basic Econometrics** (Gujarati & Porter) — 22-chapter interactive companion
+- Added **Econometrics by Example** (Gujarati) — 20-chapter hands-on companion
+- Updated BookSummaries landing page: 3→5 books, 55+→100+ chapters
+
+### Press Kit
+- Added Press Kit link to navigation and footer
+- Added Press Kit to search index and sitemap
+
 ## v10.8.4 — March 22, 2026
 
 ### Book Summaries Expansion
