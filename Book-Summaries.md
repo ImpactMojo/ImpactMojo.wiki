@@ -2,17 +2,33 @@
 
 Interactive book companions that turn key development texts into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-## Available Books
+**Total: 31 book companions live** (as of v10.20.0, April 2026). Brand-refreshed across all 31 to pass the 14-item ImpactMojo brand checklist.
 
-| Book | Author | Chapters | Category | URL |
-|------|--------|----------|----------|-----|
-| The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection & Policy | [View](https://www.impactmojo.in/BookSummaries/handbook-social-protection.html) |
-| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development | [View](https://www.impactmojo.in/BookSummaries/debraj-ray-companion.html) |
-| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving | [View](https://www.impactmojo.in/BookSummaries/dt-companion.html) |
-| Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics | [View](https://www.impactmojo.in/BookSummaries/basic-econometrics-companion.html) |
-| Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics | [View](https://www.impactmojo.in/BookSummaries/econometrics-by-example-companion.html) |
+## Featured / Anchor Texts
 
-**Total:** 5 books, 100+ chapters, 200+ glossary concepts
+| Book | Author | Chapters | Category |
+|------|--------|----------|----------|
+| The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection & Policy |
+| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development |
+| Beyond Developmentality | Debal Deb (Earthscan 2009) | 9 | Eco-socialist critique / Development theory (v10.20.0) |
+| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving |
+| Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics |
+| Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics |
+
+## Categories Covered (31 total)
+
+- **Development economics**: Ray, Banerjee/Duflo (Poor Economics — coming Q3 2026), History of Economic Thought, Beyond Developmentality (Deb)
+- **Social protection**: Hanna & Olken Handbook
+- **Econometrics & Statistics**: Basic Econometrics, Econometrics by Example, Naked Statistics, Damned Lies and Statistics
+- **Data viz & narrative**: Tufte (Visual Display), Truthful Art (Cairo), SWD (Knaflic), Info We Trust (Andrews), RSOE, GoG, TED Talks
+- **Management / Productivity**: Atomic Habits, Deep Work, Eat the Frog, 4-Hour Workweek, Ultralearning, Grit
+- **Marketing / Sales / Influence**: 21 Laws of Leadership, 22 Laws of Marketing, Influence (Cialdini), Pre-suasion, Radical Candor, To Sell Is Human
+- **Systems**: Thinking in Systems (Meadows)
+- **Climate communication**: Storytelling Climate Solutions, IPCC Climate Comms
+
+See [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the BookSummaries Q3 2026 roadmap.
+
+**Total:** 31 books, 400+ chapters, 800+ glossary concepts
 
 ## Features
 

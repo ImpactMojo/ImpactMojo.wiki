@@ -36,7 +36,7 @@ Each flagship course follows a consistent structure:
 
 - **12–16 modules** (12 Media/SEL/Dataviz/DevAI; 13 Gandhi/Devecon/POA/Law/PubChoice; 14 MEL; 16 PubPol/Gender)
 - **Lexicon** of 50–83 key terms (interactive)
-- **AI Study Companion** — NotebookLM-powered (12 of 12 flagships)
+- **AI Study Companion** — NotebookLM-powered (11 of 12 flagships; Public Choice queued)
 - **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka, Pakistan
 - **Case studies** — real development programs and evaluations
 - **Reflection prompts** — for practitioners to connect to their work

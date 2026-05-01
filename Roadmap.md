@@ -4,18 +4,19 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 
 ## In Progress
 
-- [ ] Professional translations of course content in Hindi, Tamil, Bengali, Marathi ([#29](https://github.com/Varnasr/ImpactMojo/issues/29))
-- [ ] Remaining 16 foundational course decks via Gamma API (awaiting credit replenishment)
+- [ ] Professional translations of course content in Hindi, Tamil, Bengali, Marathi ([#29](https://github.com/ImpactMojo/ImpactMojo/issues/29))
+- [ ] Remaining 15 foundational course decks via Gamma API (awaiting credit replenishment) — 23 native + Gamma decks live, 15 queued
+- [ ] AI Study Companion for Public Choice flagship (12th of 12) — pubchoice doesn't have a NotebookLM yet; registry currently at 11
 
 ## Planned — Q2 2026
 
 ### Platform
+- [ ] Skill validation workflow (HOL) — validate-only CI for `.claude/skills/**` ([#361](https://github.com/ImpactMojo/ImpactMojo/issues/361), contributor PR pending)
 - [ ] Analytics dashboard v2 — learner completion funnels, time-on-task, assessment scores
-- [ ] Enhanced PWA with push notifications and background sync
 - [ ] Razorpay payment integration for premium tiers
 
 ### Content
-- [ ] Additional foundational courses
+- [ ] More Deep Dives from guest curators (open call live at /contact.html?topic=DeepDive)
 - [ ] Video walkthroughs for interactive labs
 - [ ] Practitioner interview series (case study format)
 - [ ] Regional case study packs (state-level India data)
@@ -29,14 +30,33 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 - [ ] Peer review system for lab outputs
 - [ ] Alumni network directory
 
-## Planned — Q3-Q4 2026
+## Planned — Q3 2026
 
+### BookSummaries roadmap ([#272](https://github.com/ImpactMojo/ImpactMojo/issues/272))
+- [ ] *Poor Economics* — Banerjee & Duflo
+- [ ] *Why Nations Fail* — Acemoglu & Robinson
+- [ ] *Seeing Like a State* — James C. Scott
+- [ ] *Weapons of Math Destruction* — Cathy O'Neil
+
+### Other
 - [ ] Certificate marketplace — employer-facing verification portal
 - [ ] API for partners — REST API for organizations to integrate ImpactMojo content
 - [ ] Full WCAG 2.1 AA accessibility audit and fixes
 - [ ] Community-contributed courses — allow verified practitioners to publish
 - [ ] Live workshops integration with calendar booking
 - [ ] Impact measurement dashboard — track real-world outcomes
+
+## Completed (v10.20–v10.23 — April–May 2026)
+
+- [x] **Public Choice flagship (v10.23.0)** — 12th flagship course, 13 modules + 83-term lexicon, cases across 5 South Asian countries
+- [x] **3 new 101-courses (v10.23.0)** — Caste Studies, Public Finance & Budgeting, Work-Labour-Livelihoods (native HTML decks)
+- [x] **Deep Dives (v10.22.0)** — 5 curated annotated reading lists at `/DeepDives/`
+- [x] **Beyond Developmentality (v10.20.0)** — 31st BookSummary; brand refresh across all 31 companions to pass 14-item ImpactMojo brand checklist
+- [x] **`.claude/` infrastructure (v10.21.0)** — 30+ auto-invoked skills, modular instructions, agents, commands, hooks, persistent memory
+- [x] **Performance (v10.23.0)** — 215 KB inline `<style>` extracted to `/css/imx-main.css`. Repeat-visit TTFB **8× faster** (1.4s → 175 ms) via Netlify edge caching
+- [x] **Specials nav restructure** — flat 13-item dropdown → 4 collapsible accordion subgroups
+- [x] **Reference library shortlinks** — `on-web.link` proxies eliminated via Netlify Edge Functions
+- [x] **Group 1–8 content audit** — Reference Libraries, search-index (27 backfills), Games (emoji→SVG, stale URLs, im-topbar), Labs, Premium tools (dedup + 4 backfills), BookSummaries (54 emoji→SVG in dt-companion), Flagship modules (8 fixes), Handouts (TRACK_MAPPING render bug + 1,317 emoji→SVG + 400+→85 count + South Aisa→South Asia rename)
 
 ## Completed (v10.7–v10.9 — March 2026)
 
@@ -92,14 +112,14 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 - [x] Full-text search (Ctrl+K) via Fuse.js
 - [x] Offline PWA support for flagship courses
 - [x] Unified dashboard tab navigation
-- [x] 9 flagship courses + 39 foundational courses
+- [x] 9 flagship courses + 39 foundational courses (now 12 + 41 in v10.23.0)
 - [x] BCT Repository (203 techniques, search, bookmarks, comparison, PDF export)
-- [x] ImpactMojo Dataverse (215 tools & datasets)
+- [x] ImpactMojo Dataverse (215 tools & datasets — now 272 in v10.20)
 - [x] Dark mode & high-contrast theme
 - [x] Google Translate integration (6 Indian languages)
 - [x] WCAG 2.1 AA accessibility
-- [x] 12 learning games, 10 interactive labs
-- [x] ImpactLex PWA (500+ terms)
+- [x] 12 learning games, 10 interactive labs (now 16 games + 11 labs)
+- [x] ImpactLex PWA (500+ terms — actual 390 in v10.20 seed snapshot)
 - [x] Portfolio Builder with PDF export
 - [x] Certificate issuance system
 

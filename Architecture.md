@@ -149,42 +149,66 @@ The 16 self-hosted games (12 economics + 3 social impact + 1 digital ethics) in 
 
 ## Gamma API Integration (101 Course Decks)
 
-The 39 foundational courses are being converted to 60-slide Gamma presentation decks via the [Gamma API](https://gamma.app). The sync pipeline is automated:
+The 41 foundational courses split into two formats:
 
 ```
-scripts/gamma-sync.js
+scripts/gamma-sync.js (legacy — 38 Gamma decks)
   ├── Reads course metadata from catalog_data.json
   ├── Calls Gamma API to generate/update decks
   ├── Maps learning tracks → Indian folk art styles
   │     Warli (MEL), Gond (Data), Kalamkari (Policy),
   │     Madhubani (Gender), Pattachitra (Health), Pichwai (Governance)
   └── Stores deck URLs in data/gamma-decks.json
+
+101-courses/ (3 native HTML decks — v10.23.0)
+  ├── caste-studies.html               ← Caste Studies 101
+  ├── public-finance-budgeting.html    ← Public Finance & Budgeting 101
+  └── work-labour-livelihoods.html     ← Work, Labour & Livelihoods 101
 ```
 
-- **23 of 39 decks** currently available (18 with PDF exports, 5 on Gamma directly)
-- **Access pattern:** `https://101.impactmojo.in/{course-slug}`
+- **3 native HTML decks** (1280×720, 12 sections each, ~100 slides) hosted directly in `/101-courses/`
+- **23 Gamma decks** with PDF exports (live)
+- **15 Gamma decks** queued (Gamma API credit replenishment)
+- **Access patterns:**
+  - Gamma: `https://101.impactmojo.in/{course-slug}`
+  - Native: `https://www.impactmojo.in/101-courses/{slug}.html`
 - **API key:** `$GAMMA_API_KEY` (Bearer token)
 
 ## BookSummaries Architecture
 
-Interactive book companions in `/BookSummaries/`, each a self-contained HTML file with:
+**31 interactive book companions** in `/BookSummaries/`, each a self-contained HTML file with:
 
 ```
 BookSummaries/
-  ├── index.html              ← landing page (3 books)
-  ├── social-protection.html  ← Handbook of Social Protection (24 chapters)
-  ├── development-economics.html ← Debraj Ray (18 chapters)
-  └── design-thinking.html    ← Andrew Pressman (10 chapters)
+  ├── index.html                                ← landing page (31 books)
+  ├── social-protection-companion.html          ← Handbook of Social Protection (24 chapters)
+  ├── debraj-companion.html                     ← Development Economics — Debraj Ray (18 chapters)
+  ├── dt-companion.html                         ← Design Thinking — Pressman (10 chapters)
+  ├── beyond-developmentality-deb-companion.html ← Debal Deb (9 chapters, v10.20.0)
+  ├── basic-econometrics-companion.html         ← Gujarati & Porter
+  ├── econometrics-by-example-companion.html    ← Gujarati
+  ├── (24 more across data viz, productivity, management, systems, climate)
+  └── ...
 ```
+
+**Categories covered:** development economics, social protection, econometrics, data viz (Tufte, Truthful Art, SWD), management/productivity (Atomic Habits, Deep Work, 21 Laws of Leadership, etc.), systems (Thinking in Systems), climate communication, narrative.
 
 **Features per book:**
 - Chapter-by-chapter navigation with collapsible sections
 - AI-powered Q&A via Gemini API (`$GEMINI_API_KEY`, query param auth)
-- Interactive data tools (varies by book — e.g., SP Spending Explorer, Targeting Simulator)
-- Glossary with 40–65 concepts per book
-- ImpactMojo standard theming (floating SVG decorations, 4-section footer, responsive + reduced-motion)
+- Interactive data tools (varies by book — e.g., SP Spending Explorer, Targeting Simulator, Basudha farm explorer for *Beyond Developmentality*)
+- Glossary with 8–65 concepts per book
+- 14-item ImpactMojo brand checklist enforced across all 31 (v10.20.0 brand refresh)
 
 **No server dependency** — runs entirely in the browser. Gemini API calls are made client-side.
+
+## NotebookLM AI Study Companions
+
+**11 of 12 flagships** have AI Study Companion NotebookLM notebooks (Public Choice queued). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
+
+## Deep Dives
+
+**5 curated annotated reading lists** at `/DeepDives/`, each ~11 readings across 4 themed sections (mixed media: books, papers, podcasts, datasets). Each reading carries 2–4 sentences explaining why it matters and how it fits the syllabus. Open call for guest curators.
 
 ## File Structure
 
