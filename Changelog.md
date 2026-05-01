@@ -2,6 +2,48 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.23.0 — May 1, 2026 (Public Choice + Deep Dives + Content Audit)
+
+### Added
+- **Public Choice — 12th flagship course** at `/courses/pubchoice/` (13 modules + 83-term lexicon + AI Study Companion). Synthesises the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
+- **3 new 101-courses** as native HTML slide decks (1280×720, 12 sections each): *Caste Studies 101*, *Public Finance & Budgeting 101*, *Work, Labour & Livelihoods 101*.
+- **Deep Dives** — new content type at `/DeepDives/`: 5 curated annotated reading lists by Sukhmeet Bedi + ImpactMojo Editorial team. Mixed media (books, papers, podcasts, datasets), 2–4 sentence annotations per reading.
+- **Beyond Developmentality — Debal Deb** — 31st BookSummary companion (Earthscan 2009).
+
+### Changed
+- **Foundational course count: 38 → 41**. Work-Labour-Livelihoods 101 supersedes both *Decent Work* and *Livelihoods 101* (deleted with 301 redirects).
+- **Performance**: extracted 215 KB inline `<style>` from `index.html` to `/css/imx-main.css` (cacheable, parallel-loadable). Index dropped from 645 KB raw / 96 KB brotli → 431 KB / 64 KB. Repeat-visit TTFB improved from ~1.4s to **175 ms** (8× faster) via Netlify edge caching.
+- **Specials nav** restructured into 4 collapsible accordion subgroups (Reference Libraries, Long-form Reading, Practice & Programs, Behind the Scenes) replacing flat 13-item dropdown.
+- Reference library proxies cleaned up — eliminated `on-web.link` shortlinks via Netlify Edge Functions.
+
+### Fixed (Group 1–8 content audit batch)
+- **Reference Library count drifts** — ImpactLex (1,200 vs actual 1,055), DevDiscourses, FieldCases — aligned across catalog, homepage, FAQ.
+- **Search-index** — backfilled 27 missing entries (BookSummary, Reference, Handout) and corrected 3 stale catalog descriptions.
+- **Games** — emoji → SVG migration in climate-action and public-health games. Stale `101.impactmojo.in` links replaced with self-hosted paths. `im-topbar` injected into all 16 games.
+- **Labs** — `toc-lab` Browse button added. 2 mistyped lab catalog entries corrected.
+- **Premium tools** — duplicate Code Converter Pro entry removed. Renamed *Qualitative Research Lab Pro* → *Qualitative Insights Lab Pro* (8 occurrences). 4 missing tools backfilled (TOC Workbench Pro live; DevData Practice / Visualization Cookbook / DevEconomics Toolkit coming soon). Filter chip 7 → 9.
+- **BookSummaries** — 30 of 31 verified clean. Replaced **54 emoji instances** in dt-companion (Design Thinking) with inline Sargam-style SVGs across 24 unique characters. All 31 catalog titles confirmed to match canonical `<title>` in source files.
+- **Flagship modules** — 8 catalog/homepage drifts aligned across 12 courses (Gandhi/Devecon homepage, Dataviz/DevAI catalog, MEL both, SEL catalog).
+- **Handouts** — fixed render bug in `handouts.html` (TRACK_MAPPING had 5 of 6 stale folder-name keys → only Policy & Economics rendered with proper colour/order; the other 5 tracks fell into "Other Resources" alphabetical fallback). Fixed all 5 + added 4 missing mappings. Replaced **1,317 emoji instances** across 63 handouts (144 unique characters) with inline Sargam-style SVGs. Renamed `South Aisa Region/` → `South Asia Region/`. Corrected 400+ → 85 count.
+- **README + 18 docs files** — backfilled all stale counts (11→12 flagships, 38→41 foundational, 48→53 courses, 400+→85 handouts, 11→12 NotebookLM).
+- **Mobile** — sitewide ≤768px padding floor on top-level sections.
+- **Specials nav** — all 13 items now use absolute URLs. `js/router.js` now respects hash fragments.
+- **DevEcon CSS shim** — defined missing `--indigo`, `--cyan`, `--orange`, `--success` aliases (17 components were referencing undefined vars).
+- **Catalog accessibility** — `.track-filter.active` failed WCAG AA contrast — fixed to amber-700 light / sky-300 dark.
+- **`faq-bank.js` line 167** — stray `""` syntax error was killing the whole file's parsing — fixed.
+
+## v10.22.0 — April 29, 2026 (Deep Dives launch)
+
+5 curated annotated reading lists shipped at `/DeepDives/`. Open call for guest curators.
+
+## v10.21.0 — April 28, 2026 (Infrastructure)
+
+`.claude/` directory setup — modular instructions, skills (auto-invoked workflows for content management + API ops), agents (subagent personas), commands, hooks. Living documentation system across `memory.md`, `rules/`, and skill definitions.
+
+## v10.20.0 — April 23, 2026 (Beyond Developmentality)
+
+Added 31st BookSummary: *Beyond Developmentality* — Debal Deb (Earthscan, 2009). Eco-socialist critique with 8 neo-classical myths, "developmentality" as Foucauldian epistemic apparatus, inclusive freedom, strong sustainability grounded in the Basudha farm counter-evidence. **Brand refresh across all 31 book summaries** — every companion now passes the 14-item ImpactMojo brand checklist.
+
 ## v10.9.1 — March 26, 2026
 
 ### Housekeeping & Documentation Sweep

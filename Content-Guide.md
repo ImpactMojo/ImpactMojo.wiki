@@ -6,18 +6,17 @@ This page documents how educational content is structured in ImpactMojo, for con
 
 | Type | Count | Format | Access |
 |------|-------|--------|--------|
-| Flagship Courses | 9 | Multi-module (12–13 modules each) | Free |
-| Foundational Courses | 39 | Single-page or multi-section | Free |
-| 101 Course Decks | 23 (of 39) | 60-slide Gamma presentations | Free |
+| Flagship Courses | 12 | Multi-module (12–16 modules each) + AI Study Companion | Free |
+| Foundational Courses | 41 | Gamma decks + 3 native HTML slide decks | Free |
 | Interactive Labs | 11 | HTML/JS workbenches | Free |
 | Learning Games | 16 | HTML/JS simulations | Free |
-| BookSummaries | 5 | Interactive HTML companions with AI Q&A | Free |
-| Premium Tools | 9 | Separate Netlify sites | Paid tiers |
-| ImpactLex | 500+ terms | PWA dictionary | Free |
-| Dev Case Studies | 200 | Curated library | Free |
-| DevDiscourses | 500+ | Curated papers/books | Free |
-| Handouts | 400+ | HTML pages | Free |
-| Blog posts | Ongoing | HTML articles | Free |
+| BookSummaries | 31 | Interactive HTML companions with AI Q&A | Free |
+| Deep Dives | 5 | Curated annotated reading lists | Free |
+| Reference Libraries | 6 | ImpactLex, DevDiscourses, FieldCases, PolicyDhara, Dataverse, NudgeKit | Free |
+| Premium Tools | 9 (3 live + 6 coming) | Separate Netlify sites | Paid tiers |
+| Handouts | 85 | HTML reference cards + 1 PDF | Free |
+| Blog posts | 28 | HTML articles | Free |
+| Dojos | 56-session program | Live + asynchronous | Free + Paid tracks |
 | Podcast | Episodes | Audio (Spotify) | Free |
 
 ## Learning Tracks
@@ -35,9 +34,10 @@ Content is organized into 6 tracks:
 
 Each flagship course follows a consistent structure:
 
-- **13 modules** (approximately)
-- **Lexicon** of 50–65 key terms
-- **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka
+- **12–16 modules** (12 Media/SEL/Dataviz/DevAI; 13 Gandhi/Devecon/POA/Law/PubChoice; 14 MEL; 16 PubPol/Gender)
+- **Lexicon** of 50–83 key terms (interactive)
+- **AI Study Companion** — NotebookLM-powered (12 of 12 flagships)
+- **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka, Pakistan
 - **Case studies** — real development programs and evaluations
 - **Reflection prompts** — for practitioners to connect to their work
 - **Further reading** — curated from DevDiscourses
@@ -110,23 +110,30 @@ Translation contributions are welcome. See [Contributing](Contributing) for guid
 
 Interactive book companions that turn key development texts into self-guided learning experiences. Each summary includes chapter-by-chapter navigation, AI-powered Q&A (via Gemini), interactive data tools, and glossary concepts. Files are self-contained HTML in `/BookSummaries/`.
 
-| Book | Author | Chapters | Category |
-|------|--------|----------|----------|
-| The Handbook of Social Protection | Hanna & Olken (MIT Press 2026) | 30+ | Social Protection & Policy |
-| Development Economics | Debraj Ray (Princeton 1998) | 18 | Economics & Development |
-| Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving |
-| Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics |
-| Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics |
+**31 companion pages live**, spanning development economics (Debraj Ray, Banerjee/Duflo Poor Economics — coming, History of Economic Thought, *Beyond Developmentality* — Debal Deb), social protection (Hanna & Olken Handbook), econometrics (Basic Econometrics, Econometrics by Example, Naked Statistics, Damned Lies), data viz (Tufte, Truthful Art, SWD), management/productivity (Atomic Habits, Deep Work, Eat the Frog, 4-Hour Workweek, Ultralearning, Grit, 21 Laws of Leadership, 22 Laws of Marketing, Influence, Pre-suasion, Radical Candor, To Sell Is Human), systems (Thinking in Systems), climate communication (Storytelling Climate Solutions, IPCC Climate Comms), narrative (Info We Trust, RSOE, GoG, TED Talks).
 
-See the full [Book Summaries](Book-Summaries) wiki page for features and how to suggest new books.
+See the full [Book Summaries](Book-Summaries) wiki page for features and how to suggest new books. See open issue [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the Q3 2026 BookSummaries roadmap.
+
+## Deep Dives
+
+Curated annotated reading lists by named scholars and practitioners. **5 starter lists** live at `/DeepDives/`, each with ~11 readings across 4 themed sections (mixed media: books, papers, podcasts, datasets). Each reading carries 2–4 sentences explaining why it matters and how it fits the syllabus.
+
+- Reading Indian Political Economy — *Sukhmeet Bedi*
+- Impact Measurement: Foundations and Frontiers — *ImpactMojo Editorial*
+- Climate and Just Transitions in South Asia — *Sukhmeet Bedi*
+- Caste, Identity, and Development — *ImpactMojo Editorial*
+- Data, Power, and the Global South — *ImpactMojo Editorial*
+
+Practitioners and scholars who'd like to curate a Deep Dive can pitch via [/contact.html?topic=DeepDive](https://www.impactmojo.in/contact.html?topic=DeepDive).
 
 ## 101 Course Decks
 
-Visual presentation decks for the 39 foundational courses, generated via the [Gamma API](https://gamma.app). Each deck is approximately 60 slides with Indian folk art illustrations matching the course's learning track.
+Visual presentation decks for the 41 foundational courses. The 3 newest (Caste Studies, Public Finance & Budgeting, Work-Labour-Livelihoods) are **native HTML slide decks** (1280×720, 12 sections, ~100 slides each) hosted directly in `/101-courses/`. The remaining 38 are Gamma-hosted decks generated via the [Gamma API](https://gamma.app), each approximately 60 slides with Indian folk art illustrations matching the course's learning track.
 
-- **23 decks available** (18 with PDF exports, 5 on Gamma directly)
-- **16 decks coming soon** (queued for Gamma API credit replenishment)
-- **Access:** `https://101.impactmojo.in/{course-slug}`
+- **3 native decks** (live in repo)
+- **23 Gamma decks** with PDF exports (live)
+- **15 Gamma decks** queued (Gamma API credit replenishment)
+- **Access:** `https://101.impactmojo.in/{course-slug}` (Gamma) or `https://www.impactmojo.in/101-courses/{slug}.html` (native)
 
 Each track uses a distinct folk art tradition: Warli (MEL & Research), Gond (Data & Technology), Kalamkari (Policy & Economics), Madhubani (Gender & Equity), Pattachitra (Health & Communication), Pichwai (Philosophy & Governance).
 
