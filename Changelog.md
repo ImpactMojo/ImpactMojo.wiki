@@ -2,6 +2,37 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.23.13 → v10.23.23 — May 2, 2026 (Native deck quality push)
+
+Eleven point releases delivering a comprehensive overhaul of the 7 native HTML 101 decks (`climate-essentials`, `dev-economics`, `inequality-basics`, `mel-basics`, `public-finance-budgeting`, `social-margins`, `work-labour-livelihoods`).
+
+### Major changes (v10.23.13-17)
+
+- **101 Series landing page** at `/101-courses/` — 40-course filter+search grid; `/101` short URL redirect.
+- **Standardised end slide** across all 7 native decks — gradient "Thank You" headline, 3 themed CTAs (flagship / sibling 101 / All 101 Courses), CC BY-NC-SA meta footer.
+- **Section 12 vector primer expansion** in Social Margins 101 — 10 net-new slides covering tribal/Adivasi, religion, gender (broader), sexuality, disability, region/language, class, migration. Section 13 + practitioner toolkit close the deck.
+- **14 ECharts data slides** (2 per deck) — Sankey, area, chord, line panel, bubble panel, custom graph (no pies). Sources: Global Carbon Project, World Bank/RBI, WID, NSSO/PLFS, NITI Aayog MPI.
+- **Universal Resources & Practice cross-link** section across all 12 flagship pages — 7 colour-coded cards (Lab, NotebookLM, 101, BookCompanion, Handout, Dojo, Premium).
+- **Browse button redesign** across 118 inner pages — outline pill, hover fill, lift on translateY.
+- **Body emojis platform-wide → 0** — 21 remaining real-emoji chars replaced with bespoke Sargam SVGs.
+
+### Native deck polish (v10.23.18-22)
+
+- **Real `<table class="ctable">` improvements** — added inside vertical borders, `vertical-align:top`, dark-mode counterparts. Tables now read as proper grids.
+- **Slide-header logo** on every slide → `/101-courses/` (724 logo links updated). Single click back from any slide.
+- **Fullscreen button** redesigned as a visible dark pill (was 9px / 25% white). Doesn't cover the right-hand `www.impactmojo.in` text (added `padding-right:120px`).
+- **Bottom nav** auto-fade on idle (drops to 18% opacity after 2.2s, full on input).
+- **Auto-spacious mode** — sparse slides (<420 chars) get 30px titles + 17px body so they read with proper visual weight.
+- **Runtime overflow detection** — `ensureFit()` observes `scrollHeight > clientHeight` and applies `.compact` (escalates to `.ultra-compact` if needed). MutationObserver re-runs on slide change. No more clipped bullets at the bottom.
+- **7 new ECharts data slides** (1 per deck before End slide) — CO₂ per capita bar, sectoral GDP area, top-1% cross-country, ToC node-link, Tax-to-GDP comparison, MPI by social group, female LFPR line.
+- **Pseudo-table alignment hardening** — `.stat-grid` cards flex column with labels pushed bottom; `.col-panel` flex column; `.two-col` `align-items:start`.
+
+### Accessibility (v10.23.23)
+
+- **axe-core SERIOUS color-contrast** (failing CI since v10.23.16) **resolved** — eyebrow text on Resources & Practice cards bumped from 2.54-4.47:1 to 5.4-7.9:1 contrast. Same hue family preserved.
+- **Landmark warnings** resolved — `index.html` trust strip → `<aside>`, `bct-repository.html #compareBar` → `<aside role="region">`, all 12 flagship `.im-topbar` → `role="navigation"`.
+- **Image redundant-alt** — `.sidebar-logo-icon img alt="ImpactMojo"` → `alt=""` (7 flagships, decorative).
+
 ## v10.23.0 — May 1, 2026 (Public Choice + Deep Dives + Content Audit)
 
 ### Added
