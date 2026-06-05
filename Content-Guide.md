@@ -7,7 +7,7 @@ This page documents how educational content is structured in ImpactMojo, for con
 | Type | Count | Format | Access |
 |------|-------|--------|--------|
 | Flagship Courses | 12 | Multi-module (12–16 modules each) + AI Study Companion | Free |
-| Foundational Courses | 44 | Native HTML slide decks (37 live, 7 coming) | Free |
+| Foundational Courses | 44 | Native HTML slide decks (all live) | Free |
 | Interactive Labs | 11 | HTML/JS workbenches | Free |
 | Learning Games | 16 | HTML/JS simulations | Free |
 | BookSummaries | 31 | Interactive HTML companions with AI Q&A | Free |
@@ -131,7 +131,7 @@ Practitioners and scholars who'd like to curate a Deep Dive can pitch via [/cont
 Native HTML slide decks for the foundational courses. **All 101 courses are now self-hosted native decks** (1280×720, ~100 slides each) in `/101-courses/` — the previous Gamma embeds have been fully migrated. Migrated decks are generated from Python specs by `scripts/deck-builder/` (exactly 100 slides each); see [101 Course Decks](101-Course-Decks).
 
 - **3 native decks** (live in repo)
-- **37 native decks** live; **7** coming soon
+- **44 native decks**, all live (0 coming-soon)
 - **0** Gamma embeds remaining
 - **Access:** `https://www.impactmojo.in/101-courses/{slug}.html` (clean URL `/101-courses/{slug}` also works)
 

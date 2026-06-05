@@ -8,11 +8,11 @@ The ImpactMojo 101 Series is a curriculum of **free foundational courses** on de
 
 | | Count | Hosting |
 |---|---|---|
-| **Native HTML decks (live)** | 37 | Self-hosted on impactmojo.in |
-| **Coming soon** | 7 | — |
+| **Native HTML decks (live)** | 44 | Self-hosted on impactmojo.in |
+| **Coming soon** | 0 | (all built) |
 | **Gamma embeds** | 0 | (fully migrated) |
 
-The hub markets **44 foundational courses** (37 live + 7 coming).
+The hub lists **44 foundational courses**, all live native decks (0 coming-soon placeholders).
 
 ## Deck format
 
