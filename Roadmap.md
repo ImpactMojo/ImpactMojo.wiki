@@ -5,7 +5,7 @@ Planned features and improvements for ImpactMojo. This is a living document — 
 ## In Progress
 
 - [ ] Professional translations of course content in Hindi, Tamil, Bengali, Marathi ([#29](https://github.com/ImpactMojo/ImpactMojo/issues/29))
-- [ ] Remaining 15 foundational course decks via Gamma API (awaiting credit replenishment) — 23 native + Gamma decks live, 15 queued
+- [x] **Migrate all 101 decks to native HTML (June 2026)** — 31 Gamma decks migrated; 37 native decks live, 0 embeds; 7 courses coming soon
 - [ ] AI Study Companion for Public Choice flagship (12th of 12) — pubchoice doesn't have a NotebookLM yet; registry currently at 11
 
 ## Planned — Q2 2026

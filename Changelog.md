@@ -2,6 +2,10 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## 101 Series — native migration complete (June 2026)
+
+Migrated **all 31 remaining Gamma-embedded 101 courses** to self-hosted native HTML decks (exactly 100 slides each), leaving **zero Gamma embeds**. Surfaced 4 previously catalog-only courses in the hub (40 → 44 foundational; 37 live + 7 coming). Added the reusable `scripts/deck-builder/` pipeline (spec → 100-slide deck), removed stale Gamma fallback URLs from the homepage, and fixed native-deck scaling on mobile (portrait phones now fit-to-width instead of a sliver). See [101 Course Decks](101-Course-Decks).
+
 ## v10.23.13 → v10.23.23 — May 2, 2026 (Native deck quality push)
 
 Eleven point releases delivering a comprehensive overhaul of the 7 native HTML 101 decks (`climate-essentials`, `dev-economics`, `inequality-basics`, `mel-basics`, `public-finance-budgeting`, `social-margins`, `work-labour-livelihoods`).
