@@ -2,7 +2,7 @@
 
 Interactive book companions that turn key development texts into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-**Total: 31 book companions live** (as of v10.20.0, April 2026). Brand-refreshed across all 31 to pass the 14-item ImpactMojo brand checklist.
+**Total: 54 book companions live** (as of v10.78.0, June 2026). Brand-refreshed to pass the 14-item ImpactMojo brand checklist.
 
 ## Featured / Anchor Texts
 
@@ -14,10 +14,16 @@ Interactive book companions that turn key development texts into self-guided lea
 | Design Thinking | Andrew Pressman (Routledge 2019) | 10 | Innovation & Problem-Solving |
 | Basic Econometrics | Gujarati & Porter (McGraw-Hill) | 22 | Econometrics |
 | Econometrics by Example | Gujarati (Palgrave Macmillan) | 20 | Econometrics |
+| Poor Economics | Banerjee & Duflo (PublicAffairs 2011) | 10 | Development Economics (v10.78.0) |
+| Why Nations Fail | Acemoglu & Robinson (Crown 2012) | 12 | Development Economics (v10.78.0) |
+| Development as Freedom | Amartya Sen (Knopf/OUP 1999) | 12 | Development Economics (v10.78.0) |
+| Capital in the Twenty-First Century | Thomas Piketty (Harvard/Belknap 2014) | 4 Parts | Development Economics (v10.78.0) |
+| India After Gandhi | Ramachandra Guha (Picador/HarperCollins 2007) | 13 | History & Politics (v10.78.0) |
 
 ## Categories Covered (31 total)
 
-- **Development economics**: Ray, Banerjee/Duflo (Poor Economics — coming Q3 2026), History of Economic Thought, Beyond Developmentality (Deb)
+- **Development economics**: Ray, Banerjee & Duflo (Poor Economics), Acemoglu & Robinson (Why Nations Fail), Sen (Development as Freedom), Piketty (Capital in the Twenty-First Century), History of Economic Thought, Beyond Developmentality (Deb)
+- **History & politics**: Guha (India After Gandhi)
 - **Social protection**: Hanna & Olken Handbook
 - **Econometrics & Statistics**: Basic Econometrics, Econometrics by Example, Naked Statistics, Damned Lies and Statistics
 - **Data viz & narrative**: Tufte (Visual Display), Truthful Art (Cairo), SWD (Knaflic), Info We Trust (Andrews), RSOE, GoG, TED Talks
@@ -28,7 +34,7 @@ Interactive book companions that turn key development texts into self-guided lea
 
 See [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the BookSummaries Q3 2026 roadmap.
 
-**Total:** 31 books, 400+ chapters, 800+ glossary concepts
+**Total:** 54 books, 500+ chapters, 900+ glossary concepts
 
 ## Features
 

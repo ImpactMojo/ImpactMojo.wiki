@@ -2,6 +2,12 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.78.0 — June 11, 2026 (Five canonical companions + a link & gating sweep)
+
+**For learners:** five new interactive book companions — **Poor Economics** (Banerjee & Duflo), **Why Nations Fail** (Acemoglu & Robinson), **Development as Freedom** (Sen), **Capital in the Twenty-First Century** (Piketty), and **India After Gandhi** (Guha).
+
+**Fixes:** repaired ~20 broken internal links (Challenge resources and Dataverse skills no longer render dead links; capitalized `/Labs` & `/Games` redirects; wrong BookSummary filenames; course-link case mismatches); relabelled the Theory of Change Workbench as free (was mislabelled Premium); and gated four Pro tools (Research Question Builder & ToR Builder → Practitioner; Qualitative Insights Lab & Statistical Code Converter → Professional) that were fully usable signed-out. Book-companion count corrected to 54. Merged via [#623](https://github.com/ImpactMojo/ImpactMojo/pull/623).
+
 ## 101 Series — native migration complete (June 2026)
 
 Migrated **all 31 remaining Gamma-embedded 101 courses** to self-hosted native HTML decks (exactly 100 slides each), leaving **zero Gamma embeds**. Surfaced 4 previously catalog-only courses in the hub (40 → 44 foundational; 37 live + 7 coming). Added the reusable `scripts/deck-builder/` pipeline (spec → 100-slide deck), removed stale Gamma fallback URLs from the homepage, and fixed native-deck scaling on mobile (portrait phones now fit-to-width instead of a sliver). See [101 Course Decks](101-Course-Decks).
