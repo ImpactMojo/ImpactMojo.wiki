@@ -2,7 +2,17 @@
 
 Interactive book companions that turn key development texts into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-**Total: 54 book companions live** (as of v10.78.0, June 2026). Brand-refreshed to pass the 14-item ImpactMojo brand checklist.
+**Total: 106 book companions live** (as of v10.83.6, July 2026).
+
+> **📢 July 2026 expansion — 55 → 106.** A batch of 51 new companions was added from a curated source library, spanning:
+> - **Political & canonical theory** — Hind Swaraj, Annihilation of Caste, On Populist Reason, 1984, The Vedic People, India Unshackled, A Brief History of the Present.
+> - **India politics & political economy** — Elite Parties Poor Voters, Unlimited (Aspirational Politics), Idea of Minority, Jaffrelot–Ahmed 2024, Real State of the Economy 2026.
+> - **Research methods & M&E** — Impact Evaluation, Causality in Policy, NVivo, Experience Sampling, Health Inequality Monitoring, Scale Development, Responsible Research, Formative Research, Co-design, Digital Interventions, Challenges in Research Policy, Lumina SSR.
+> - **Statistics / data / coding** — Introductory & Beginning Statistics, Spatial Econometrics, Reading Charts, NumPy, Introducing Python, Python Cookbook, ML Systems, Statistics for Non-Statisticians.
+> - **Papers & essays** — Social Safety Nets meta-analysis, Urimai Thogai cash transfers, Wages for Housework, Dhar gender attitudes, Appadurai, Asad ×2, Marxism in Translation, Rightist Violence, Poisoned Wells (DNS censorship), How Image AI Works.
+> - **Gandhi & education** — The Story of My Experiments with Truth, Fischer's Life of Mahatma Gandhi, A Year of Havoc, PINDICS, Learning About Learning.
+>
+> New tooling: `scripts/build-book-companion.py` (spec → page) and `scripts/extract-pdf-text.py` (PyMuPDF + Tesseract OCR) make companions reproducible from a content spec.
 
 ## Featured / Anchor Texts
 
