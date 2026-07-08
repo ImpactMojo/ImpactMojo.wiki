@@ -1,8 +1,10 @@
-# Book Summaries
+# Reading Companions
 
-Interactive book companions that turn key development texts into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
+> _Formerly "Book Companions" — renamed July 2026 because the collection now includes journal articles, essays, chapters and reports, not only books. The URL path stays `/BookSummaries/`._
 
-**Total: 106 book companions live** (as of v10.83.6, July 2026).
+Interactive reading companions that turn key development texts — books, papers, essays, chapters and reports — into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
+
+**Total: 106 reading companions live** (as of v10.83.6, July 2026).
 
 > **📢 July 2026 expansion — 55 → 106.** A batch of 51 new companions was added from a curated source library, spanning:
 > - **Political & canonical theory** — Hind Swaraj, Annihilation of Caste, On Populist Reason, 1984, The Vedic People, India Unshackled, A Brief History of the Present.
