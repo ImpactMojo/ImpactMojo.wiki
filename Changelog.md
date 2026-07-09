@@ -2,6 +2,10 @@
 
 See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.85.0 — July 9, 2026 (New flagship — Nonviolence in Practice)
+
+**For learners:** a new flagship — **[Nonviolence in Practice: Communication, Resistance & Repair](https://www.impactmojo.in/courses/nvc-rj/)** — teaching three canonical traditions of applied nonviolence at depth: **Nonviolent Communication** (Marshall Rosenberg), **Non-Violent Resistance / New Authority** (Haim Omer), and **Restorative Justice** (Howard Zehr). It traces their indigenous and South Asian roots (panchayat justice, gram nyayalayas, ubuntu, Navajo peacemaking), takes the feminist and decolonial critiques seriously, and ends in facilitation fieldcraft and a capstone. 11 modules + capstone, a 48-term interactive lexicon, and an "Assess Yourself" self-check. Content served from Supabase (fork-protection model). Flagship count → 17.
+
 ## v10.78.0 — June 11, 2026 (Five canonical companions + a link & gating sweep)
 
 **For learners:** five new interactive book companions — **Poor Economics** (Banerjee & Duflo), **Why Nations Fail** (Acemoglu & Robinson), **Development as Freedom** (Sen), **Capital in the Twenty-First Century** (Piketty), and **India After Gandhi** (Guha).

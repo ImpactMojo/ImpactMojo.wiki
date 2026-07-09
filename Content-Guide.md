@@ -6,7 +6,7 @@ This page documents how educational content is structured in ImpactMojo, for con
 
 | Type | Count | Format | Access |
 |------|-------|--------|--------|
-| Flagship Courses | 12 | Multi-module (12–16 modules each) + AI Study Companion | Free |
+| Flagship Courses | 17 | Multi-module (11–16 modules each) + interactive lexicon | Free |
 | Foundational Courses | 44 | Native HTML slide decks (all live) | Free |
 | Interactive Labs | 11 | HTML/JS workbenches | Free |
 | Learning Games | 16 | HTML/JS simulations | Free |
