@@ -1,289 +1,1858 @@
 # Changelog
 
-See the full [CHANGELOG.md](https://github.com/Varnasr/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
+_Mirrored automatically from [docs/changelog.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/docs/changelog.md) — edit the source, not this page._
+
+
+What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
+
+## v10.88.0 — July 10, 2026 (Three new Assessed Tracks + a credential upgrade for free-pathway completers)
+
+### For Learners
+
+- **Three new Assessed Tracks (₹2,499 each), each capstone-reviewed with a verifiable credential** — **MEL** (the MEL flagship, the Theory of Change and MEL Planning labs, and the Donor Reporting pack), **Data & Technology** (Data Visualization and AI for Impact, plus the R & Python and Sampling Design labs) and **Policy & Economics** (Development Economics and Politics of Aspiration, the Policy Analysis lab and the Governance Evaluation pack). The courses themselves stay free to study online; the paid layer is the assessed capstone and the verified certificate. Find them on the [Products page](https://www.impactmojo.in/products.html#programs).
+- **Verified Credential Upgrade (₹2,499)** — already worked through one of the five free credential pathways? Add just the assessed capstone and a verifiable credential for the pathway you completed, without re-buying content. Pick your pathway at checkout on the [upgrade page](https://www.impactmojo.in/credential-upgrade.html).
+
+### Added
+
+- Four new pages — `mel-assessed-certificate.html`, `data-tech-assessed-certificate.html`, `policy-economics-assessed-certificate.html` and `credential-upgrade.html` — templated from the AI-for-M&E track, reusing the existing UPI order → confirm flow (Netlify `certificate-track-order` form; the `product` field distinguishes each, and the upgrade page adds a `pathway` selector). Per-track UPI QR images added under `assets/images/`. Listed on `products.html`, `catalog.html`, `premium.html`, in `sitemap.xml` and the search index, and surfaced as cards in the Learning Pathways rail (`js/learning-pathways.js`). Assessed Tracks 1 → 4, plus the credential upgrade.
+
+## v10.87.0 — July 10, 2026 (Flagship parity across all 17 — diagrams, readings, and printable Course Notes)
+
+### For Learners
+
+- **Every flagship module now opens a concept diagram** — a clean, theme-aware, hand-drawn-style figure that illuminates the module's core idea, across all 17 flagship courses and 224 modules.
+- **Every flagship module now carries an open-access key reading** — a real, verified passage from a public-domain classic, a World Development Report, Our World in Data, a free textbook, a UN/agency document or an Indian Act, with a note on why it matters, opened from a button in the module.
+- **Course Notes — printable PDF for every flagship (₹350).** Buy the complete notes for any of the 17 flagship courses as one print-ready PDF you own — every module's core ideas, diagrams, worked examples and key readings, laid out to annotate and work through offline. The courses themselves stay free to study online. Find them on the [Products page](https://www.impactmojo.in/products.html#course-notes) or from the "Course Notes" button on each course.
+- **AI for Impact** refreshed for 2026 — the NLP module now covers how large language models have reshaped qualitative coding and summarisation since 2023, alongside the classical methods, with the data-governance caveats spelled out.
+- **Four new 101 courses** — free, self-paced interactive slide decks: **GenAI for Practitioners** (using LLMs responsibly in development work), **Data Protection & the DPDP Act** (India's 2023 data-protection law for NGOs), **Safeguarding & PSEA** (protection from sexual exploitation, abuse and harassment), and **Disability Inclusion** (rights-based, twin-track inclusion). The foundational library grows from 47 to 51 courses.
+
+### Added
+
+- Four native-HTML 101 decks at `/101-courses/{genai-practitioners,data-protection-dpdp,safeguarding-psea,disability-inclusion}.html` (37–40 slides each), listed on the 101 index, in `catalog_data.json`, `sitemap.xml` and the search index. Foundational count 47 → 51; total courses 64 → 68.
+- 17 new products at `/products/notes-<course>/` — one printable Course-Notes PDF per flagship, generated from the live course content, delivered on manual-UPI confirmation via the existing order → confirm → signed-download flow (files in the private `products` bucket; titles wired into `submission-created.mjs`). Listed on `products.html`, in `sitemap.xml` and the search index.
+
+### Changed
+
+- Content-freshness pass across all 17 flagships: time-sensitive figures year-stamped for durability (OBC/EWS ceiling, education-spend target) where they were stated as bare "currently".
+- Architecture cleanup (anti-fork): all 17 flagship courses are now served exclusively from the database. Removed the last in-repo course content — `supabase/seed-content/` and the five stale seed migrations (causal, intervention, livelihoods, nvc-rj, powerBI) — so no flagship module content lives in the repository. Course shells and the `course_content` table schema are unchanged; content is edited directly in the DB.
+
+## v10.86.0 — July 9, 2026 (Flagship parity — deeper NVC & Intervention modules)
+
+### For Learners
+
+- **Nonviolence in Practice** modules are now much deeper — every module carries a fully worked example, a hand-drawn concept diagram, richer definitions, and a reflection prompt to close on, with case scenarios grounded in South Asian settings.
+- **Designing What Works** modules gain a clear concept diagram each (problem trees, results chains, the delivery-chain cascade, the targeting-error matrix, the PDIA loop) and worked formulae where the design question is quantitative — value actually received from a transfer, last-mile coverage, chain completion, and cost per outcome.
+
+### Added
+
+- New reference: `docs/flagship-course-standard.md` — the canonical spec for what makes a course a flagship (design system, component catalog, and a per-course parity checklist), used to audit and level up courses.
+- Theme-aware inline-SVG diagrams (recolour with light/dark) across all 14 Intervention and 12 NVC-RJ modules; KaTeX formulae added to the quantitative Intervention modules.
+
+### Changed
+
+- NVC-RJ module content roughly tripled in depth (seed migration `20260709_seed_nvc_rj_content.sql` regenerated); the coaching call-to-action is now used sparingly (about one module in three) rather than on every module.
+- Intervention module content extended additively (seed migration `20260708_seed_intervention_content.sql` regenerated); existing prose and worked examples untouched.
+
+### Fixed
+
+- NVC-RJ course page: the background blobs and reading-progress bar had styles but no markup, so neither rendered — both are now instantiated.
 
 ## v10.85.0 — July 9, 2026 (New flagship — Nonviolence in Practice)
 
-**For learners:** a new flagship — **[Nonviolence in Practice: Communication, Resistance & Repair](https://www.impactmojo.in/courses/nvc-rj/)** — teaching three canonical traditions of applied nonviolence at depth: **Nonviolent Communication** (Marshall Rosenberg), **Non-Violent Resistance / New Authority** (Haim Omer), and **Restorative Justice** (Howard Zehr). It traces their indigenous and South Asian roots (panchayat justice, gram nyayalayas, ubuntu, Navajo peacemaking), takes the feminist and decolonial critiques seriously, and ends in facilitation fieldcraft and a capstone. 11 modules + capstone, a 48-term interactive lexicon, and an "Assess Yourself" self-check. Content served from Supabase (fork-protection model). Flagship count → 17.
+### For Learners
+
+- **Nonviolence in Practice: Communication, Resistance & Repair** — a new flagship on three canonical traditions of applied nonviolence, taught at depth: **Nonviolent Communication** (Marshall Rosenberg), **Non-Violent Resistance / New Authority** (Haim Omer), and **Restorative Justice** (Howard Zehr and the circle traditions). It traces their indigenous and South Asian roots (panchayat justice, gram nyayalayas, ubuntu, Navajo peacemaking), takes the feminist and decolonial critiques seriously, and ends in facilitation fieldcraft and a capstone. 11 modules plus capstone, a 48-term interactive lexicon, and an "Assess Yourself" self-check.
+
+### Added
+
+- New flagship course at `/courses/nvc-rj/` — a native HTML shell whose 11 modules are served from Supabase (`course_content`, seed migration `20260709_seed_nvc_rj_content.sql`), matching the platform's fork-protection model. Includes a companion `lexicon.html` (48 terms across NVC, NVR and Restorative Justice), an inline orientation, capstone and "Assess Yourself" self-check.
+- Cross-linked with the Gandhi and Social-Emotional Learning flagships and the Conflict-Sensitive Programming Lab.
+- Flagship count updated across the site: 16 → 17.
+
+## v10.84.0 — July 8, 2026 (New flagship — Designing What Works)
+
+### For Learners
+
+- **Designing What Works: Development Interventions from Model to Scale** — a new 14-module flagship on the craft of intervention and programme design: the models proven at population scale (the graduation approach, cash transfers, community health workers, self-help groups, teaching at the right level), the design principles behind them, and how to think about scale. Grounded in South Asian delivery systems — NRLM, ASHA, DBT, Pratham and BRAC — with an interactive lexicon and an "Assess Yourself" self-check.
+
+### Added
+
+- New flagship course at `/courses/intervention/` with a native HTML shell and 14 modules served from Supabase (`course_content`, seed migration `20260708_seed_intervention_content.sql`).
+- New **Practice & Design** track on the flagship courses page.
+- Flagship count updated across the site: 15 → 16.
+
+## v10.83.8 — July 8, 2026 (Join the PLC via form)
+
+### Changed
+
+- Joining the **Professional Learning Community** now goes through a short application form instead of an open WhatsApp group link — so the community stays a curated space for development practitioners. The "Request to Join" buttons across the homepage, community page, premium, account and updates pages all point to the form.
+
+## v10.83.7 — July 8, 2026 (Book Companions renamed to Reading Companions)
+
+### Changed
+
+- The **Book Companions** section is now **Reading Companions** — the collection includes journal articles, essays, chapters and reports, not only books, so the label was broadened across the site (hero, navigation, catalogue filter, premium, docs, search). URLs and filenames are unchanged. Pre-baked the new label in Hindi, Tamil, Bengali and Marathi.
+
+## v10.83.6 — July 8, 2026 (Real State of the Economy companion + translated-doc counts)
+
+### Added
+
+- **Real State of the Economy 2026** book companion — a reading companion to the AICC (Indian National Congress) research wing's economic counter-report, presented transparently as an opposition-party primary source to be read alongside official data.
+
+### Changed
+
+- Book Companions count updated across the site: 105 → 106.
+- Refreshed the Book Companions count (→106) in the Hindi, Tamil, Bengali and Marathi documentation.
+
+## v10.83.5 — July 8, 2026 (2 new companions — digital rights & AI literacy)
+
+### For Learners
+
+- **Poisoned Wells: DNS Censorship in India** (Karan Saini) — the largest study to date of DNS-based web censorship in India, for digital-rights and civil-society practitioners.
+- **How Image AI Works** — a plain-language explainer of how vision/image AI models actually work (patches, embeddings, CLIP, diffusion, multimodal LLMs), with every concept translated into social-sector use cases and risks.
+
+### Changed
+
+- Book Companions count updated across the site: 103 → 105.
+
+## v10.83.4 — July 8, 2026 (5 new companions — care economy, statistics, education & Gandhi)
+
+### For Learners
+
+- **Wages for Housework** (Kotiswaran, OUP) — India's experiment with unconditional cash transfers to women, and the care economy.
+- **The Story of My Experiments with Truth** (Gandhi) and **The Life of Mahatma Gandhi** (Louis Fischer) — Gandhi's own autobiography and the classic biography.
+- **Statistics for Non-Statisticians** (Madsen) — an applied, spreadsheet-based first course in statistics for practitioners.
+- **PINDICS / Teacher Self-Assessment** (NCERT) — India's teacher performance-indicator framework for education M&E.
+
+### Changed
+
+- Book Companions count updated across the site: 98 → 103. This is the final batch of a 48-companion expansion (55 → 103).
+
+## v10.83.3 — July 8, 2026 (12 new reading companions — papers & essays)
+
+### For Learners
+
+- **Twelve new interactive reading companions for key papers and essays**, each with section navigation, key concepts, a practitioner toolkit and an AI Q&A:
+  - **Social Safety Nets & Women's Agency** (Peterman et al., *Nature Human Behaviour*) — a meta-analysis of 93 RCTs across 45 countries.
+  - **Women's Work, Now Paid: Tamil Nadu's Urimai Thogai** (Kotiswaran, *World Development*) — a feminist take on cash transfers.
+  - **Intergenerational Transmission of Gender Attitudes** (Dhar, Jain & Jayachandran) — how gender norms pass across generations in Haryana.
+  - **Policies to Address Health Inequities** (Hayre et al., *BMC Public Health*) — an umbrella review and the Health Equity Pyramid.
+  - **Indian Muslims: Perceptions & Voting in 2024** (Jaffrelot & Ahmed) and **The Idea of Minority** & **Researching India's Muslims** (Hilal Ahmed).
+  - **Marxism in Translation** (Kaviraj) — Indian radical thought and the caste-class problem.
+  - **Gastro-Politics in Hindu South Asia** (Appadurai) — food, caste and hierarchy.
+  - **Two Talal Asad essays** — on the concepts of religion and ritual.
+  - **Rightist Violence: An Historical Perspective** (Wilson, ICCT) — a comparative history.
+
+### Changed
+
+- Book Companions count updated across the site: 86 → 98.
+
+## v10.83.2 — July 8, 2026 (9 new book companions — statistics, data & coding)
+
+### For Learners
+
+- **Nine new interactive book companions on statistics, data and coding**, each with chapter navigation, key concepts, a practitioner toolkit and an AI Q&A:
+  - **Introductory Statistics 2e** (OpenStax) and **Beginning Statistics** (Shafer & Zhang) — two open introductory statistics courses.
+  - **A Primer for Spatial Econometrics** (Arbia) — spatial weights, Moran's I, and spatial regression models.
+  - **Reading Charts** (Janaganamana Data Skill Lab) — a data-literacy lab on interrogating charts.
+  - **Learning About Learning** (NCTQ) — the six evidence-based instructional strategies.
+  - **NumPy: From Basics to Advanced** — a code-first guide to arrays and data work.
+  - **Introducing Python** (Lubanovic, 3rd ed.) — a hands-on Python 3 introduction.
+  - **Python Cookbook** (Martelli & Ascher) — the classic O'Reilly recipe collection.
+  - **Machine Learning Systems** (Reddi, Harvard) — the engineering of production ML systems.
+
+### Changed
+
+- Book Companions count updated across the site: 77 → 86.
+
+## v10.83.1 — July 8, 2026 (12 new book companions — research methods & M&E)
+
+### For Learners
+
+- **Twelve new interactive book companions on research methods, evaluation and impact measurement**, each with chapter navigation, key concepts, a practitioner toolkit and an AI Q&A:
+  - **Data-Driven Policy Impact Evaluation** (Crato & Paruolo) — counterfactual methods (DiD, RDD, IV, PSM) and microdata for policy.
+  - **Causality in Policy Studies** (Damonte & Negri) — a pluralist toolbox of causal-inference methods.
+  - **Challenges in Research Policy** (Sivertsen & Langfeldt) — research quality, metrics reform and open access.
+  - **A Guide to Responsible Research** (Marušić) — integrity, authorship, peer review and ethics.
+  - **Best Practices for Scale Development** (Boateng et al.) — building and validating measurement scales.
+  - **How to Conduct Qualitative Formative Research** (JHU CCP) — a step-by-step SBC field guide.
+  - **The Open Handbook of Experience Sampling** (Myin-Germeys & Kuppens) — designing and analysing ESM/EMA studies.
+  - **Doing Qualitative Data Analysis with NVivo** (Mortelmans) — a full course in coding and querying.
+  - **Co-design for Public Services** (Trischler et al.) — user-driven service design.
+  - **Designing Digital Interventions** (UNICEF) — human-centred design for digital health.
+  - **Health Inequality Monitoring** (WHO) — the equity-monitoring cycle and disaggregated data.
+  - **Programmatic Impact Guide for Non-Profits** (Lumina & NUS) — outputs vs outcomes and purposeful metrics.
+
+### Changed
+
+- Book Companions count updated across the site: 65 → 77.
+
+## v10.83.0 — July 8, 2026 (10 new book companions — political economy, theory & Indian politics)
+
+### For Learners
+
+- **Ten new interactive book companions**, each with chapter-by-chapter navigation, key concepts, a practitioner reflection toolkit, and an AI Q&A:
+  - **Hind Swaraj** (Gandhi) — the 1909 case for swaraj as self-rule, and the critique of modern civilisation and machinery.
+  - **Annihilation of Caste** (Ambedkar) — caste as graded inequality, inter-caste marriage, and the reply to Gandhi.
+  - **Elite Parties, Poor Voters** (Thachil) — how a party of the rich wins the votes of the poor through nonstate service.
+  - **Alternative Futures: India Unshackled** (Kothari & Joy) — radical ecological, political and economic alternatives for India.
+  - **On Populist Reason** (Laclau) — the theory of populism, hegemony, and how "the people" is constructed.
+  - **A Brief History of the Present** (Hilal Ahmed) — Muslims in New India, read through survey evidence.
+  - **The Vedic People** (Kochhar) — astronomy, geography and philology on the Aryan-origins debate.
+  - **Unlimited: Aspirational Politics** (Mukherjee) — mobile media, Digital India, and its structural limits.
+  - **Nineteen Eighty-Four** (Orwell) — surveillance, propaganda and information control, for civic-tech readers.
+  - **A Year of Havoc** (Oxfam India) — lived experience of India's 2021 COVID second wave.
+
+### Changed
+
+- Book Companions count updated across the site: 55 → 65.
+
+## v10.82.4 — July 7, 2026 (VaniScribe field transcription, now freemium & on-site)
+
+### For Learners
+
+- **VaniScribe — free AI transcription for field research.** Transcribe interviews, FGDs, and field recordings in 22 Indian languages right in your browser, including code-mixed Hindi-English speech. It's free to use — you bring your own Sarvam AI key (every new account gets ₹1,000 in free credits, ~33 hours of audio) and your key never leaves your device. Export to TXT, CSV, or JSON. For heavier fieldwork, a Premium companion notebook adds speaker labelling (who said what) and long-file batch processing.
+
+### Changed
+
+- VaniScribe now runs directly on impactmojo.in (under `/premium-tools/`) instead of a separate external site, and moved to a freemium model: the browser transcriber is free for everyone, while the advanced Colab batch notebook (speaker diarization, 60-minute files, 20-file batches) is a Professional-tier feature.
+
+## v10.82.3 — July 7, 2026 (DevData Practice & Visualization Cookbook now on-site)
+
+### Changed
+
+- **DevData Practice** and the **Visualization Cookbook** are now served directly from impactmojo.in (under `/premium-tools/`) instead of a separate external site, so they open in the same session as the rest of Pro Studio and no longer bounce through a separate sign-in wall. DevData Practice documents 36 open-source dataset generators (840k+ rows modelled on DHS / NFHS / ASER frameworks); the Visualization Cookbook covers 14 chart types with ready-to-run R, Python, and Excel code.
+
+## v10.82.2 — July 6, 2026 (Course self-assessments)
+
+### For Learners
+
+- **Check what you've learned — every flagship now ends with a self-check.** All 15 flagship courses now finish with a six-question auto-graded self-assessment (90 questions in all), each grounded in that course's own material. Pick an answer, see instantly whether it's right, and read a short explanation of the reasoning. No sign-in, nothing stored. (This also fixes the "Assess Yourself" links on Data Visualization and AI for M&E, which previously led nowhere.)
+
+## v10.82.1 — July 6, 2026 (AI Agents module ships early)
+
+### For Learners
+
+- **AI Agents for Evaluators is live now — a month early.** The Certificate Track's newest module teaches you to build no-code AI assistants for real M&E work: five agent patterns, two step-by-step build walkthroughs with copy-paste prompts, the ethics rules that keep you safe, and a capstone you can put in your portfolio. Free to read.
+- **Two new programmes are now easy to find everywhere** — Build Circles (four-week AI build cohorts where demoing wins your deposit back) and the AI for M&E Certificate Track are in the catalogue, the homepage menu, and the products page.
+
+## v10.82.0 — July 6, 2026 (Build Circles & the AI for M&E Certificate Track)
+
+### For Learners
+
+- **Build Circles — four-week AI build cohorts.** Pick a real M&E problem, build a working AI workflow with a small cohort on a weekly rhythm, and demo it on Demo Day. Free waitlist; the ₹1,000 seat deposit comes back to you when you demo, along with a verified certificate.
+- **AI for M&E Certificate Track (₹2,499).** Self-paced and assessed: a guided path through the AI for Impact course, the Counterfactual game, the full Critiquing Evidence practice pack, a real-work capstone with written feedback, and a verifiable certificate.
+
+## v10.81.1 — July 6, 2026 (New blog post: The Counterfactual Habit)
+
+### For Learners
+
+- **[What Would Have Happened Anyway? The Counterfactual Habit](https://www.impactmojo.in/blog/counterfactual-habit.html)** — a new plain-language blog post on the single most useful habit in impact evaluation: asking "compared to what would have happened anyway?" Learn the four traps that fool boards and funders — regression to the mean, self-selection, survivorship, and confounding shocks — the ladder of honest evaluation designs, and three questions to ask of any impact claim. No statistics background needed; pairs with the Counterfactual game and the Causal Inference course.
+
+## v10.81.0 — July 6, 2026 (Smoother theme switching, faster homepage)
+
+### Fixed
+
+- Every blog post now has the same three-way theme control (System / Light / Dark) as the rest of the site, and your choice sticks across pages and visits. The /courses and /games web addresses now take you straight to the course gallery and the Game Library.
+
+## v10.80.2 — July 6, 2026 (New Deep Dive: Platform & Gig Work in India)
+
+### For Learners
+
+- **[Platform & Gig Work in India](https://www.impactmojo.in/DeepDives/platform-gig-work-india.html)** — a new Deep Dive with 26 annotated readings on India's gig economy: how big it really is, what the work feels like for drivers, delivery partners and beauty workers, the new laws (Rajasthan's 2023 Act, the Social Security Code), the global debate, and how gig workers are organising. The 21st Deep Dive — pairs with the Livelihoods course and the Gender & Work timeline.
+- **All 15 flagship courses can now be downloaded for offline use** — six more courses (Gender, Public Choice, Public Policy, Causal Inference, Livelihoods, Power BI) joined the offline download list, so every flagship works without a connection once saved.
+
+### Fixed
+
+- Three blog posts had hidden, unusable menu buttons — now cleaned up; the theme toggle on those pages works again. The sidebar collapse button on the SEL, Gender, and AI courses now works on desktop.
+
+## v10.80.0 — July 5, 2026 (Counterfactual game, 15 Live Case Challenges, 6th timeline)
+
+### For Learners
+
+- **[Counterfactual: The Evaluation Game](https://www.impactmojo.in/Games/counterfactual-game.html)** — a new 10-minute game where you face eight real-world impact claims and pick the evaluation design that answers "what would have happened anyway?" Learn to dodge the eight classic traps that fool funders and boards — no statistics background needed.
+- **Six new Live Case Challenges — every flagship course now has one.** Stress-test an impact claim, spec a Power BI dashboard from messy data, design a graduation pathway for ultra-poor households, diagnose why textbook procurement keeps failing, manage a donor exit in Nepal, and draft a policy memo before a political window closes. That's 15 real-world challenges, one per flagship course.
+- **[Gender & Work in India, 1931–Today](https://www.impactmojo.in/timelines/gender-work-india.html)** — a new visual timeline of 18 landmark moments in how Indian women's work has been promised, protected, erased, counted, and contested — from the Karachi Resolution to SEWA, MGNREGA, the POSH Act, and today's care-economy debates. The sixth timeline in the collection.
+- **[R & Python for Development](https://www.impactmojo.in/labs/r-python-dev.html) — the full live-code course is here.** All seven modules now teach R and Python from absolute zero for development data work — wrangling, visualisation, and impact evaluation with real NFHS, ASER, PLFS and Budget data — with every line of code running live in your browser. Nothing to install.
+- **Twelve new Interactive Labs** — the labs collection has grown to 28 hands-on workbenches, now covering budget and fiscal analysis, climate risk and adaptation, conflict-sensitive programming, data feminism, digital public infrastructure, research ethics, grant writing, participatory methods, policy brief writing, stakeholder mapping, survey design, and systems thinking.
+
+### Fixed
+
+- **26 blog posts and 4 book companions are now findable in site search** — the entire Learning Loops back-catalogue (theory-of-change pitfalls, sample size, participatory MEL, quasi-experimental designs, and more) plus the Health Economics, Unlimited Memory, Public Health Equity & Ethics, and Python econometrics companions.
+
+## v10.79.33 — July 1, 2026 (R & Python live-code course — early access)
+
+### Added
+
+- **[R & Python for Development](https://www.impactmojo.in/labs/r-python-dev.html)** — a new interactive course that teaches R and Python from absolute zero for development data work, with real code running live in the browser via WebR and Pyodide (no installation). Early access: Module 1 is live; Modules 2–7 (real NFHS/ASER/PLFS/Budget data, wrangling, visualisation, impact evaluation) are in progress. (Not yet announced in the learner newsletter until the full course ships.)
+
+## v10.79.32 — July 1, 2026 (Eleven new Interactive Labs)
+
+The Interactive Labs collection grows from 16 to 27, with three new tracks — Research & Methods, Governance & Digital, and Climate & Environment.
+
+### For Learners
+
+- **[Climate Risk & Adaptation Lab](https://www.impactmojo.in/labs/climate-adaptation-lab.html)** — assess climate vulnerability, prioritise hazards on a risk matrix, and design context-specific adaptation strategies for South Asian communities, with a cost-benefit calculator.
+- **[Conflict-Sensitive Programming Lab](https://www.impactmojo.in/labs/conflict-sensitive-lab.html)** — apply Do No Harm principles, analyse conflict actors and drivers, and practise adapt/suspend/exit decisions for fragile settings.
+- **[Data Feminism & Intersectional Analysis Lab](https://www.impactmojo.in/labs/data-feminism-lab.html)** — analyse data through gender, caste and power: disaggregate, spot bias across the data lifecycle, and visualise intersectionally.
+- **[Digital Public Infrastructure Lab](https://www.impactmojo.in/labs/dpi-lab.html)** — understand India's DPI stack (Aadhaar, UPI, DigiLocker, ABHA, ONDC) and the DPDP Act 2023, and design programmes with ethical fallbacks.
+- **[Ethics & Research Integrity Lab](https://www.impactmojo.in/labs/ethics-research-lab.html)** — navigate consent, data privacy, positionality, ethics review, and real fieldwork dilemmas to protect your participants.
+- **[Grant Writing & Proposal Lab](https://www.impactmojo.in/labs/grant-writing-lab.html)** — match donors, build a theory of change, write compelling narratives, and budget credibly for fundable proposals.
+- **[Participatory Methods Lab](https://www.impactmojo.in/labs/participatory-methods-lab.html)** — master participatory rural appraisal, community mapping, focus-group facilitation, and participatory M&E.
+- **[Policy Brief Writing Lab](https://www.impactmojo.in/labs/policy-brief-lab.html)** — distil research into two-page briefs that move ministers, bureaucrats and media, with audience targeting and structure.
+- **[Stakeholder Mapping & Power Analysis Lab](https://www.impactmojo.in/labs/stakeholder-mapping-lab.html)** — map actors, interests and influence on a power–interest grid to design smarter interventions and coalitions.
+- **[Survey Design Lab](https://www.impactmojo.in/labs/survey-design-lab.html)** — craft survey instruments that measure what they claim: question wording, scales, bias tests, translation and piloting.
+- **[Systems Thinking & Complexity Lab](https://www.impactmojo.in/labs/systems-thinking-lab.html)** — map systems, build causal loop diagrams, use the iceberg model and leverage points, and manage adaptively.
+
+## v10.79.31 — July 1, 2026 (New Budget & Fiscal Analysis Lab)
+
+### For Learners
+
+- **[Budget & Fiscal Analysis Lab](https://www.impactmojo.in/labs/budget-fiscal-lab.html)** — a new hands-on lab that teaches you to read Union and State budgets like a practitioner: decode BE/RE/actuals, trace fund flows from Centre to beneficiary, calculate per-capita spends with an interactive calculator, and understand fiscal federalism and Finance Commission devolution. The first of several new labs being added to the collection.
+
+## v10.79.30 — July 1, 2026 (Free Tools section on the homepage)
+
+### For Learners
+
+- **New "Free Tools" section on the homepage** — the practitioner tools that are free to use (Sampling Toolkit, Research Question Builder, ToR Builder, Qualitative Insights Lab, Statistical Code Converter) now have their own clearly-labelled home, instead of sitting under "Premium Offerings." They've been removed from the premium showcase so nothing is double-listed.
+
+## v10.79.29 — July 1, 2026 (Homepage + Premium page reflect the free tools)
+
+### Fixed
+
+- **The homepage no longer locks the now-free tools.** The Research Question Builder, Qualitative Insights Lab and Statistical Code Converter cards were still gated (a free user couldn't click through). They're now open, retitled without "Pro", and badged **Free**.
+- **The Premium page now describes the freemium model** — the Explorer (free) tier lists the five free-to-use pro tools, the hero and FAQ say plainly that these tools are free to use with only export behind Premium, and the paid tiers now read "export from …" rather than implying the whole tool is paywalled.
+
+## v10.79.28 — July 1, 2026 (One Sampling Toolkit front door)
+
+### For Learners
+
+- **New [Sampling Toolkit](https://www.impactmojo.in/labs/sampling-toolkit.html) hub** — a single front door (also at **impactmojo.in/sampling**) that presents the free Sampling Basics primer (Level 1) and the Sampling Design Studio (Level 2) as a clear "learn it, then design it" path, with a short "which do I need?" guide. The navigation now shows one **Sampling Toolkit** entry instead of two separate links.
+
+## v10.79.27 — July 1, 2026 (Three more pro tools now free to use)
+
+### For Learners
+
+- **The ToR Builder, Qualitative Insights Lab and Statistical Code Converter are now free for everyone to use** — write a full Terms of Reference, code and analyse qualitative transcripts, or translate statistical code between R/Stata/SPSS/Python, all without a login. Exporting your work (copy, download, print) is the one Premium touch. That's four pro tools now on the free-to-use, premium-to-export model.
+- *(The AI Advisory Board stays Premium — it runs live AI for every session.)*
+
+## v10.79.26 — July 1, 2026 (Research Question Builder now free to use)
+
+### For Learners
+
+- **The [Research Question Builder](https://www.impactmojo.in/premium-tools/rq-builder.html) is now free for everyone.** Move from a vague idea to a testable, fundable research question with the PICO and SPIDER frameworks, a quality checklist and method suggestions — no login needed. Exporting your finished question (copy or download) is the one Premium touch. It's the first of the pro tools moving to this free-to-use, premium-to-export model.
+- **One canonical sampling tool** — the old standalone Sample Size Calculator now redirects into the Sampling Design Studio, which does everything it did and more.
+
+## v10.79.25 — July 1, 2026 (Sampling Studio: optimiser, validation, defend-note)
+
+### For Learners
+
+- **The [Sampling Design Studio](https://www.impactmojo.in/Labs/sampling-design-lab.html) gained three pro touches.** A **cluster cost optimiser** works out the most budget-efficient number of people per cluster from your travel and interview costs (free). A **validation panel** shows our engine reproducing standard textbook sample sizes — so you can check the maths, not just trust it (free). And **"Defend this number"** exports a donor/IRB-ready one-page justification — purpose, required sample, assumptions, formula and reviewer notes (Premium, like the other exports).
+
+## v10.79.24 — July 1, 2026 (Sampling toolkit: nav tidy-up + freemium)
+
+### Changed
+
+- **Moved the two sampling tools into the Specials → Practice & Programs menu** (out of the Learn dropdown), where the Sampling Basics primer and Sampling Design Studio now sit together as a toolkit.
+- **The Sampling Design Studio is now freemium** — designing your sampling strategy and seeing every sample size stays completely free; exporting/printing the sampling plan and the facilitator mode are Premium features. The Sampling Basics primer remains fully free.
+
+## v10.79.23 — July 1, 2026 (Sampling Basics — a beginner's primer)
+
+### For Learners
+
+- **New [Sampling Basics primer](https://www.impactmojo.in/Labs/sampling-basics-lab.html)** — a free, no-maths, ten-minute grounding in the ideas behind sampling: why we don't measure everyone, what makes a sample representative (with a live convenience-vs-random demo), margin of error and confidence (with a sample-size slider you can feel), clusters, and describing vs comparing — plus a plain-language glossary. It's the gentle **Level 1** that leads into the Sampling Design Studio, so people meeting sampling for the first time aren't dropped in at the deep end. The 15th ImpactMojo Lab.
+
+## v10.79.22 — July 1, 2026 (Sampling Design Studio — ICC library + two-level precision)
+
+### For Learners
+
+- **The [Sampling Design Studio](https://www.impactmojo.in/Labs/sampling-design-lab.html) now guesses less and defends more** — a built-in **ICC reference library** lets you pick a defensible intra-cluster-correlation by outcome (learning, immunisation, nutrition, WASH, income, empowerment and more) with the published range shown, instead of inventing the number that most affects a clustered sample size. The precision step is now split into two clear layers — **statistical rigor** (the sample you'd need in a perfect world) and **field reality** (clustering and non-response) — and every result shows both, so you can see exactly how much the field inflates your ideal sample.
+
+## v10.79.21 — July 1, 2026 (Sampling Design Studio)
+
+### For Learners
+
+- **New [Sampling Design Studio](https://www.impactmojo.in/Labs/sampling-design-lab.html)** — a free, guided lab that walks you from your evaluation question to a defensible sampling strategy (simple random, stratified, cluster or multistage), sizes each stakeholder group with the maths done properly (design effect, finite-population correction, power and minimum detectable effect, non-response buffers), explains the statistics as you go, and hands you a printable sampling plan. Includes a facilitator mode for trainers. The 14th ImpactMojo Lab.
+
+## v10.79.20 — July 1, 2026 (Game Library menu fix)
+
+### Fixed
+
+- **Game Library menu categories now filter correctly** — the category links under Platform → Game Library (Policy & Economics, MEL & Research, Gender & Equity, and the rest) each open the Game Library pre-filtered to that track instead of all landing on the same page. The Game Library page now reads `?track=` and `?type=` deep links.
+- **Corrected the Game Library breakdown** — the "134 games" it describes are 17 interactive simulations plus **117** puzzles (not 134); fixed the miscount on the homepage, Premium page, press kit and README.
+
+## v10.79.19 — June 25, 2026 (Telugu translation added)
+
+### For Learners
+
+- **The site now reads in Telugu (తెలుగు)** — pick Telugu from the language switcher to translate the interface and the 101 course pages, joining Hindi, Tamil, Bengali and Marathi. Brand names, tools and key terms are kept intact.
+
+## v10.79.18 — June 24, 2026 (Live Workshops & community course contributions)
+
+### For Learners
+
+- **New [Live Workshops & Events](https://www.impactmojo.in/events.html)** — free live online sessions you can register for, add straight to your calendar, and join on the day (Theory of Change clinics, sample size, gender-responsive MEL and more).
+- **[Teach with ImpactMojo](https://www.impactmojo.in/contribute.html)** — practitioners and researchers can now propose a course to publish free under CC BY-NC-ND, with full author credit and editorial support.
+
+## v10.79.17 — June 24, 2026 (Impact Dashboard, on-brand Research-to-Action, unified nav)
+
+### For Learners
+
+- **New [Impact Dashboard](https://www.impactmojo.in/impact-dashboard.html)** — log the real-world outcomes of applying what you learned (policy changes, programmes improved, people reached) and see the aggregate community impact. The community view is open to everyone; logging your own outcomes needs a free sign-in.
+- **The [Research to Action](https://www.impactmojo.in/research-to-action/) page now matches the rest of the site** — ImpactMojo display fonts, a gradient hero and floating paper-plane decorations.
+- **Cleaner, more consistent icons and navigation** — fixed broken icons across ~30 pages and brought the last few pages onto the standard top bar.
+
+## v10.79.16 — June 24, 2026 (Premium tools live & properly gated; flagship gallery complete)
+
+### For Learners
+
+- **The premium tools are now live and correctly access-controlled** — VaniScribe, DevData Practice, the Visualization Cookbook and the DevEconomics Toolkit are no longer "coming soon"; they open for subscribers and are now genuinely members-only (signed-out or non-subscriber visitors can't reach them, even with a direct link).
+- **The [Flagship Courses gallery](https://www.impactmojo.in/courses/) now shows all 15 courses** — Power BI for Practitioners was missing and has been added.
+- **One Theory of Change Workbench** — the duplicate standalone page now redirects to the canonical lab, so there's a single ToC builder.
+- **The [Catalog](https://www.impactmojo.in/catalog.html) is now a true master index** — it now also lists the free Tools & Features (Game Library, Peer Review, certificate verification, Partner API), interactive Timelines, Practice Packs and Dojos, with matching filters. Hero counts corrected to 62 courses · 13 labs · 134 games · 11 premium.
+
+## v10.79.15 — June 24, 2026 (Roadmap build-out: peer review, certificate verification, partner API + nav/sitemap fixes)
+
+### For Learners
+
+- **New [Flagship Courses gallery](https://www.impactmojo.in/courses/)** — one beautiful landing page for all 14 in-depth flagship courses (190 modules in total), with filters by theme and an expandable outline for every course, mirroring the 101-deck gallery.
+- **New [Interactive Labs gallery](https://www.impactmojo.in/Labs/)** — a single browsable landing for all 13 hands-on labs (Theory of Change, MEL design, policy analysis, storytelling and more), with theme filters.
+- **The [101 course gallery](https://www.impactmojo.in/101-courses/) is now in the main menu** — "Courses" in the Learn menu goes straight to the 47-deck gallery, and a new "Flagship Courses" entry opens the new flagship gallery. (Previously neither gallery was linked in navigation; "Courses" opened a pop-up that has now been retired in favour of the two galleries and the catalog.)
+- **[Peer Review](https://www.impactmojo.in/peer-review.html)** — review other learners' assignments and case analyses with a simple clarity/rigour/usefulness rubric, and see the feedback others leave on your own submissions.
+- **[Verify a certificate](https://www.impactmojo.in/verify.html)** — a fast, public portal where employers and recruiters can confirm an ImpactMojo certificate (or its Open Badge) by ID or link, no account needed.
+- **[Partner API](https://www.impactmojo.in/api-docs.html)** — a free, read-only API and docs page so organisations can pull the ImpactMojo course, game and content catalogue into their own systems.
+
+### Fixed
+
+- **Mobile menu no longer cuts off** — the slide-out navigation now sizes to the visible screen (dynamic viewport height), so the theme toggle and every item are reachable on phones.
+- **Power BI flagship link** now resolves to the live course instead of a dead URL.
+- Retired the Courses, Labs and Games pop-ups in the menu and footer in favour of the new galleries (`/courses/`, `/Labs/`, `/game-library`).
+
+## v10.79.14 — June 24, 2026 (All 16 book companions rebuilt + accessibility fix)
+
+### For Learners
+
+- **Every [book companion](https://www.impactmojo.in/BookSummaries/) now has the same clean reading experience** — light/dark theme, in-page translation, section navigation, key concepts, a practitioner toolkit with reflection prompts, and an Ask-the-book Q&A. The last 13 companions have been rebuilt to match, covering field experiments in economics, learning policy, health financing (*Paying for Health*), public-health equity & ethics, statistics with R, Python econometrics, small-sample-size methods, research design workflow, social norms & behaviour change, the circular economy, public innovation, public speaking, and memory technique.
+- **Catalog deck cards are easier to read** — the course-detail line on each card now meets accessibility contrast standards.
+
+## v10.79.13 — June 24, 2026 (Course-outline posters for every 101 deck)
+
+### For Learners
+
+- **Every [101 course deck](https://www.impactmojo.in/101-courses/) now has a course-outline poster** — a shareable one-page summary showing the full module breakdown, slide and module counts, and what's inside, before you open the 100-slide deck. Reach it from the new "Outline" link on any deck card.
+
+## v10.79.12 — June 24, 2026 (Marginalia essay 4 + 101 practice workbooks)
+
+### For Learners
+
+- **New Marginalia cartoon essay — [The Beneficiary Is Not a Job Title](https://www.impactmojo.in/specials/the-beneficiary-is-not-a-job-title/)** — ten drawings where the development sector's vocabulary (sensitised, hard-to-reach, vulnerable, captured, amplified, people-centred) is answered by the person it's used about, each footnoted with real evidence (Freire, Chambers, Arnstein, Spivak, Kabeer, Longwe, Oxfam, and more).
+- **Practice Workbooks for the 101 courses** — many [101 course decks](https://www.impactmojo.in/101-courses/) now have a companion practice workbook that turns each section into a concrete "Apply it" task and a reflection prompt, with notes saved in your browser. Live for MEL, Theory of Change, Impact Evaluation, Survey Design, Econometrics, Gender, and more — rolling out across all 47.
+
+## v10.79.11 — June 23, 2026 (101 deck gallery + companion rebuild + mobile fixes)
+
+### For Learners
+
+- **The [101 course gallery](https://www.impactmojo.in/101-courses/) now shows what's actually inside each course** — the real slide count plus whether it includes a quiz, glossary, interactive charts, and further reading. You can filter the gallery by those features, and the slide counts are now accurate per deck (100+ slides each; 4,700+ in total).
+- **Measuring Empowerment book companion rebuilt** — the [companion to the BMGF "What Gets Measured Matters" methods note](https://www.impactmojo.in/BookSummaries/measuring-empowerment-companion.html) now has the same reading experience as the rest of the library: light/dark theme, in-page translation, section navigation, and an Ask-the-book Q&A.
+- **Mobile tidy-up on the homepage** — the accessibility button no longer covers the headline, and the language switcher sits clear of the other on-screen buttons.
+
+## v10.79.10 — June 23, 2026 (Research to Action — Series 5, 6 & 7)
+
+### For Learners
+
+- **Three new poster sets on the [Research to Action](https://www.impactmojo.in/research-to-action/) page** — *Climate, Health & Resilience* (Series 5), *Home Truths* on how development work really plays out (Series 6), and *Policy & Programme Design* (Series 7). That's 30 more posters, bringing the album to seven series. Switch between them at the top of the album.
+
+## v10.79.9 — June 23, 2026 (Research to Action — Series 4)
+
+### For Learners
+
+- **New poster set — "Research Methods Without Panic" (Series 4)** on the [Research to Action](https://www.impactmojo.in/research-to-action/) page: ten posters that demystify core research methods — sampling, sample size, survey design, validity, reliability, qualitative interviews, focus groups, coding qualitative data, mixed methods, and research ethics. Switch series at the top of the album.
+
+## v10.79.8 — June 23, 2026 (Research to Action — Series 3)
+
+### For Learners
+
+- **New poster set — "Evaluation in Practice" (Series 3)** on the [Research to Action](https://www.impactmojo.in/research-to-action/) page: ten posters on doing evaluation well — theory of change, evaluation questions, process and outcome evaluation, contribution analysis, equity-focused and realist evaluation, implementation failure, rapid evaluation, and reporting that gets used. Switch series at the top of the album.
+
+## v10.79.7 — June 23, 2026 (Research to Action — Series 2)
+
+### For Learners
+
+- **New poster set — "Data to Decisions" (Series 2)** on the [Research to Action](https://www.impactmojo.in/research-to-action/) page: ten posters on turning data into good decisions — data quality, triangulation, monitoring, dashboards, administrative data, ethics, inclusive evidence, learning loops, qualitative data, and storytelling. Use the switcher at the top of the album to move between Series 1 and Series 2.
+
+## v10.79.6 — June 23, 2026 (Research to Action poster series)
+
+### For Learners
+
+- **New "Research to Action" poster series** — a visual walk through turning research into decisions and impact: asking the right question, choosing a design, sample size, indicators, bias, correlation vs causation, reading findings, and communicating so people actually use the evidence. Browse the spotlight album, open any poster full-size, or download them for your own workshops and classrooms. **Series 1 — 10 posters.**
+
+## v10.79.5 — June 19, 2026 (Push notifications)
+
+### For Learners
+
+- **Get reminders even when the tab is closed** — turn on browser push notifications from your account page (Notifications section) to get a nudge when your learning streak is about to lapse or a cohort deadline is near. It's per-device and fully optional — flip it off any time.
+
+## v10.79.4 — June 19, 2026 (Offline support restored)
+
+### For Learners
+
+- **The site works offline again** — install ImpactMojo to your home screen and downloaded flagship courses stay readable without a connection. Pages always load the latest version when you're online (no more stale content), and your course progress now syncs automatically once you're back on the network.
+
+## v10.79.3 — June 19, 2026 (Climate Action game light theme)
+
+### For Learners
+
+- **The Climate Action Challenge game now has a proper light mode** — warm, readable sand-and-brown colours that match the rest of the site, instead of the previous washed-out inverted look. Use the system/light/dark toggle in the top bar. It was the last game without a hand-designed light theme.
+
+## v10.79.2 — June 16, 2026 (Translation quality — deep audit, three review rounds)
+
+### Fixed
+
+- Completed a full multilingual audit of the Hindi, Tamil, Bengali, and Marathi course pages — **~870 strings corrected across three native-review rounds**. Beyond the first pass, the deeper rounds fixed: translated brand names (ImpactMojo, Tableau, Flourish, Econometrica), author surnames turned into common words ("North"→direction, "Black"→colour, "King"→monarch), mangled numbers ("700 million"→"700 crore", "8M+"→"8 minutes"), garbled acronyms (MEAL→"food", M&E→"graph", EPW→"death penalty"), reversed meanings ("decolonial"→"colonialist", "reforestation"→"deforestation", "Latest data"→"data not yet available"), wrong-sense terms ("Cases"→patients, "Causal"→"trickery", "stakes"→"claims", "agency"→"power"), and stray "text:" placeholder artifacts that had dropped real content. Added a protected-terms glossary (`data/i18n-glossary.json`) so brands, acronyms, author names, and numbers stay intact in any future translation. Legitimate technical terms were deliberately preserved.
+
+## v10.79.1 — June 16, 2026 (Translation quality fixes — Hindi, Tamil, Bengali, Marathi)
+
+### Fixed
+
+- Corrected context-blind machine-translation errors in the Hindi, Tamil, Bengali, and Marathi course pages (200 strings across all four languages). The bulk machine pass had rendered "development practitioner" as "doctor/physician", "Marginalia" as "edges/shores", "Understanding Development" as ungrammatical word-salad, "Field Companions" as "village residents"/"female friends", "Course Papers" as "exam papers", "Evidence-Based Practice" as "medical treatment", "Sixty-eight terms" as "eighty-six", and the brand name "ImpactMojo" as "Impact: Mojo" — all now read naturally and correctly. Legitimate technical terms (e.g. "biomedical sciences", causal-inference "treatment") were deliberately left untouched. The core UI strings were already hand-reviewed and unaffected.
+
+## v10.79.0 — June 11, 2026 (Live Case Challenges — real case packets)
+
+### For Learners
+
+- **Every Live Case Challenge now comes with downloadable case materials.** All 9 challenges have a full case packet — realistic documents and datasets to actually work the problem: a flawed logframe to redesign, a deliberately-bad nutrition dashboard plus a sample CSV, an anonymised AI-targeting dataset with built-in bias to audit, two costed nutrition interventions to compare, a GESI programme + mid-term review, Gandhi's writings and a satyagraha framework, an RTI Act primer + PMGSY guide + application template, an adolescent-nutrition KAP survey + BCC template, and a field-team profile + SEL competency framework. [Browse the challenges](/challenges.html)
 
 ## v10.78.0 — June 11, 2026 (Five canonical companions + a link & gating sweep)
 
-**For learners:** five new interactive book companions — **Poor Economics** (Banerjee & Duflo), **Why Nations Fail** (Acemoglu & Robinson), **Development as Freedom** (Sen), **Capital in the Twenty-First Century** (Piketty), and **India After Gandhi** (Guha).
+### For Learners
 
-**Fixes:** repaired ~20 broken internal links (Challenge resources and Dataverse skills no longer render dead links; capitalized `/Labs` & `/Games` redirects; wrong BookSummary filenames; course-link case mismatches); relabelled the Theory of Change Workbench as free (was mislabelled Premium); and gated four Pro tools (Research Question Builder & ToR Builder → Practitioner; Qualitative Insights Lab & Statistical Code Converter → Professional) that were fully usable signed-out. Book-companion count corrected to 54. Merged via [#623](https://github.com/ImpactMojo/ImpactMojo/pull/623).
+- **Poor Economics** (Banerjee & Duflo) — an interactive companion to the Nobel-winning case for fighting poverty through rigorously-tested interventions. [Read it](/BookSummaries/poor-economics-companion.html)
+- **Why Nations Fail** (Acemoglu & Robinson) — a companion to the Nobel-winning theory of inclusive versus extractive institutions. [Read it](/BookSummaries/why-nations-fail-companion.html)
+- **Development as Freedom** (Amartya Sen) — a companion to Sen's reframing of development as the expansion of human freedoms and the capability approach. [Read it](/BookSummaries/development-as-freedom-companion.html)
+- **Capital in the Twenty-First Century** (Piketty) — a companion to the landmark study of wealth and inequality. [Read it](/BookSummaries/capital-in-the-21st-century-companion.html)
+- **India After Gandhi** (Ramachandra Guha) — a companion to the definitive history of the world's largest democracy. [Read it](/BookSummaries/india-after-gandhi-companion.html)
 
-## 101 Series — native migration complete (June 2026)
+### Fixed
 
-Migrated **all 31 remaining Gamma-embedded 101 courses** to self-hosted native HTML decks (exactly 100 slides each), leaving **zero Gamma embeds**. Surfaced 4 previously catalog-only courses in the hub (40 → 44 foundational; 37 live + 7 coming). Added the reusable `scripts/deck-builder/` pipeline (spec → 100-slide deck), removed stale Gamma fallback URLs from the homepage, and fixed native-deck scaling on mobile (portrait phones now fit-to-width instead of a sliver). See [101 Course Decks](101-Course-Decks).
+- Repaired broken/dead links across the site: Live Case Challenge resources and Dataverse skill items no longer render dead links; capitalized `/Labs` and `/Games` directory links now resolve; corrected several wrong BookSummary filenames, course-link case mismatches, and dead "next steps" links in practice packs.
+- The Theory of Change Workbench is now consistently labelled free (it was mislabelled "Premium" in the catalog and search index despite being open to everyone).
+- The four Pro tools (Research Question Builder, ToR Builder, Qualitative Insights Lab, Statistical Code Converter) are now properly gated to their subscription tiers instead of being fully usable while only the homepage cards were locked.
 
-## v10.23.13 → v10.23.23 — May 2, 2026 (Native deck quality push)
+## v10.77.0 — June 10, 2026 (The Long View — "Who owns India")
 
-Eleven point releases delivering a comprehensive overhaul of the 7 native HTML 101 decks (`climate-essentials`, `dev-economics`, `inequality-basics`, `mel-basics`, `public-finance-budgeting`, `social-margins`, `work-labour-livelihoods`).
+### For Learners
 
-### Major changes (v10.23.13-17)
-
-- **101 Series landing page** at `/101-courses/` — 40-course filter+search grid; `/101` short URL redirect.
-- **Standardised end slide** across all 7 native decks — gradient "Thank You" headline, 3 themed CTAs (flagship / sibling 101 / All 101 Courses), CC BY-NC-SA meta footer.
-- **Section 12 vector primer expansion** in Social Margins 101 — 10 net-new slides covering tribal/Adivasi, religion, gender (broader), sexuality, disability, region/language, class, migration. Section 13 + practitioner toolkit close the deck.
-- **14 ECharts data slides** (2 per deck) — Sankey, area, chord, line panel, bubble panel, custom graph (no pies). Sources: Global Carbon Project, World Bank/RBI, WID, NSSO/PLFS, NITI Aayog MPI.
-- **Universal Resources & Practice cross-link** section across all 12 flagship pages — 7 colour-coded cards (Lab, NotebookLM, 101, BookCompanion, Handout, Dojo, Premium).
-- **Browse button redesign** across 118 inner pages — outline pill, hover fill, lift on translateY.
-- **Body emojis platform-wide → 0** — 21 remaining real-emoji chars replaced with bespoke Sargam SVGs.
-
-### Native deck polish (v10.23.18-22)
-
-- **Real `<table class="ctable">` improvements** — added inside vertical borders, `vertical-align:top`, dark-mode counterparts. Tables now read as proper grids.
-- **Slide-header logo** on every slide → `/101-courses/` (724 logo links updated). Single click back from any slide.
-- **Fullscreen button** redesigned as a visible dark pill (was 9px / 25% white). Doesn't cover the right-hand `www.impactmojo.in` text (added `padding-right:120px`).
-- **Bottom nav** auto-fade on idle (drops to 18% opacity after 2.2s, full on input).
-- **Auto-spacious mode** — sparse slides (<420 chars) get 30px titles + 17px body so they read with proper visual weight.
-- **Runtime overflow detection** — `ensureFit()` observes `scrollHeight > clientHeight` and applies `.compact` (escalates to `.ultra-compact` if needed). MutationObserver re-runs on slide change. No more clipped bullets at the bottom.
-- **7 new ECharts data slides** (1 per deck before End slide) — CO₂ per capita bar, sectoral GDP area, top-1% cross-country, ToC node-link, Tax-to-GDP comparison, MPI by social group, female LFPR line.
-- **Pseudo-table alignment hardening** — `.stat-grid` cards flex column with labels pushed bottom; `.col-panel` flex column; `.two-col` `align-items:start`.
-
-### Accessibility (v10.23.23)
-
-- **axe-core SERIOUS color-contrast** (failing CI since v10.23.16) **resolved** — eyebrow text on Resources & Practice cards bumped from 2.54-4.47:1 to 5.4-7.9:1 contrast. Same hue family preserved.
-- **Landmark warnings** resolved — `index.html` trust strip → `<aside>`, `bct-repository.html #compareBar` → `<aside role="region">`, all 12 flagship `.im-topbar` → `role="navigation"`.
-- **Image redundant-alt** — `.sidebar-logo-icon img alt="ImpactMojo"` → `alt=""` (7 flagships, decorative).
-
-## v10.23.0 — May 1, 2026 (Public Choice + Deep Dives + Content Audit)
+- **"Who owns India" — a new chart in The Long View** showing India's wealth concentration: two bars on one scale (the population, then total wealth, split among the same groups) with ribbons linking each. The bottom half of Indians hold about 6% of the wealth; the top 1% hold 40%. Built from the World Inequality Lab's *Income and Wealth Inequality in India, 1922–2023*. [See it](/the-long-view.html)
+- **A new "great" in the gallery** — PerThirtySix's *American Wealth Inequality*, the visualization that inspired the India chart, added to The Classics & Greats.
 
 ### Added
-- **Public Choice — 12th flagship course** at `/courses/pubchoice/` (13 modules + 83-term lexicon + AI Study Companion). Synthesises the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
-- **3 new 101-courses** as native HTML slide decks (1280×720, 12 sections each): *Caste Studies 101*, *Public Finance & Budgeting 101*, *Work, Labour & Livelihoods 101*.
-- **Deep Dives** — new content type at `/DeepDives/`: 5 curated annotated reading lists by Sukhmeet Bedi + ImpactMojo Editorial team. Mixed media (books, papers, podcasts, datasets), 2–4 sentence annotations per reading.
-- **Beyond Developmentality — Debal Deb** — 31st BookSummary companion (Earthscan 2009).
+
+- New `splitFlow` renderer in `js/longview-charts.js` (population-vs-resource bars with linking ribbons) and a `c-wealth` original on `the-long-view.html`, wired into `ORDER`/`DETAILS` so the standalone `chart.html?c=c-wealth` and prev/next navigation work. Added the PerThirtySix card to the gallery's masterworks list.
+
+## v10.76.1 — June 10, 2026 (Homepage + all courses translated & stored)
+
+### For Learners
+
+- **The homepage and all 15 flagship courses are now fully translated into Hindi, Tamil, Bengali, and Marathi — and stored with the site**, so they load instantly in your language with nothing to fetch. ~3,650 phrases per language are now built in. Other pages keep filling in automatically as you read.
 
 ### Changed
-- **Foundational course count: 38 → 41**. Work-Labour-Livelihoods 101 supersedes both *Decent Work* and *Livelihoods 101* (deleted with 301 redirects).
-- **Performance**: extracted 215 KB inline `<style>` from `index.html` to `/css/imx-main.css` (cacheable, parallel-loadable). Index dropped from 645 KB raw / 96 KB brotli → 431 KB / 64 KB. Repeat-visit TTFB improved from ~1.4s to **175 ms** (8× faster) via Netlify edge caching.
-- **Specials nav** restructured into 4 collapsible accordion subgroups (Reference Libraries, Long-form Reading, Practice & Programs, Behind the Scenes) replacing flat 13-item dropdown.
-- Reference library proxies cleaned up — eliminated `on-web.link` shortlinks via Netlify Edge Functions.
 
-### Fixed (Group 1–8 content audit batch)
-- **Reference Library count drifts** — ImpactLex (1,200 vs actual 1,055), DevDiscourses, FieldCases — aligned across catalog, homepage, FAQ.
-- **Search-index** — backfilled 27 missing entries (BookSummary, Reference, Handout) and corrected 3 stale catalog descriptions.
-- **Games** — emoji → SVG migration in climate-action and public-health games. Stale `101.impactmojo.in` links replaced with self-hosted paths. `im-topbar` injected into all 16 games.
-- **Labs** — `toc-lab` Browse button added. 2 mistyped lab catalog entries corrected.
-- **Premium tools** — duplicate Code Converter Pro entry removed. Renamed *Qualitative Research Lab Pro* → *Qualitative Insights Lab Pro* (8 occurrences). 4 missing tools backfilled (TOC Workbench Pro live; DevData Practice / Visualization Cookbook / DevEconomics Toolkit coming soon). Filter chip 7 → 9.
-- **BookSummaries** — 30 of 31 verified clean. Replaced **54 emoji instances** in dt-companion (Design Thinking) with inline Sargam-style SVGs across 24 unique characters. All 31 catalog titles confirmed to match canonical `<title>` in source files.
-- **Flagship modules** — 8 catalog/homepage drifts aligned across 12 courses (Gandhi/Devecon homepage, Dataviz/DevAI catalog, MEL both, SEL catalog).
-- **Handouts** — fixed render bug in `handouts.html` (TRACK_MAPPING had 5 of 6 stale folder-name keys → only Policy & Economics rendered with proper colour/order; the other 5 tracks fell into "Other Resources" alphabetical fallback). Fixed all 5 + added 4 missing mappings. Replaced **1,317 emoji instances** across 63 handouts (144 unique characters) with inline Sargam-style SVGs. Renamed `South Aisa Region/` → `South Asia Region/`. Corrected 400+ → 85 count.
-- **README + 18 docs files** — backfilled all stale counts (11→12 flagships, 38→41 foundational, 48→53 courses, 400+→85 handouts, 11→12 NotebookLM).
-- **Mobile** — sitewide ≤768px padding floor on top-level sections.
-- **Specials nav** — all 13 items now use absolute URLs. `js/router.js` now respects hash fragments.
-- **DevEcon CSS shim** — defined missing `--indigo`, `--cyan`, `--orange`, `--success` aliases (17 components were referencing undefined vars).
-- **Catalog accessibility** — `.track-filter.active` failed WCAG AA contrast — fixed to amber-700 light / sky-300 dark.
-- **`faq-bank.js` line 167** — stray `""` syntax error was killing the whole file's parsing — fixed.
+- Translations now load as a shared common dictionary (`i18n/<lang>.json`) plus per-page files (`i18n/pages/<lang>/<page>.json`), so each page only downloads its own strings. Generated once via `scripts/bulk-translate.py` through the Sarvam endpoint and frozen into the repo; the live fallback stays on as a safety net for anything not yet stored.
 
-## v10.22.0 — April 29, 2026 (Deep Dives launch)
+## v10.76.0 — June 10, 2026 (Evaluation Essentials Kit — now all 27 products)
 
-5 curated annotated reading lists shipped at `/DeepDives/`. Open call for guest curators.
+### For Learners
 
-## v10.21.0 — April 28, 2026 (Infrastructure)
+- **The Evaluation Essentials Kit now includes every product** — all 12 templates, all four workbooks, both trainer decks, plus the four refreshers, two formulae posters and three field checklists. That's 27 products (worth ₹6,373 bought separately) in one download for **₹2,499** — over 60% off. [Get the kit](/products/evaluation-essentials-kit/)
 
-`.claude/` directory setup — modular instructions, skills (auto-invoked workflows for content management + API ops), agents (subagent personas), commands, hooks. Living documentation system across `memory.md`, `rules/`, and skill definitions.
+### Changed
 
-## v10.20.0 — April 23, 2026 (Beyond Developmentality)
+- Re-scoped the Evaluation Essentials Kit from 15 → all 27 products and repriced ₹1,999 → ₹2,499. Rebuilt the kit zip (32 files — the 27 products, with the five Excel templates flattened to XLSX + Word companion guide) and re-uploaded it to the private fulfilment bucket. Updated the kit landing page (contents, price, lede, delivery steps, form, UPI amount), the new amount-encoded UPI QR (`upi-evaluation-essentials-kit-2499.png`, old ₹1,999 QR removed), the `products.html` bundle card, the kit cross-sell box on all 15 member product pages, and the money-flow runbook.
 
-Added 31st BookSummary: *Beyond Developmentality* — Debal Deb (Earthscan, 2009). Eco-socialist critique with 8 neo-classical myths, "developmentality" as Foucauldian epistemic apparatus, inclusive freedom, strong sustainability grounded in the Basudha farm counter-evidence. **Brand refresh across all 31 book summaries** — every companion now passes the 14-item ImpactMojo brand checklist.
+## v10.75.0 — June 9, 2026 (Premium Calculators)
+
+### For Learners
+
+- **Two new premium Excel calculators** join the Products & Kits store — each an editable spreadsheet plus a Word companion guide:
+  - **Evaluation & Research Costing Calculator** (₹12,000) — cost any study from the ground up: turn a sample size into enumerator-days, then a funder-ready budget with phase splits, three scenarios and India 2026 benchmarks. [View](/products/evaluation-costing-calculator/)
+  - **Programme Unit Economics & Pricing Calculator** (₹15,000) — price a product or training line and test whether the model works: unit economics, LTV vs CAC, market sizing, and a five-year path to break-even. [View](/products/unit-economics-calculator/)
+- **Refreshed product samples** — the free watermarked previews across the store now reflect the rewritten v2.0 templates, with fuller worked sections.
+
+- **Every Excel template now comes with a Word companion guide** (Logframe, Activity Budget & Costing, Proposal Scoring, Stakeholder Map, Results Framework) — delivered together as a zip.
+
+### Added
+
+- New "Premium Calculators" category on `products.html` (`#calculators`) and two product landing pages under `/products/`. Search-index, sitemap, UPI QR codes, and the order→file delivery map all wired up; the two calculator masters (XLSX + guide, zipped) added to the private fulfilment bucket.
+- **Refreshed the entire fulfilment bucket** from the rewritten v2.0 masters — all 27 product files re-uploaded, the 5 Excel templates re-zipped with their new Word guides (delivery map updated `.xlsx`→`.zip`), and the Evaluation Essentials Kit bundle rebuilt.
+
+## v10.74.0 — June 9, 2026 (Advisory Board Pro)
+
+### For Learners
+
+- **Advisory Board Pro** — a new Professional-tier tool where you pose a real development-sector dilemma and a panel of AI advisors (a development economist, a field practitioner, a behavioural scientist, and a critic) debate it from every angle before the moderator synthesises. Add your own discussion points to steer the debate, and export the full transcript. A free read-only preview shows a worked example. [Launch](/premium-tools/advisory-board-pro.html)
+
+### Added
+
+- `premium-tools/advisory-board-pro.html` + `/api/advisor-panel` orchestrator. Each seat is voiced by a different model (Groq-hosted Llama 3.3 70B, Llama 4 Scout, Llama 3.1 8B, and GPT-OSS 120B) so the advisors sound genuinely distinct; the browser requests one turn at a time to keep every call short. Gated to the Professional tier two ways: the page hides the live tool client-side via `ImpactMojoAuth`, and the function independently verifies the Supabase session + `subscription_tier` before spending on any LLM call. Per-user daily quota as defence in depth. Brings the premium-tools lineup to 10.
+
+## v10.73.4 — June 9, 2026 (Fix: flagship course content not loading)
+
+### Fixed
+
+- **Flagship course modules now load again for returning users.** If your saved login session had gone stale, the course-content service rejected the whole request, so *no* modules appeared (just "Unable to load course content"). The loader now retries anonymously on that error, so the public module always loads — and signing in again restores the gated modules.
+
+## v10.73.3 — June 9, 2026 (Homepage navigation translated)
+
+### For Learners
+
+- **The full site navigation, homepage hero, and trust bar now read in your language instantly** — Hindi, Tamil, Bengali, and Marathi. Since the menu appears on every page, this lifts the translated experience across the whole site (409 hand-checked strings now built in).
+
+## v10.73.2 — June 9, 2026 (More translations + live fill-in)
+
+### For Learners
+
+- **Much more of the site now reads in your language.** Added a second batch of hand-checked Hindi, Tamil, Bengali, and Marathi translations covering course titles, section headings, buttons, and the purchase flow (357 common strings in all). On top of the instant built-in translations, the rest of a page's text now fills in automatically as you read it — so whole pages, not just the menus, switch language.
+
+### Changed
+
+- Re-enabled the live `/api/translate` fallback (Sarvam Mayura, server-cached) now that the account has credits. It runs *after* the static dictionary is applied, so the shell still renders instantly and only the long-tail body content is fetched and cached. Disable per-page with `window.IMX_LIVE_TRANSLATE = false`.
+
+## v10.73.1 — June 9, 2026 (Language switcher fix + hard-wired translations)
+
+### For Learners
+
+- **The site now switches language instantly — no spinner, no waiting.** Hindi, Tamil, Bengali, and Marathi translations of the navigation, footer, and common labels are now built into the site itself, so picking a language is immediate and works even offline. We're expanding the translated text page by page.
+
+### Fixed
+
+- **Language switching no longer hangs on an endless spinner.** Pages were loading two competing translation systems at once — the legacy Google Translate widget and the newer Sarvam-backed switcher — and they fought each other in a DOM-mutation loop that kept the globe spinner running forever. Removed the legacy Google Translate widget (`js/translate.js`) from every page and standardised on the single switcher.
+
+### Changed
+
+- **Translations are now static-first.** The switcher (`js/translate-sarvam.js`) loads a hard-wired dictionary shipped at `/i18n/<lang>.json` (built once by `scripts/build-i18n.py` from a human-reviewed `i18n/overrides/` layer) and applies it synchronously — no API call, no credits, no spinner. The live Sarvam fallback is now opt-in only (`window.IMX_LIVE_TRANSLATE`), so the page can never hang on the network again. Batch 1 covers the 121 most-repeated site-wide shell strings.
+
+## v10.73.0 — June 8, 2026 (12 new downloadable products)
+
+### For Learners
+
+- **More to buy on the Products page:** 3 new fill-in **workbooks** (MEL from Scratch 90-day, Theory of Change workshop, Survey design — ₹499), 4 one-page **concept refresher sheets** (sampling, causal designs, OECD-DAC, quant/qual/mixed — ₹99), 2 A3 **formulae posters** (MEL & statistics, econometrics — ₹149), and 3 practical **checklists** (field readiness, ethics & DPDP consent, proposal review — ₹99). Editable items stay Word/Excel; references are branded print-ready PDFs.
+
+### Added
+
+- 12 product landing pages under `/products/`, branded full files (workbooks .docx; refreshers/posters/checklists .pdf) in the private Supabase bucket, per-price UPI QRs, and the one-click fulfilment map extended to cover them. Added to the products page and sitemap.
+
+## v10.72.0 — June 8, 2026
+
+### Changed
+
+- **ToR Builder is now ToR Builder Pro**, a standalone premium tool alongside the other Pro tools: moved to **`/premium-tools/tor-builder.html`** (old paths 301-redirect), listed in the Premium Tools lineup on the Products page and catalog, and now **mentioned in the body of the "How to Write a ToR" blog post** (in the three-dimensions section) as well as the further-reading list.
+- **Products page trimmed of services** — Coaching and Workshops removed; only a single tiny "Subscribe by UPI" line remains. It's a products page now, not a services page.
+
+## v10.71.0 — June 8, 2026
+
+### Changed
+
+- Moved the **ToR Builder** from `/BookCompanionTools/tor-generator.html` to **`/tools/tor-builder.html`** — it's a practitioner tool, not a book companion. The old URL 301-redirects to the new one, and all references (catalog, search index, sitemap, the ToR Practice Pack, the ToR blog, the ToR product page) were updated.
+
+## v10.70.1 — June 8, 2026 (One-click order fulfilment)
+
+### Added
+
+- Every UPI "I've paid" submission (products and subscriptions) now auto-emails the admin a single **Confirm & deliver** button (`netlify/functions/submission-created.mjs`). Clicking it (`/api/confirm`, HMAC-signed) emails the buyer a 7-day signed download link, or marks the subscription paid and active — no manual commands. UPI can't be auto-verified, so this keeps the one human glance ("did the money arrive?") and automates everything else.
+
+## v10.70.0 — June 8, 2026 (UPI subscriptions — no gateway, no fees)
+
+### For Learners
+
+- **Subscribe to Premium by UPI** at [/subscribe/](https://www.impactmojo.in/subscribe/) — pick Practitioner or Organisation (monthly or annual), pay by UPI, and you're activated within 24 hours. No card and no auto-debit: for monthly plans we email a fresh UPI QR each cycle, and you renew only if you want to.
+
+### Added
+
+- `subscriptions` + `subscription_payments` tables in Supabase; `/api/subscribe` (creates the subscription + first invoice + emails a UPI pay link), `subscription-billing` (monthly scheduled function that raises each due invoice with a fresh QR/reference and emails it), `/api/sub-admin` (admin reconciliation), and a client-side QR pay page at `/subscribe/pay/`. Linked from Premium and the Products page.
+
+## v10.69.0 — June 8, 2026 (The full gated product store)
+
+### For Learners
+
+- **15 practitioner products, each with its own page** — ToR, Logframe, Budget & Costing, MEL Plan, Proposal Scoring Rubric, Survey Instrument, FGD Guide, Donor Report, Stakeholder Map, Theory of Change Canvas, Results Framework, Data & Consent pack (₹199 each), the Commissioning Workbook and two Trainer Decks (₹499), and the **Evaluation Essentials Kit** bundle (₹1,999). Every product page has a value diagram, free watermarked sample pages, and a UPI / WhatsApp checkout; the editable file is emailed within 24 hours of payment.
+
+### Added
+
+- `/products/<slug>/` landing pages for all 15 products + the bundle, sharing `/css/product.css`; deep-watermarked samples + per-product UPI QR codes; `netlify/functions/mint-download.mjs` (admin) to issue signed download links from the private store.
+
+### Changed / Security
+
+- Products page rebuilt around the gated pages (no free direct downloads). The full files now live in a **private Supabase Storage bucket** (+ a Google Drive master), never the public site; the previously public `/downloads/` master files were removed from the repo.
+
+## v10.68.0 — June 8, 2026 (Gated product pages — ToR Template pilot)
+
+### For Learners
+
+- **ToR Template — full product page** at [/products/tor-template/](https://www.impactmojo.in/products/tor-template/): a long-form landing page with a value diagram, watermarked sample pages, a ₹199 UPI checkout (QR + ID) and a simple order form. The editable file is emailed within 24 hours of payment. This is the pilot for a 15-product, gated store.
+
+### Added
+
+- `products/tor-template/index.html` (gated landing page), a deep-watermarked sample (`downloads/samples/`), and a UPI QR (`assets/images/upi/`). The Products page ToR card now links to this page (₹199) instead of a free download. Added to sitemap.
+
+
+
+## v10.67.0 — June 8, 2026 (Real downloadable products)
+
+### For Learners
+
+- **Templates, Workbooks & Decks** — the Products page now leads with real, editable files you download and own: a **ToR** template, **Logframe**, **Activity Budget & costing** (with live formulas), **MEL Plan**, **Proposal Scoring Rubric**, a **Commissioning Research workbook**, and an **Introduction to MEL trainer deck** with facilitator notes — plus a one-click **Evaluation Essentials Kit** bundle. Free to use and adapt under CC BY-NC-ND 4.0.
+
+### Changed
+
+- `/products.html` restructured to be product-first: downloadable templates/workbooks/decks at the top, then Practice Packs and premium tools, with memberships and services moved into a compact "Plans & Services" strip at the bottom.
+
+### Added
+
+- `downloads/` — 7 generated Office files (.docx/.xlsx/.pptx) + a bundled .zip. Evaluation Essentials Kit added to `search-index.json`.
+
+## v10.66.2 — June 8, 2026
+
+### Changed
+
+- Discoverability: **Products & Kits** added to the Learn nav dropdown (all 14 nav pages incl. the homepage) and to the site footer; **System Status** + **Products & Kits** now both sit in the footer across the top-level pages. The ToR Builder remains discoverable via the catalog (Labs) and the ToR Practice Pack / blog cross-links.
+
+## v10.66.1 — June 8, 2026
+
+### Fixed
+
+- The Long View companion pages (gallery, evidence map, numbers in the news): the "← The Long View" topbar back-link wrapped onto multiple lines and collided with the logo on narrow phones — it now stays on one line, with a tighter mobile topbar layout.
+
+### Changed
+
+- Status alert emails now send from the verified `notifications@impactmojo.in` address (status monitoring is now wired to GitHub-issue + email alerts).
+
+## v10.66.0 — June 8, 2026 (New visualisation in the gallery)
+
+### For Learners
+
+- **"Which Jobs Are Most Exposed to AI"** added to the visualisation gallery (The Long View → The classics & the greats) — the Washington Post's bubble field of US occupations plotting AI exposure against adaptability, sized by workforce. Added under a new **Work & Technology** topic filter.
+
+## v10.65.0 — June 8, 2026 (ToR Builder + Products & Kits hub)
+
+### For Learners
+
+- **ToR Builder** — a free interactive tool that turns structured prompts into a complete, professional Terms of Reference plus a costing sheet, exportable as Markdown or PDF. It encodes the ImpactMojo ToR framework (the three dimensions of enquiry, with method suggestions), autosaves as you type, and ships with a worked example. Find it in the catalog under Labs, or alongside the ToR Practice Pack and the "How to Write a ToR" guide.
+- **Products & Kits** — a single page that gathers everything you can buy on ImpactMojo (memberships, all 18 Practice Packs, premium tools, coaching and workshops) and links straight to each, while making clear that the bulk of the platform stays free.
+
+### Added
+
+- `/BookCompanionTools/tor-generator.html` (ToR Builder) wired into the catalog (Labs), `search-index.json`, `sitemap.xml`, and cross-linked from the ToR Practice Pack and ToR blog post.
+- `/products.html` curation hub linking existing paid resources (no duplicated content); added to `sitemap.xml` and footer links.
+
+## v10.64.0 — June 8, 2026 (Status monitoring: real uptime + auto-alerts)
+
+### For Learners
+
+- **Real 90-day uptime on the Status page** — the status page now shows true availability measured across all visitors (not just your own browser), backed by a server-side health check that runs every 15 minutes. A "System Status" link now appears in the site footer across the platform.
+
+### Added
+
+- Server-side status monitoring: `netlify/functions/status-probe.mjs` (scheduled every 15 min) probes all 11 components, stores a 90-day history in Netlify Blobs, and is flap-resistant (an outage is only declared after 2 consecutive failed checks). `netlify/functions/status-history.mjs` serves that history at `/api/status-history` for the page to render.
+- Automated incident alerts: on a confirmed outage the probe auto-opens a GitHub issue (auto-closed on recovery) and sends an email via a new self-contained `supabase/functions/status-alert` function (Resend). Light auto-remediation fires a Supabase keepalive when the backend looks down (the common free-tier auto-pause). Both alert paths degrade gracefully when their credentials are absent.
+- "System Status" footer link added across 33 top-level pages.
+
+### Fixed
+
+- Status page no longer reports the Supabase backend as "down": the probe now sends the public anon key to `/auth/v1/health` (which 401s without it) and treats any non-5xx response as reachable.
+
+## v10.63.0 — June 8, 2026 (System Status page)
+
+### For Learners
+
+- **System Status** — a live status page at [/status.html](https://www.impactmojo.in/status.html) that checks every part of ImpactMojo in real time — the website, course catalog, game library, resource library, blog, docs, search, accounts, translation, and hosting. Each component is probed live from your browser and refreshes automatically every 60 seconds, with a colour-coded "All Systems Operational" banner and a rolling 90-day uptime view.
+
+### Added
+
+- New `status.html` with client-side health probes for 11 components across two groups (Website & Pages, Data & APIs); auto-refresh every 60s, 10s timeout, >2s = degraded; 90-day uptime strip from `localStorage`. Added to `sitemap.xml` and footer Resources links.
+
+## v10.62.0 — June 7, 2026 (Two new data-literacy pages for The Long View)
+
+### For Learners
+
+- **Numbers in the News** — a reader's field guide to the statistics that pass for facts. Eight ways numbers mislead — the missing denominator, percent vs percentage points, base rates and false positives, the truncated axis, the cherry-picked baseline, margin of error, correlation vs causation, and survivorship bias — each with a small interactive example you can poke at, plus a pocket checklist of questions to ask any number. Find it under **The Long View**.
+- **The Evidence Map** — an interactive guide to evidence gap maps: how to read what works in development, how strong the evidence is, and where the gaps are. Includes a clickable illustrative map for the education sector and links straight to the authoritative, continuously-updated maps from 3ie, Cochrane, the Campbell Collaboration and J-PAL. Find it under **The Long View**.
+
+## v10.61.0 — June 7, 2026 (AI and Development — a new Deep Dive)
+
+### For Learners
+
+- **AI and Development** — a new curated Deep Dive that separates what artificial intelligence has genuinely achieved for anti-poverty work from what is merely being sold. Thirteen annotated readings hold two stories together: the breakthroughs (predicting poverty from satellites and phone data, AI against the SDGs) and the critique (decolonial AI, data colonialism, the politics of training data, Crawford's *Atlas of AI*), before turning to digital public infrastructure, the large-language-model moment, and what an equitable AI agenda would require in the Global South. Find it under **Deep Dives**.
+
+## v10.60.0 — June 7, 2026 (Climate Migration in South Asia — a new Deep Dive)
+
+### For Learners
+
+- **Climate Migration in South Asia** — a new curated Deep Dive on how a warming climate is reshaping where people in the region can live and work. Thirteen annotated readings move from the science and the headline projections (the IPCC's AR6, the World Bank's *Groundswell*) through the framing that reshaped the field — migration as adaptation, and the "trapped populations" too poor to move — into South Asia's specific deltas, coasts, and drylands, and out to the hard questions of protection, Loss and Damage, and who pays. A clear-eyed guide past the "climate refugee" headlines. Find it under **Deep Dives**.
+
+## v10.59.0 — June 7, 2026 (The Care Economy — a new Deep Dive)
+
+### For Learners
+
+- **The Care Economy** — a new curated Deep Dive on the unpaid work that holds every economy up, and that the national accounts still refuse to count. Fourteen annotated readings run from the feminist economics that exposed the gap (Marilyn Waring, Nancy Folbre, Shahra Razavi's "care diamond") through the time-use data that finally measured it (India's 2019 survey, the ILO's global estimates, Oxfam's *Time to Care*) to Diane Elson's Recognize–Reduce–Redistribute agenda now written into the SDGs — with a close look at why the care burden falls so heavily on women in South Asia. Find it under **Deep Dives**.
+
+## v10.58.0 — June 7, 2026 (The Stunting Puzzle — a new Deep Dive)
+
+### For Learners
+
+- **The Stunting Puzzle** — a new curated Deep Dive reading list on why South Asia's children are among the most stunted in the world despite rising incomes. Thirteen annotated readings move from the puzzle itself (the "Asian Enigma") through how stunting is measured and what it costs over a lifetime, into the contested causes — maternal nutrition and women's status, sanitation and the first 1,000 days — and out to the evidence on what works, from Bangladesh's surprising decline to India's POSHAN Abhiyaan. Find it under **Deep Dives**.
+
+## v10.57.0 — June 7, 2026 (Logframe 101 — the logical framework, built from the results chain up)
+
+### For Learners
+
+- **Logframe 101** — a new free, 100-slide course on the logical framework, the matrix nearly every funder asks for. It builds the tool from the results chain up: inputs, activities and outputs (what you control) through outcomes (what you influence) to impact (what you contribute to), with the output-to-outcome gap and attribution made plain. Then it works through the four columns — results, indicators (SMART, with baselines and disaggregation), means of verification, and the assumptions and risk that keep the matrix honest — before showing how to build it, test it vertically and horizontally, and weigh its real critiques and alternatives (outcome mapping, adaptive management). Practical throughout, with donor formats and worked examples. Find it under **101 Courses**.
+
+## v10.56.0 — June 7, 2026 (Data Visualization 101 — the companion course to The Long View)
+
+### For Learners
+
+- **Data Visualization 101** — a new free, 100-slide course on turning numbers into honest, clear charts, and the natural companion to *The Long View*. It works through what a chart is actually for, the grammar of marks and channels (why position beats colour), how to choose a chart from your question, and a full section on the ways charts mislead — truncated axes, dual axes, cherry-picked windows, radius-vs-area, correlation drawn as causation, and Simpson's paradox. Further sections cover colour (sequential, diverging, qualitative, and colour-blind-safe palettes), writing titles and annotations, designing readable tables, showing spread and uncertainty, mapping data honestly (rates not counts, cartograms, classification), audience and accessibility, and a practical workflow with tools and reading. Find it under **101 Courses**.
+
+## v10.55.0 — June 6, 2026 (The Long View — an original data-visualization studio)
+
+### For Learners
+
+- **The Long View — an ImpactMojo original data-visualization studio, and a gallery of the greats** — a new showcase with four wings. A **Data Wing** of six original charts, each drawn from scratch in your browser from a named, public dataset: the global fall in extreme poverty (World Bank), India's plunging under-five mortality (UN IGME), multidimensional poverty by caste (NFHS-4, with the NFHS-5 national trend), CO₂ per capita and the climate-justice gap (Global Carbon Project), India's warming since 1901 (IMD), and the recent rise in women's workforce participation (PLFS). A **Frameworks Wing** of five original diagrams of the models we teach — Arnstein's ladder, the results chain and the attribution gap, the poverty trap, intersectionality, and the systems iceberg. A **Masters' Wing** that rebuilds four timeless classics in code — Florence Nightingale's rose of mortality, Minard's march on Moscow, John Snow's cholera map, and a data portrait in the style of W. E. B. Du Bois. And **The Greats**, a filterable gallery pointing to modern masterworks from Gapminder, Our World in Data, The Pudding, ProPublica, the People's Archive of Rural India and more. Every original figure is traceable to its source. Find it under **Showcase → The Long View**.
+
+## v10.54.0 — June 4, 2026 (Causal Inference flagship — gold-standard rewrite)
+
+### For Learners
+
+- **The Causal Inference for Development course is rebuilt to a gold standard.** All thirteen modules — from the counterfactual and potential outcomes through matching, instrumental variables, regression discontinuity, difference-in-differences, synthetic control and causal machine learning, to reading evaluations, theory-based methods when there is no counterfactual, and a capstone — now carry **properly typeset equations**, **causal-graph diagrams**, a **worked example from a real Indian programme with a results table**, **runnable R and Stata code**, a **common-pitfalls box**, and a **practice problem set with worked solutions** in every module. The writing was rebuilt for rigour and clarity throughout, with current references (Imbens & Rubin, Angrist & Pischke, Cunningham, Cattaneo, Callaway & Sant'Anna, Chernozhukov, and more).
+- **Course content now loads reliably.** Lessons that could previously hang on a slow connection now time out and retry automatically, and the maths renders cleanly on phones as well as desktops.
+
+## v10.53.0 — June 4, 2026 (Marginalia series + second essay: The Fine Print)
+
+### For Learners
+
+- **The Fine Print — a new Marginalia cartoon essay** — ten more hand-drawn cartoons on the gap between the headline claim and the buried condition: inclusion announced from the top of a staircase, "community ownership" without the budget, an evidence-based brief that never reaches the allocation, a glowing dashboard above an empty clinic, disruptive innovation where a handpump just needed repair, and resilience that never reduces the shock. Each is backed by two or three cited, evidence-based paragraphs — from Arnstein's and Hart's ladders of participation and India's RPwD Act to the WHO's commercial determinants of health and the *At Risk* vulnerability framework.
+- **Marginalia now has its own home** — the cartoon-essay series lives at a single landing page gathering both essays (*Capacity for Irony* and *The Fine Print*), reachable from the **Specials → Marginalia** menu.
+
+## v10.52.0 — June 4, 2026 (New Special: Capacity for Irony — Marginalia)
+
+### For Learners
+
+- **Capacity for Irony — Marginalia** — ten hand-drawn cartoons from the development sector, where the language of help meets the people it claims to help. In each, someone in a lanyard says the thing the sector says, and a field worker, ASHA, farmer or beneficiary says the thing the sector tends not to write down. Every punchline is backed by two or three cited, evidence-based paragraphs — from the Grand Bargain's localisation gap and "pilotitis" to Longwe's "patriarchal cooking pot" and Toyama's Law of Amplification — with a full sources list. A companion in spirit to the *Between the Logframes* podcast. Find it under **Specials → Long-form Reading**.
+
+## v10.51.0 — June 4, 2026 (New flagship: Causal Inference for Development)
+
+### For Learners
+
+- **New flagship course: Causal Inference for Development** — a free, design-based course for people who design, read and commission impact evidence. Thirteen modules carry you from the potential-outcomes model through the estimator toolkit — randomised trials, matching, instrumental variables, regression discontinuity, difference-in-differences, synthetic control and causal machine learning — to the practitioner's real job: judging which design a claim can bear. R and Stata throughout, with Indian programme cases, and a **65-term interactive lexicon** plus a downloadable Excel version. The platform now has **15 flagship courses**.
+
+## v10.50.0 — June 4, 2026 (Flagship consistency: themes, coach photos, mobile menu)
+
+### For Learners
+
+- **Three courses no longer look "blacked out" in light mode** — Data Visualization, Media for Development, and The Evidence Question (MEL) now show a light hero and sidebar in light mode (and dark in dark mode), matching the other flagships. This was most noticeable on phones.
+- **Every course now shows a photo of your coach** — the Gender course previously showed initials in its coaching notes; it now uses the same Varna and Vandana coach photos as the rest of the platform, so the guidance feels personal and consistent everywhere.
+- **The mobile menu button is now clearly labelled "☰ Contents"** on every flagship, so it's obvious how to open the course outline on a phone.
+
+### Changed
+
+- Added Course structured data (schema.org JSON-LD) to all 14 flagship course pages for richer search-engine results, and removed a stray 1-hour page auto-refresh that interrupted reading and was an accessibility issue.
+
+## v10.49.0 — June 3, 2026 (Livelihoods on the flagship template)
+
+### For Learners
+
+- **The Livelihoods course now uses the same flagship template as every other course** — shared navigation, sidebar, hero, light/dark theming and typography, so all 14 flagships look and feel consistent. The course content (rural NRLM/MGNREGA, urban gig/vendor work, Skill India) is unchanged.
+
+## v10.48.0 — June 3, 2026 (Power BI flagship redesign)
+
+### For Learners
+
+- **The Power BI course now matches the look and feel of every other flagship** — the same site navigation, sidebar, hero, light/dark theming and typography as Development Economics, so it reads as a polished part of the platform. Every hands-on extra is kept: the interactive licence-cost and measure-vs-column calculators, the recreated Power BI interface panels, hand-drawn diagrams, and per-module self-check quizzes. The matching lexicon page was rebuilt the same way, the writing was edited throughout for a clearer practitioner voice, and the course now links an **AI Study Companion**, a downloadable **Excel lexicon**, and a **course papers pack**.
+
+## v10.47.0 — June 3, 2026 (Power BI flagship)
+
+### For Learners
+
+- **New flagship course: Power BI for Practitioners** — a free, hands-on course that builds honest dashboards from real South Asian survey data across eight lab-driven modules: Power Query, star schemas, DAX, and visualisation ethics, with the free-tier and privacy realities made plain. Includes an interactive lexicon.
+
+### Changed
+
+- The flagship course count is now **14** (Power BI added; the Livelihoods card, previously only in the course modal, is now also shown in the homepage flagship grid). Course counts updated across the homepage, catalog, search, sitemap and docs.
+- **Today's Spotlight now draws from a refreshed, larger pool** (31 items, up from 12) spanning all 7 content types — flagship courses (incl. Power BI), labs, deep dives, games, book companions, timelines and reference libraries — so the homepage feature stays fresh for longer.
+
+## v10.46.0 — June 3, 2026 (ImpactLex dedupe)
+
+### Fixed
+
+- **ImpactLex no longer lists five terms twice** — Forest Rights Act, Human Development Index, Multidimensional Poverty Index, Purchasing Power Parity and Randomized Controlled Trial each had an acronym-variant that collided on the same id. The snapshot now merges them (390 → 385 unique terms), keeping the richest definition and backfilling missing examples/acronyms. Root cause fixed in `scripts/impactlex-migrate.mjs` (added an id-level dedupe pass) so it cannot recur on regeneration.
+
+## v10.45.0 — June 3, 2026 (Consistency polish)
+
+### For Learners
+
+- **Clearer licensing on every page** — each page footer now states that the code is under MIT and the learning content under CC BY-NC-ND 4.0, and all content pages now name the same licence consistently.
+- **The Accessibility Statement page gains the standard System / Light / Dark theme switch**, matching the rest of the site and respecting your device's theme.
+
+## v10.44.0 — June 3, 2026 (Documentation in 4 languages)
+
+### For Learners
+
+- **The full documentation is now available in Hindi, Tamil, Bengali and Marathi** — every guide (platform overview, getting started, games/labs/courses, certificates, policies and more) has a curated translation, with a language switcher in the docs viewer. Anything not yet translated falls back gracefully to English.
+
+## v10.43.0 — June 3, 2026 (Nav consistency + vernacular UI)
+
+### Changed
+
+- **Updates & Dojos pages now use the standard site navigation** — a single fixed header with a working mobile menu and a unified theme toggle, fixing the duplicate navbars and conflicting theme scripts left behind by an earlier nav transplant.
+- **Press Kit and navigation UI strings are now curated in Hindi, Tamil, Bengali and Marathi** (41 keys × 4 languages), replacing the machine-translation fallback for those strings. Marked pending native-speaker review.
+
+## v10.42.0 — June 3, 2026 (Dataverse + Timelines)
+
+### For Learners
+
+- **14 more open-data sources in the Dataverse** (now 296) — IndiaDataPortal, PRS, Digital Sansad, IPUMS, V-Dem, ACLED, RBI DBIE, SHRUG, Bhuvan and more.
+- **Timelines extended to 2026** — added recent milestones (COP29's $300bn finance goal, the 2023 Women's Reservation Act, and more) across the climate, policy, rights, development-thinking and MEL timelines.
+
+## v10.41.0 — June 2, 2026 (Today's Spotlight)
+
+### For Learners
+
+- **A daily "Today's Spotlight" on the homepage** — every day it features a different course, lab, deep dive, game or timeline, so there's always something fresh to discover.
+
+## v10.40.0 — June 2, 2026 (Game Library URL + single entry)
+
+### For Learners
+
+- **The Game Library moved to `/game-library`** and now calls everything "games" (the 17 simulations + 117 puzzles, 134 total). Old `/puzzle-library` links redirect automatically. The homepage now shows one Game Library entry instead of a confusing games-vs-simulations split.
+
+## v10.39.0 — June 2, 2026 (Game Library + homepage)
+
+### For Learners
+
+- **Game Library now includes the 17 interactive simulations** alongside the 117 puzzles — filter by Simulation, Crossword, Quiz, Word Search and more, all in one place (134 games total).
+- **All 16 Deep Dives now appear on the homepage** (was showing only 4).
+
+## v10.38.0 — June 2, 2026 (Blog evidence upgrades)
+
+### For Learners
+
+- **22 blog posts upgraded to a defensible-citation standard** — claims across the Methods, MEAL, Theory-of-Change and education posts are now backed by real, web-verified sources (Banerjee/Duflo, World Bank, J-PAL, UNESCO, OECD-DAC, ICMR and more); a few unsourceable/fabricated statistics were removed or corrected.
+
+## v10.37.0 — June 2, 2026 (Cash transfers explainer)
+
+### For Learners
+
+- **New blog post — "What the Evidence Actually Says About Cash Transfers"** — an accessible, fully-cited explainer for practitioners: are cash transfers "wasted", UCT vs CCT, cash vs in-kind, delivery & leakage, and India's DBT. Pairs with the Cash Transfers Deep Dive.
+
+## v10.36.0 — June 2, 2026 (10 new Deep Dives)
+
+### For Learners
+
+- **Ten new Deep Dives** — curated, fully-cited reading lists on Cash Transfers & the Evidence, India's Female Labour-Force Puzzle, the Politics of Targeting, the RCT debate (Randomista Economics), Climate Adaptation Finance & Loss and Damage, Measuring Empowerment, Informality & Social Protection, the Learning Crisis, Health Systems & UHC in South Asia, and Decolonising Development Knowledge. The library now spans **116 Deep Dives**.
+
+## v10.35.0 — June 2, 2026 (Bold visual refresh)
+
+### For Learners
+
+- **A fresh, bolder look across the site** — courses, labs, the catalog, your account, the puzzle library and more now open with vivid, colourful hero banners and a cleaner, more consistent feel — so it's easier (and a little more delightful) to find your way around.
+
+## v10.34.0 — June 2, 2026 (Practice Packs go premium)
+
+### For Learners
+
+- **Practice Packs now have a free preview** — the first two modules of every one of the 18 packs are open to all, no login, so you can try the format before you commit.
+- **Unlock the full pack with Premium** — a Practitioner membership (₹399/month) unlocks all modules and the auto-built capstone across all 18 Practice Packs, alongside Research Question Builder Pro, Theory of Change Workbench Pro, and certificates.
+- **Buy a single pack for ₹299** — if you only need one, you can unlock a single Practice Pack on its own.
+- **Optional expert review (₹999)** — get written feedback on the artefact you build in any pack — your ToR, logframe, evaluation design, and more.
+
+## v10.33.0 — May 31, 2026 (Games & Puzzles navigation)
+
+### For Learners
+
+- **"Games & Puzzles" is now a grouped menu** — the nav groups interactive content into Economics & Markets, Game Theory & Cooperation, and Society & Wellbeing, with the Puzzle Library alongside, so it is easier to find the right activity.
+- **The games overview is now organised into categories** with section headings, and you can jump straight to a category from the menu.
+
+## v10.32.0 — May 31, 2026 (Puzzle Library: 117 puzzles + redesigned hub)
+
+### For Learners
+
+- **The Puzzle Library now has 117 puzzles — at least three per course**, so every one of the 39 ImpactMojo courses offers real variety: a word search plus a mix of crosswords, quizzes, matching, fill-in-the-blank, sorting, and sequencing.
+- **Redesigned puzzle hub** — puzzles are now grouped into colour-coded learning tracks (each with its folk-art accent), with a sticky track/format filter bar, at-a-glance stats, per-track progress, and refined cards that show a completion tick once you finish a puzzle.
+
+## v10.31.0 — May 31, 2026 (Puzzle Library expands to all 39 courses)
+
+### For Learners
+
+- **Four new puzzle formats** in the Puzzle Library — **Matching** (pair terms to meanings), **Sequence** (put steps in the right order), **Sort** (drop items into the right category), and **Fill-in-the-blank** — joining crosswords, quizzes, and word searches for seven formats in all.
+- **Every one of the 39 ImpactMojo courses now has at least one puzzle** — 50 puzzles in total, spanning economics, gender, research methods, data & technology, health, climate, and governance. Filter by track or format to find what you want to practise.
+
+## v10.30.0 — May 30, 2026 (Puzzle Library)
+
+### For Learners
+
+- **Puzzle Library** — a new free, in-browser puzzle hub: play crosswords, quizzes, and word searches drawn from ImpactMojo courses across development economics, gender, MEAL, public health, and climate. Crosswords lay themselves out automatically, word searches are interactive (drag to select in any of 8 directions), quizzes give instant scoring with explanations, and your progress is saved on your device. Launching with 18 puzzles, expanding over time.
+
+## v10.29.0 — May 27, 2026 (14 new Book Companions)
+
+### For Learners
+
+- **Digital Roadmap for a Circular Economy** — EU Commission companion on how IoT, blockchain, and AI can accelerate circular economy transitions, with Indian landscape analysis
+- **Measuring Empowerment** — BMGF methods note companion covering WEAI, DHS modules, results frameworks, and measurement biases in Indian field settings
+- **Field Experiments in Economics** — Favereau & Nagatsu companion on the methodological history of field experiments, lab-extension vs programme-evaluation strands
+- **Learning Policy, Doing Policy** — Mercer, Ayres, Head & Wanna companion on public policy theory-practice interactions with Australian, NZ, and Indian case studies
+- **Learning Statistics with R** — Navarro's open-access textbook companion covering research design, hypothesis testing, regression, ANOVA, and R code
+- **M&E Frameworks** — USAID program cycle companion covering CLA Toolkit, Evaluation Toolkit, Monitoring Toolkit, and MEL Plan guidance
+- **Social Norms & SBC** — USAID Passages/UNICEF/UNFPA companion on norm diagnostics, ego-network analysis, and social & behavior change programming
+- **Paying for Health** — Cylus, Forman et al. (Cambridge 2025) on health financing, UHC frameworks, revenue raising, pooling, and the WHO cube
+- **Public Innovation Playbook** — Johns Hopkins Bloomberg Center playbook for city-level innovation teams, four phases from mission to sustainability
+- **Qualitative Methods Suite** — Hurst, Mortelmans & Hennink-Kaiser three-textbook companion on qualitative research methods, 21 chapters
+- **Value of RCTs in Developing Contexts** — Sengupta companion on RCT design, ethics, and external validity across 7 Asia-Pacific case studies
+- **Research Design Workflow** — multi-source companion on literature review, formative research, mixed methods, and survey design
+- **Public Speaking for Researchers** — Gallo & Berkun two-book companion on storytelling, presentation skills, and overcoming stage anxiety
+- **Small Sample Size Solutions** — van de Schoot & Miocevic (Routledge 2020) on Bayesian approaches, multilevel modelling, and SEM for small samples
+
+## v10.28.0 — May 23, 2026 (Complete Practice Packs series + blog rewrite)
+
+### For Learners
+
+- **16 new interactive Practice Packs** — completing the full series of 18. 9 Subject Packs (SEL, Livelihoods, Gender, Education, Health, Climate, Policy, Media, Governance) + 9 Method Packs (ToR Writing, Survey Instrument, Logframe, Costing, FGD, Critiquing Evidence, Stakeholder Mapping, Donor Reporting, MEL from Scratch). All interactive with in-browser auto-save, live capstone builder, MCQ self-checks.
+- **"Evidence-Based Pivots" blog post rewritten** with real named cases (ICDS/Gragnolati, JEEViKA/Datta, Pratham/Banerjee) replacing unsourced composites. Full inline citations added.
+- **All emoji removed** from every new page shipped this session — replaced with Sargam SVG icons per brand guidelines.
+
+## v10.27.0 — May 23, 2026 (Practice Packs v2 — interactive, two-track, PP02 Livelihoods)
+
+### For Learners
+
+- **Practice Packs are now interactive.** Every pack works like a lab: in-browser forms auto-save, the capstone builds itself when you click "Build my brief," export as markdown or print as PDF. Nothing transmitted; data stays in your browser.
+- **PP01 SEL Evaluation retrofitted** with the new interactive pattern (form editor, localStorage, MCQ self-checks, live capstone, progress bar).
+- **New PP02 Livelihoods Evaluation Design (Subject Pack)** — first livelihoods-specific practice pack. SLF-grounded, PLFS/NRLM/SECC-aligned, with seasonal calendar + migration coding.
+- **Landing restructured into two tracks**: Subject Packs (9 — per-domain) + Method Packs (9 — cross-cutting toolkit).
+
+## v10.26.2 — May 23, 2026 (napkin diagrams for accessibility blog)
+
+The `/blog/making-accessible-websites.html` post was the last using only inline SVG figures. Added 2 napkin.ai diagrams (5-pass trajectory + the 5 root causes of accessibility violations). The 2 remaining inline SVGs (precise contrast-ratio table + checklist) kept intentionally because napkin would lose the precision.
+
+## v10.26.1 — May 23, 2026 (Napkin diagrams for "Knowing What You Want" blog)
+
+The blog post shipped without illustrations. Added two napkin.ai diagrams to match platform convention.
+
+## v10.26.0 — May 23, 2026 (Practice Packs series launched)
+
+A new content type on ImpactMojo: **Practice Packs**. Short, focused 3-hour sprints that take a practitioner from a job-to-be-done to a finished artefact. Sits between blog posts (read in 10 min) and flagship courses (multi-week commitment) — designed for the working practitioner with a real project waiting on a defensible artefact.
+
+### For Learners
+
+- **New section**: `/practice-packs/` — landing page listing the series (1 live, 9 upcoming)
+- **First Practice Pack — SEL Evaluation: Design & Instruments** (PP01). 4 modules + capstone. Walk in with an SEL programme; walk out with a drafted evaluation design (research question, instruments, data plan, reporting outline). Includes 5 copy-to-clipboard templates.
+- Nav link added to homepage; "New" badge.
+
+### Roadmap (visible on landing page)
+
+PP02 ToR Writing · PP03 Survey Instrument Design · PP04 Logframe Building · PP05 Activity-Based Costing · PP06 Focus Group Discussion · PP07 Critiquing Evidence Papers · PP08 Stakeholder Mapping · PP09 Donor Reporting · PP10 Building an MEL System from Scratch
+
+## v10.25.5 — May 23, 2026 (Framework diversity propagated to SEL Course + Deep Dive)
+
+After adding framework plurality to the SEL Simulation Game (v10.25.4), audited the SEL flagship course and the SEL Evaluation Deep Dive. Both had the same gaps. This release closes them.
+
+### For Learners
+
+- **SEL Course** now opens with an explicit "Frameworks We Draw From" section explaining how the course integrates CASEL, SEE Learning, WHO Life Skills, Delhi's Happiness Curriculum + EMC, Indian indigenous traditions (Tagore, Krishnamurti, Aurobindo, Nai Talim), and NEP 2020's full provisions (including teacher-side: NPST, 50-hr CPD, 4-yr B.Ed., teacher autonomy).
+- **SEL Eval Deep Dive** expanded from 28 to 32 readings: added SEE Learning, NCERT AEP, Indian indigenous traditions, Delhi EMC; expanded NEP entry to surface teacher-side provisions.
+
+## v10.25.4 — May 23, 2026 (SEL Simulation — Parent mode + framework diversity)
+
+Addresses two cofounder feedback items: the game was missing a Parent perspective, and it framed NEP 2020 almost entirely from the child-facing side while leaning heavily on CASEL.
+
+### For Learners
+
+- **New Parent mode (5th lens)** in the SEL Simulation game. Six rounds covering: withdrawn child at dinner, teacher complaint, broken friendship, the day you snapped (modelling regulation), NEP school SEL outreach, and exam pressure + peer self-harm. Tracks Trust, Wellbeing, Connection, Modeling. India-specific adolescent helplines surfaced at end (iCall, Vandrevala, MANAS).
+- **Framework plurality** — game now explicitly draws from CASEL, SEE Learning, WHO Life Skills, Delhi Happiness Curriculum + EMC, Indian indigenous traditions, and NEP 2020 (including its teacher-side provisions). Previous version was CASEL-heavy and child-focused on NEP.
+
+## v10.25.3 — May 23, 2026 (ToR post — fix duplicate illustrations, all 4 napkin.ai)
+
+The previous version rendered both the napkin.ai PNG and the inline SVG fallback simultaneously (the SVG's default style was set unconditionally, not only via the `onerror` handler), producing the impression of figures stacked back-to-back with no text between them. Fixed by removing all 4 SVG fallbacks now that real napkin.ai PNGs exist for every figure — including diagram 4 (research types), which previous attempts kept oversimplifying but a fresh prompt produced cleanly.
+
+## v10.25.2 — May 23, 2026 (ToR post — research-types section + napkin.ai diagrams)
+
+Expansion of the ToR blog post (v10.25.1) addressing a second common failure mode — clients asking for the wrong *type* of research — and upgrading three of the four diagrams to real napkin.ai-generated visuals.
+
+### For Learners
+
+- **New section: "What Kind of Research Do You Actually Need?"** — Covers three dimensions (question type: outcome vs process tracing vs theory-based; evidence type: quant vs qual vs mixed; time dimension: cross-sectional vs pre-post vs longitudinal vs retrospective) with the three common mismatches we see weekly.
+- **Real napkin.ai diagrams** replace the inline SVG placeholders for the Anatomy of a ToR, Budget Tiers, and Pipeline diagrams. The research-types diagram still uses the inline SVG fallback because it shows all 9 sub-options + 3 mismatches, which napkin's summarisation can't preserve.
+
+## v10.25.1 — May 23, 2026 (ToR-writing blog post)
+
+Adds a single blog post answering one of the most common cofounder/client questions: how to write a Terms of Reference (or SoW, or RFP) that actually gets you useful research from an agency — and how to cost it honestly in India.
+
+### For Learners
+
+- **How to Write a ToR That Gets You Useful Research** — Practical, opinionated guide covering the nine ingredients of a good ToR, five common anti-patterns, India 2026 budget benchmarks (₹2L / ₹10L / ₹40L tiers with what each actually buys), and a pre-send checklist. Includes three inline diagrams (anatomy of a ToR, budget tiers, pipeline + failure points).
+
+### Notes
+
+- Diagrams are inline SVG in the napkin.ai style. PNG fallback paths exist at `assets/images/blog/writing-a-tor-for-research/illustration-{1,2,3}.png` — drop real napkin.ai exports there to swap.
+
+## v10.25.0 — May 22, 2026 (Five-piece cofounder feature batch)
+
+A five-deliverable release driven by cofounder feature requests — extending coverage of social-emotional learning, teacher evidence, livelihoods, and reflective practice. All evidence-grounded, India-context, practitioner-oriented.
+
+### For Learners
+
+- **SEL Simulation Game (4 modes)** — Step into Social-Emotional Learning from four chairs: teacher facing classroom dilemmas, program designer with a ₹40 lakh budget, evaluator deciding what can actually be known, or student (Anika, 12) navigating a school year. Each mode draws on NEP 2020, CASEL, and India-specific SEL research; scenarios are evidence-grounded with explicit "what the evidence shows" reflections after each choice.
+- **Livelihoods in India: Rural, Urban, and Skills** (flagship course) — Comprehensive treatment across three modules: rural (NRLM/SHGs, MGNREGA, agriculture, financial inclusion); urban (informal sector, gig economy, vendors, domestic workers); skills (Skill India, apprenticeships, women's labour force participation, returns to training). Built for practitioners, evaluators, and policy actors who need both the policy landscape and the methodological rigour to read the field critically.
+- **Teacher Evidence Lab** (interactive lab) — Filter 30+ teacher-effectiveness interventions by evidence quality, cost (per teacher per year), India relevance, type, and outcome. Built from rigorous evaluations 2000–2024: TaRL, contract teachers, pay-for-performance, mentoring, cascade training, multi-grade pedagogy, Mindspark, and more. Each card includes honest summary of what the evidence does and doesn't show.
+- **SEL Evaluation in India** (deep dive) — Working syllabus on the methods that work and don't work for evaluating SEL in Indian school contexts. 28 readings across foundations, India evidence base, measurement, design choices, operational wisdom, and critiques. Includes opinionated "what works, what doesn't" summary.
+- **Knowing What You Want** (blog) — A reflection on the quiet, hardest, most-skipped step in development work — actually knowing what you want, before you build the theory of change for it. Includes a 90-minute, 7-question exercise. Pairs naturally with the SEL course self-awareness material.
+
+### Added
+
+- `/Games/sel-simulation-game.html` (Game 17)
+- `/Labs/teacher-evidence-lab.html` (Lab 12)
+- `/DeepDives/sel-evaluation-india.html` (Deep Dive 6)
+- `/blog/knowing-what-you-want.html` (Blog post)
+- `/courses/livelihoods/` (Flagship 13)
+- Entries added to `data/search-index.json` (5 entries), `catalog_data.json` (livelihoods), `data/deep-dives.json` (SEL eval), `sitemap.xml` (5 URLs)
+- Blog card added to `blog.html`
+
+### Changed
+
+- Content counts updated sitewide: **53 courses (13 flagship + 40 foundational), 13 labs, 17 games, 16 deep dives** — was 52 / 11 / 16 / 5.
+
+## v10.24.0 — May 20, 2026 (Flagship course chrome normalization)
+
+Reader feedback was that the 13 flagship courses "looked different from each other" — mobile and desktop both. Over a session of audits, ran a line-by-line comparison against `devecon` (canonical) and closed the drift across 9 incremental PRs.
+
+### For Learners
+
+- **Consistent course experience** — all 13 flagship courses now share the same mobile and desktop chrome, so switching between Public Policy and Gender Studies (and the other 10) no longer feels like switching sites.
+- **Mobile hamburger works on every course** — the menu button is in the same place on each course and tapping outside the open drawer closes it.
+- **Accessibility widget present on every course** — the UserWay button is pinned right-middle on all 12, so font size / contrast / readability controls are one tap away regardless of course.
+
+### Changed
+
+- **Footer**: all 12 courses now render the same 3-column footer (Learn / Connect / Support / legal links / Docs link). Replaced 4 divergent footer patterns and removed a duplicate `<footer>` block in SEL.
+- **Mobile (390px)**: body font 16px, sidebar drawer 280px, mobile-header height 56px, mobile-header top offset 0 — uniform across all 12. Was: body ranged 15–17px, drawer ranged 240–280px, header anchored 0–6px from top.
+- **Desktop (1440px)**: sidebar width 260px, hero H1 `clamp(2.5rem, 5vw, 3.5rem)` (→ 56px) — uniform across all 12. Was: sidebars 260/280px split 8/4; H1 sizes ranged 38.4–56px.
+- **Theme storage key**: unified `impactmojo-theme` localStorage key across all 12 (was: 6 different keys).
+- **Sidebar drawer toggle class**: `.sidebar.active` across all 12 (was: 2 courses used `.sidebar.open`).
+
+### Fixed
+
+- **devai** — hamburger button was invisible because a broken UserWay script (`data-account="xxxx"` placeholder) rendered as a giant blue button covering the right side of the mobile-header. Replaced with canonical config.
+- **devai** — mobile-header element order was reversed (LOGO → HAM). Reordered to canonical HAM → LOGO → THEME.
+- **dataviz** — `.mobile-menu-btn` had `position: fixed; top: 12px; left: 12px;` taking it out of the flex flow and floating over the "ImpactMojo" logo. Moved back into the flex container.
+- **dataviz, gandhi** — UserWay accessibility widget rendered as a dark/black box at the default top-right position because the positioning CSS (`.uwy.userway_p5`, `.uwy .uai`) was missing. Added.
+- **gender, pubpol** — no UserWay accessibility widget at all. Added.
+- **devai, dataviz** — tapping outside the open mobile sidebar didn't close it. Added the `<div class="sidebar-overlay">` element, the canonical backdrop CSS, and the click handler.
+- **Mobile quiz options** — text was wrapping one word per line at narrow viewports because long words inside flex containers had no overflow control. Added `min-width: 0; overflow-wrap: anywhere` to quiz option containers.
+
+### Out of scope (deliberately deferred)
+
+- gender + SEL mobile-header use a 44px spacer instead of the canonical theme toggle. Each course uses a different theme system (`.im-theme-btn` with `data-imtheme`) which needs a small per-course glue layer to wire up properly.
+- devai + SEL are missing the `.sidebar-collapse-btn` (the desktop chevron that shrinks the sidebar to icons).
+- gender's mobile-header brand text is "Gender Studies" instead of "ImpactMojo" — may be intentional, awaiting decision.
+
+## v10.23.10 — May 1, 2026 (Handouts emoji → SVG)
+
+Closed the open finding from v10.23.9: replaced **all 1,317 emoji instances** across 63 handout files (144 unique characters) with inline Sargam-style stroke SVGs.
+
+- Mapping: viewBox 0 0 24 24, stroke 1.5px, currentColor — visually consistent with the Sargam icon family already used in DeepDives and the homepage nav.
+- Self-contained inline SVGs (no sprite/CDN dependency) so handouts remain print-portable.
+- Each modified file got a one-time `.hi-emoji { width: 1em; height: 1em; vertical-align: -0.15em; display: inline-block; }` rule injected into its existing `<style>` block so SVG sizing follows surrounding `font-size`.
+- Skipped emojis inside `<script>` and `<style>` blocks (3 instances) to avoid breaking JS data structures.
+
+Verification: 0 body emojis remain in any handout. File count unchanged (84 HTML + 1 PDF).
+
+## v10.23.9 — May 1, 2026 (Handouts audit)
+
+Audited the 85 handouts (84 HTML + 1 PDF across 10 top-level Track directories).
+
+### Render bug fixed: stale TRACK_MAPPING in handouts.html
+
+The `TRACK_MAPPING` config in `handouts.html` had **5 of 6** keys that didn't match disk folder names. As a result, only "Policy and Economics Track" was being rendered with its proper colour/order/displayName — the other 5 tracks were silently being grouped into "Other Resources" (alphabetical fallback). Fixed:
+
+| TRACK_MAPPING key was | Now (matches disk) |
+|---|---|
+| Data Analysis Track | Data and Technology Track |
+| Gender Studies Track | Gender Equity and Inclusion Track |
+| Research Methods Track | Monitoring Evaluation and Learning Track |
+| Philosophy Law and Governance | Philosophy Law and Governance Track |
+| Health Communication and Wellbeing | Health Communication and Wellbeing Track |
+
+Also added 4 missing top-level mappings that exist on disk but weren't in TRACK_MAPPING: **Education and Pedagogy**, **Thematic Areas**, **Cross Cutting Resources**, **Quick Reference Cards**. All 4 will now render with proper display names, colours, and order rather than as "Other Resources".
+
+### Typo fix
+
+Renamed `Handouts/Thematic Areas/South Aisa Region/` → `South Asia Region/`.
+
+### Count correction
+
+Catalog and README claimed "400+ handouts" — actual count is 85. Updated catalog hd1 description (400+ → 85) and 3 README references.
+
+### Open finding (not fixed): emojis in 62 of 84 handouts
+
+Approximately **1,000+ emoji instances** across 62 print-optimised handout files (📊 🎯 💡 🔍 etc., used as visual scanning aids in reference cards). Replacing them with inline SVGs would be ~12× the work of the dt-companion replacement and risks regressions in 8.5×11" print layouts. Flagged for explicit decision before action.
+
+## v10.23.8 — May 1, 2026 (Flagship modules audit)
+
+Audited the 13 flagship courses for module-count drift between the actual `id="module-N"` anchors in each course's `index.html` and the counts claimed in catalog descriptions and homepage flagship cards. 5 drifts (catalog) and 3 drifts (homepage) found and fixed:
+
+| Course | Actual | Was-catalog | Was-home | Fix |
+|---|---|---|---|---|
+| Gandhi | 13 | 13 ✓ | 12 ✗ | home → 13 |
+| Devecon | 13 | 13 ✓ | 12 ✗ | home → 13 |
+| Dataviz | 12 | 13 ✗ | 12 ✓ | catalog → 12 |
+| DevAI | 12 | 13 ✗ | 12 ✓ | catalog → 12 |
+| MEL | 14 | 13 ✗ | 13 ✗ | both → 14 |
+| SEL | 13 | 12 ✗ | 13 ✓ | catalog → 13 |
+
+7 of 13 flagships were already accurate (POA, Media, Law, PubPol, PubChoice, Gender, plus the 3 fixed-on-one-side above had a correct second source). Lexicon term counts (claimed 50–83 across courses) cannot be verified from the static HTML — terms are loaded dynamically (Supabase). Trusting existing claims.
+
+## v10.23.7 — May 1, 2026 (BookSummaries deep-pass)
+
+Brand audit on all 31 BookSummary companion pages:
+
+- **30 of 31 clean** for viewport, meta description, OG, GA, Amaranth fonts, im-topbar with Browse, and no emojis.
+- **dt-companion.html** (Design Thinking) had **54 emojis** across 24 unique characters (lightbulb, map, puzzle, magnifier, target, megaphone, etc.) used as decorative icons in tabs, author avatar, concept hero icons, and the toolkit cards. Replaced all 24 with inline Lucide-style stroke SVGs and added `svg { width: 1em; height: 1em }` rules so existing parent `font-size` continues to control the size.
+- **Title cross-check**: all 31 catalog titles match the canonical title inside each BookSummary HTML file.
+
+## v10.23.6 — May 1, 2026 (3 new 101-courses, 2 superseded)
+
+### New courses
+
+Three native slide-deck courses (1280×720 presentation format) shipped:
+
+- **Work, Labour & Livelihoods 101** (12 sections) — SNA boundary, care economy, sustainable-livelihoods framework, agrarian question, migration, non-farm economy. **Replaces** the old `decent-work.html` and `livelihood-basics.html` (both Gamma-iframe pages absorbed into this comprehensive course).
+- **Caste Studies 101** — varna and jati, Ambedkarite thought, the political economy of caste, anti-caste movements, the politics of measurement.
+- **Public Finance & Budgeting 101** — fiscal architecture, Union and state budgets, finance commissions, budget transparency in India.
+
+### Cross-references updated
+
+- `catalog.html`: c28 retitled from "Decent Work For All 101" to "Work, Labour & Livelihoods 101" (URL repointed); 2 new entries appended (c40 caste-studies, c41 public-finance-budgeting). Filter chip 39 → 41. Hero copy 38 → 41 foundational courses.
+- `index.html`: courses-modal entry for Livelihoods 101 retitled to Work, Labour & Livelihoods 101 with new URL + description; duplicate Decent Work modal item removed.
+- `data/search-index.json`: 3 new entries appended.
+- `sitemap.xml`: 2 old `<url>` entries removed; 3 new added.
+- `_redirects`: 4 new 301 redirects so `/101-courses/decent-work` and `/101-courses/livelihood-basics` (both with and without `.html`) point at the replacement.
+- Files deleted: `101-courses/decent-work.html`, `101-courses/livelihood-basics.html`.
+
+## v10.23.5 — May 1, 2026 (Premium tools audit)
+
+Audited the Premium tools surface against `premium.html` and `docs/faq.md` (both list 9 tools across two tiers).
+
+- **Catalog dedup**: removed duplicate Code Converter entry — `p3` (Statistical Code Converter Pro) and `p5` (Code Converter Pro) both pointed at the same `code-converter-pro.html`. Kept the canonical title and merged the better description.
+- **Catalog rename**: `p2` was titled "Qualitative Research Lab Pro" — actual product is "Qualitative Insights Lab Pro" (per premium.html marketing). Renamed in catalog and aligned the tool's own `<title>`/meta/h1 (8 occurrences) from the abbreviated "Qual Insights Lab Pro" to the full canonical name.
+- **Catalog backfill**: added 4 missing premium tools — TOC Workbench Pro (live, was previously only in search-index), DevData Practice (coming soon), Visualization Cookbook (coming soon), DevEconomics Toolkit (coming soon). Catalog filter chip updated 7 → 9 to match catalog hero copy.
+- **Search-index backfill**: added 2 missing tool entries (`code-converter-pro.html`, `qual-insights-lab.html`) so site search now resolves all premium tools.
+- **Description rewrites**: tightened catalog descriptions for 4 entries to match the more specific copy on premium.html (Field Notes, RQ Builder, TOC Workbench, Code Converter).
+
+All 3 tool files in `/premium-tools/` verified clean for viewport, meta description, OG, GA, Amaranth, im-topbar with Browse + Premium, no emojis.
+
+## v10.23.4 — May 1, 2026 (Labs audit)
+
+Audited all 13 labs for metadata, brand, and link consistency.
+
+- **toc-lab.html**: was missing the Browse link (only lab without one). Injected into the existing `top-controls` div, styled to match its local `premium-link` pattern.
+- **Search-index re-typing**: 2 entries (`/BookCompanionTools/budget-template-generator.html`, `/BookCompanionTools/sample-size-calculator.html`) were mistyped as `type: lab`. They are calculators that complement book summaries, not labs. Re-typed to `tool` with category `Book Companion Tools`. Lab count in search-index now matches the 11 files on disk.
+
+All 13 labs verified clean: viewport meta, title, meta description, OG, GA, Amaranth/Inter fonts, im-topbar with Browse + Premium, no emojis.
+
+## v10.23.3 — May 1, 2026 (Games audit)
+
+### Brand alignment
+
+Audited all 17 games for metadata, brand, and link consistency.
+
+- **Emoji removal**: 14 emojis in `climate-action-game.html` (mitigation/adaptation actions + climate events) and 5 in `public-health-game.html` (cards + interventions) replaced with inline Lucide-style stroke SVGs. CSS updated so SVG sizing follows parent `font-size` via `width: 1em; height: 1em`. The platform brand standard is Sargam icons / inline SVGs only — no emojis.
+- **Stale Netlify URLs in catalog**: `https://therealmiddle.netlify.app`, `https://risk-reward-be.netlify.app`, `https://cooperationparadox.netlify.app/` were pointing at external subdomains while the self-hosted versions exist at `/Games/real-middle-india.html`, `/Games/risk-reward-game.html`, `/Games/cooperation-paradox-game.html`. Catalog now points at the self-hosted files.
+- **Missing topbar**: `externality-game.html` had the `.im-topbar` CSS but no rendered nav element. Injected the standard im-topbar with home/Browse/Premium links.
+
+All 17 games verified for: viewport meta, title, meta description, OG tags, GA, Amaranth/Inter fonts, back-link to homepage, im-topbar with Browse + Premium buttons.
+
+## v10.23.2 — May 1, 2026 (Reference Libraries audit)
+
+### Count alignment across pages
+
+Reference Library counts had drifted across landing cards, hero descriptions, and meta tags. Audited the 6 libraries and aligned every claim to the actual data:
+
+| Library | Was | Now | Source |
+|---|---|---|---|
+| Dataverse hero + `<meta>` | 215+ | 270+ | `data/dataverse.json` (272 items) |
+| Dataverse home card | 259 | 272 | – |
+| NudgeKit hero + `<meta>` + ld-json | 200+ | 203 | `data/bct-repository.json` |
+| NudgeKit home card | 16 Categories | 26 Categories | – |
+| Flagship summary chip | 11 | 12 | Public Choice added in v10.23.0 |
+| Dataverse meta `totalItems` | 271 | 272 | actual category sum |
+
+ImpactLex (390 terms) and FieldCases (200 cases / 117 countries) verified accurate.
+
+## v10.23.1 — May 1, 2026 (later same day)
+
+### Catalog → complete content index
+
+`/catalog.html` was advertising `Games (16)` while only listing 12 in its JS array, and was missing entire content types (BookSummaries, Reference Libraries, Handouts). Now indexes **128 items across 9 content types**:
+
+| Type | Count | Filter chip |
+|---|---|---|
+| Flagship | 12 | `Flagship (12)` |
+| Course | 39 | `Courses (39)` |
+| Lab | 11 | `Labs (11)` (was advertised as 10) |
+| Game | 16 | `Games (16)` (was 12 in array) |
+| Premium | 7 | `Premium (7)` |
+| Deep Dive | 5 | `Deep Dives (5)` |
+| **Book Companion** | **31** | **NEW** |
+| **Reference** | **6** | **NEW** |
+| **Handouts** | **1 collective** | **NEW** |
+
+- 4 missing games added: Algorithm's Dilemma, Epidemic Response, Climate Action, Care Economy.
+- 1 missing lab added: Gender Analysis Lab.
+- 31 BookSummaries added with hand-written descriptions (no SEO boilerplate).
+- 6 Reference Libraries indexed: ImpactLex, DevDiscourses, FieldCases, PolicyDhara, Dataverse, NudgeKit.
+- Handouts surfaced as a single collective entry → `/handouts.html` (didn't bloat with 400 individual entries).
+- 3 new card-type pill colours (book-summary amber, reference indigo, handout teal) with light + dark variants.
+
+### Browse access from inner pages
+
+Inner pages (13 flagship courses, 31 BookSummaries, 5 DeepDives, 4 lexicons, 3 premium tools, climate-trace-india, 76 other utility pages — **132 total**) had only a minimal `im-topbar` with a logo and Premium button. Users on a course page couldn't reach the catalog or any reference library without going home first.
+
+Injected an `Browse` link (4-square grid icon) into the `im-topbar` of every inner page, just left of the Premium button. Points at `/catalog.html`. Inline CSS so each page's topbar look is preserved.
+
+The homepage was deliberately left untouched — it has the full nav with Specials dropdown.
+
+## v10.23.0 — May 1, 2026
+
+### Public Choice — 12th flagship course
+
+- New flagship course at [/courses/pubchoice/](/courses/pubchoice/) — *Public Choice: Decisions, Incentives & Institutions*. 13 modules synthesising the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics, with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
+- 83-term interactive lexicon at [/courses/pubchoice/lexicon.html](/courses/pubchoice/lexicon.html).
+- 13 modules imported to Supabase `course_content` table (matches the convention used by the other 13 flagships: module 1 is preview, 2–13 require auth).
+- Wired into homepage flagship grid, catalog filter (`Flagship (12)`), JSON-LD ItemList, sitemap, and search-index.
+
+### Performance — measurable wins shipped
+
+- **Extracted 215 KB of inline `<style>` from index.html → `/css/imx-main.css`.** Browser now caches CSS across navigations and downloads it in parallel with HTML. Index.html dropped from 645 KB raw / 96 KB brotli → 431 KB raw / 64 KB brotli.
+- **HTML edge caching** added in `netlify.toml` (`/*.html` and `/` → `public, max-age=300, must-revalidate`). Repeat-visit TTFB fell from ~1.4s to **175 ms** (8× faster). Netlify auto-purges on deploy so freshness is preserved.
+- **Auth scripts deferred** at the bottom of body (`@supabase/supabase-js`, state-manager, config, auth) so the parser doesn't block on them.
+
+### Specials nav — accordion subgroups
+
+The Specials dropdown was a flat list of 13 items. Now organised into 4 collapsible subgroups (all closed by default):
+- **Reference Libraries** — ImpactLex · DevDiscourses · FieldCases · PolicyDhara · Dataverse · NudgeKit
+- **Long-form Reading** — Book Companions · Deep Dives
+- **Practice & Programs** — Flagship Courses · ToC Workbench · Dojos · Challenges
+- **Behind the Scenes** — Live Projects
+
+Single-open accordion behaviour (opening one section closes others). On mobile the cap on dropdown height was lifted so accordion items aren't clipped.
+
+### Navigation — fixes after we found a chain of subtle bugs
+
+- All 13 Specials items now use absolute URLs (`/#flagship-courses` etc.). Previously several used bare anchors (`#flagship-courses`, `#case-studies`, `#dev-discourses`) or relative paths (`dataverse.html`, `challenges.html`) that only worked from the homepage.
+- **`js/router.js` now respects hash fragments before path-based routes**. Earlier, navigating to `/#flagship-courses` would match the home route and scroll to top, overriding the hash. Now the hash always wins. (This was the actual cause of "clicking Flagship Courses does nothing.")
+- Capture-phase click handler on accordion items as a belt-and-suspenders force-navigate.
+- Mobile: tapping an accordion item now closes the menu so the user can see the page scroll.
+- `js/faq-bank.js` line 167 had a string-literal syntax error (stray `""`) that was killing the whole file's parsing — fixed.
+
+### Mobile — margin safety net + Public Choice hero text fix
+
+- Sitewide mobile (≤768px) padding floor on top-level sections, hero blocks, and the named `imx-*` sections so cards stop bleeding into the viewport edge. Tightens to 1rem on screens ≤380px.
+- Public Choice hero had two inline `color: rgba(255,255,255,...)` text elements with no dark background — invisible against the page bg. Switched to theme variables; the "Boundary with Politics of Aspiration" callout uses a new `.pubchoice-boundary-strong` class with proper light/dark amber.
+
+### Reference libraries — eliminated `on-web.link`
+
+- `/policydhara`, `/devdiscourses`, `/impactlex` (and `/dictionary`) all redirected through `on-web.link` shortlinks. PolicyDhara was already 404'ing.
+- Replaced with **Netlify Edge Functions** that proxy directly from `varnasr.github.io/PolicyDhara` and `varnasr.github.io/development-discourses`, injecting a `<base href="...">` into the HTML so relative asset paths resolve.
+- ImpactLex now points at the in-repo `/impactlex/` (was migrated locally in v10.20.0).
+- Updated 4 pages that linked to `on-web.link/DevDiscourses` (`index.html`, `premium.html`, `updates.html`, `content-marketing-kit.html`).
+
+### DevEcon CSS shim
+
+- `courses/devecon/index.html` referenced `var(--indigo)`, `var(--cyan)`, `var(--orange)`, `var(--success)` in 17 places (quiz, phase, reflection, feedback components) but never defined them. Quiz number circles rendered faint, dashed reflection borders disappeared, correct/incorrect feedback bands lost colour. Defined the four aliases in each of the 4 `:root` / theme blocks.
+
+### Misc polish
+
+- Catalog `.track-filter.active` failed WCAG AA contrast (sky-500 text on sky-500-at-20% background). Fixed to amber-700 light / sky-300 dark — same WCAG-safe pattern used for `.card-type.course` two CSS blocks above.
+
+## v10.22.0 — April 29, 2026
+
+### Deep Dives — curated reading lists from named scholars
+
+A new content type: themed annotated reading lists curated by named scholars and practitioners.
+
+- **5 starter lists**, each with ~11 readings across 4 themed sections, curated by a rotating mix of Sukhmeet Bedi (Editor's Pick) and the ImpactMojo Editorial team (House Pick — open to invited curators):
+  - Reading Indian Political Economy — *Sukhmeet Bedi*
+  - Impact Measurement: Foundations and Frontiers — *ImpactMojo Editorial*
+  - Climate and Just Transitions in South Asia — *Sukhmeet Bedi*
+  - Caste, Identity, and Development — *ImpactMojo Editorial*
+  - Data, Power, and the Global South — *ImpactMojo Editorial*
+- **Mixed media**: each list draws on books, papers, podcasts, datasets, and articles — not just academic citations.
+- **Annotated, not just cited**: every reading carries 2–4 sentences explaining why it matters and how it fits the syllabus.
+- **Open call for curators**: practitioners and scholars who'd like to curate a Deep Dive can pitch via [/contact.html?topic=DeepDive](/contact.html?topic=DeepDive).
+- **Live at**: [/DeepDives/](/DeepDives/) · also linked from the homepage and the Specials nav dropdown.
+
+## v10.21.0 — April 28, 2026
+
+### Infrastructure & Claude Code setup
+
+- **New Supabase user**: `taranga.sriraman@gmail.com` added with organization tier (highest plan), learner role (non-admin). Password reset email sent.
+- **Global Claude Code setup**: Promoted 16 reusable skills to `~/.claude/` (AI APIs, platform ops, content creation, research). Available across all projects.
+- **Vendored best practices**: claude-code-synthesis guides synced to `~/.claude/vendor/` with `/sync-guides` command for updates.
+- **Housekeeping skill upgraded**: Added Google Analytics verification (step 11) and comprehensive branding consistency checks (step 12) covering footer, fonts, language selector, theme toggle, UserWay accessibility widget, paper plane SVGs, blob decorations, cookie consent, speed dial FAB, and SVG icon sprite.
+- **Dataverse**: Added "Awesome Open Source AI" catalog (271 total items).
+
+## v10.20.0 — April 23, 2026
+
+### ImpactLex — full upgrade + migration home
+
+- **Brought ImpactLex into ImpactMojo** at `/impactlex/`. The external Varnasr/ImpactLex PWA becomes a legacy reference; the live glossary now deploys with the rest of the site.
+- **Unified data source** — merged the external ImpactLex glossary (35 terms + 5 case studies + 10 formulas) with the 10 course-specific lexicons (MEL, Gender, DataViz, DevAI, DevEcon, Gandhi, Law, PoA, PubPol, SEL). Deduped by term, unioned course tags. **Total: 390 terms, 5 case studies, 10 formulae.**
+- **New backend: InstantDB** (evaluated against Supabase; kept separate to isolate anonymous glossary traffic from learner data). App is snapshot-first with real-time enhancement — works fully offline against the local JSON snapshot, progressively hydrates from InstantDB when configured.
+- **Refreshed look** — matches ImpactMojo V3 design system: Amaranth + Inter typography, sky-blue gradient, paper-plane decoration, 3-mode theme toggle, fixed topbar, full footer. PWA-installable with service worker.
+- **New features**:
+  - Instant fuzzy search across term, acronym, aliases, definition
+  - Category + course filters (6 categories × 10 courses)
+  - Term-of-the-Day (rotates daily)
+  - Deep-linkable term pages at `/impactlex/term.html?id=<slug>`
+  - Bookmarks (localStorage; cloud-ready when logged in)
+  - Contribute-a-term form with offline queue + moderation workflow
+  - Cross-reference chips (click related terms to jump)
+- **AI rewrite pipeline** — `scripts/impactlex-ai-rewrite.mjs` drafts definitions in ImpactMojo voice (South Asia–grounded, practitioner-focused) via Gemini / Grok / DeepSeek fallback chain, with a review UI at `/impactlex/review.html`.
+- **Course lexicon cross-links** — every course lexicon page now shows a banner linking into the filtered ImpactLex view with its term count.
+- Updated `index.html` nav + resource card, `data/search-index.json`, `sitemap.xml`, `README.md`, `docs/impactlex-guide.md`.
+
+## v10.19.0 — April 13, 2026
+
+### Book Summaries
+- **3 new book companions** added (28 → 31 total):
+  - *Principles for Navigating Big Debt Crises* — Ray Dalio (2018) — debt cycles, deleveraging, and central bank policy across 48 historical cases
+  - *Handbook for IPCC Authors: Climate Communications* — Corner, Shaw & Clarke (Climate Outreach, 2018) — six evidence-based principles for climate communication
+  - *Storytelling to Accelerate Climate Solutions* — Coren & Wang (Springer, 2024) — 20 chapters on narrative approaches to climate action
+- Updated BookSummaries index page: hero count 28→31, filter counts (dev-econ 5→6, leadership 7→9)
+- Added entries to `data/search-index.json`, `sitemap.xml`, and docs
+
+## v10.18.1 — April 12, 2026
+
+### Fixed
+- **README.md** — labs 19→11 (separated into Labs, Tools & Calculators, and Premium Tools sections), added 2 missing flagship courses (Gender Studies, Public Policy), added BookSummaries (28) and AI Study Companions (11) to content table, replaced Formspree with Netlify Forms in tech stack, updated version to 10.18.0 and date to April 12.
+- **content-marketing-kit.html** — games 15→16, labs 10→11, flagship courses 9→11 across ~20 locations including social posts, carousel slides, brand guidelines, and content calendars. Fixed carousel counts (17 Labs→11, 27 Books→28).
+- **ImpactMojo_PressKit.html** — foundational courses 39→38.
+- **docs/roadmap.md** — moved Cohort-Based Learning, Notification System, Sample Size Calculator, Budget Template Generator, and full accessibility audit from "In Progress"/"Planned" to "Recently Completed". Added v10.13–v10.18 release entries. Added BookSummaries expansion and native deck migration to "In Progress".
+
+### GitHub
+- Closed Q1 2026 milestone (past due, all issues resolved).
+- Replied to issue #361 (skill validation workflow proposal).
+- Updated issue #272 (BookSummaries target raised from 5-8 to 40+).
+
+## v10.18.0 — April 12, 2026
+
+### Fixed
+- **Sitemap coverage** — added 87 missing URLs to `sitemap.xml`: 2 flagship courses (gender, pubpol), 35 foundational 101-courses, 23 BookSummaries, 18 blog posts, and 9 public pages (transparency, dataverse, bct-repository, challenges, climate-trace-india, portfolio, live-projects, toc-builder, verify-certificate). Total URLs: 84 → 171.
+- **Stale `101.impactmojo.in` links** — migrated ~100 legacy subdomain links to local paths across `js/faq-bank.js`, `js/bookmarks-compare.js`, `js/learning-tracks.js`, `js/game-agents.js`, and 4 docs files. All course links now point to `/101-courses/*.html`, all lab links to `/Labs/*.html`.
+- **Search index phantom labs** — removed 6 duplicate/phantom lab entries from `data/search-index.json` (survey-design-lab, sampling-lab, logframe-builder, data-cleaning-lab, indicator-design-lab, toc-workbench); added missing entries for design-thinking-lab, mel-design-lab, and community-lab. Lab count: 17 → 13 (13 labs + 2 BookCompanionTools).
+- **Content count drifts** — fixed `docs/content-guide.md` (flagship 9→11, labs 19→11, BookSummaries 27→28), `premium.html` ("51 foundational courses, labs & games" → "48 free courses, 13 labs & 17 games"), `catalog.html` JS comments (COURSES 39→38, LABS 10→11).
+- **21 `.DS_Store` files** removed from git tracking (already in `.gitignore`).
+
+## v10.17.0 — April 12, 2026
+
+### Added
+- **Formspree eliminated** — all 12 forms migrated to Netlify Forms with email notifications to info@impactmojo.in. Platform now runs on two services (Netlify + Supabase) instead of three.
+- **Engagement email pipeline** — 5-email drip sequence for new users: welcome (Day 0), first course nudge (Day 3), content showcase (Day 7), re-engagement (Day 14), premium soft pitch (Day 21). Runs daily at 08:00 IST via Netlify Scheduled Function.
+- **Streak tracking** — learning streaks now increment automatically on every login and reset after a missed day.
+- **Post-certificate email** — congratulations email with shareable certificate link, sent automatically when a user completes a course. Includes a subtle premium mention for free-tier users.
+- **Monthly newsletter** — automated content roundup on the 15th of every month, pulls highlights from the changelog and content counts from the search index. Includes premium and one-time support links.
+- **Premium sales letter** at `/premium-letter.html` — long-form conversational page explaining Premium membership, tools, and pricing. Written as a personal letter, not a pricing table.
+- **Practitioner Starter Kit** at `/starter-kit.html` — curated collection of 10 essential handouts for development practitioners.
+- **Branded email template** — all platform emails now use a branded template with navy gradient header, ImpactMojo logo, amber accent bar, and dark footer.
+- **Resend email integration** — domain verified (DKIM, SPF, DMARC) for transactional emails from notifications@impactmojo.in. Free tier: 3,000 emails/month.
+- **Notifications infrastructure** — `notifications` and `notification_preferences` tables created in Supabase with RLS policies, indexes, and auto-preference creation for new signups.
+
+### Changed
+- **Netlify form detection** — enabled form processing (was previously disabled: `ignore_html_forms: true`) and configured email notifications for all 12 forms.
+- **Supabase Edge Functions** — `send-notification` updated with engagement-drip and monthly-update endpoints; `issue-certificate` updated with congratulations email and premium upsell.
+
+## v10.16.0 — April 8, 2026
+
+### Added
+- **Accessibility Statement page** at `/accessibility.html` — formal WCAG 2.1 Level AA conformance statement covering our commitment, how we test (axe-core + pa11y-ci on every PR), accessibility features, known limitations (Gamma iframes, canvas-based games, third-party widgets), and how to report a barrier. Linked from the footer Legal section, the About page, and the UserWay widget's statement link.
+- **README badges** — new "Accessibility: WCAG 2.1 AA" shield and a live GitHub Actions status badge for the `accessibility.yml` workflow, so the repo README reflects current CI truth.
+- **About page accessibility callout** — a brief paragraph in "What We Offer" announcing WCAG 2.1 AA conformance with a link to the full statement.
+
+### Changed
+- **UserWay widget** — the commented-out `data-statement_url` and `data-statement_text` config was wired up to point at the new `/accessibility.html` page. The UserWay button now surfaces "Our Accessibility Statement" as a direct link.
+
+## v10.15.0 — April 8, 2026
+
+### Fixed
+- **Content-count drift sitewide** — `about.html`, `catalog.html` (hero + meta + filter chip), `transparency.html`, `org-dashboard.html`, `404.html`, `podcast.html`, Supabase signup/invite email templates, and four `docs/` files all now show the canonical counts: **48 courses (13 flagship + 40 foundational), 13 labs, 17 games**. Previously several of these still read 39 / 10 / 12.
+- **`index.html` flagship stat line** — corrected "10 Flagship Courses" → "11 Flagship Courses" in the "What's Included" strip above the flagship course cards.
+- **`catalog.html` missing flagship cards** — added Constitution & Law, Public Policy, and Gender Studies to the catalog JS data (they existed on the homepage but weren't in the catalog's searchable/filterable collection). Flagship filter chip now reflects the real 11.
+
+### Changed
+- **Learning Track Quiz promoted** — the "Not sure where to start?" quiz CTA has moved from section #6 of the homepage (below Learning Pathways) to directly under the hero area, right after the Daily Tip + Surprise Me buttons. First-time visitors now see the 5-question recommender before any content library listings.
+- **New hero quiz shortcut** — added a tertiary "Not sure? Take the 5-question quiz →" link in the hero CTA block for visitors who want to jump straight to the quiz without scrolling.
+
+## v10.14.0 — April 7, 2026
+
+### Added
+- **Device-mode default theme** on 70 pages — pages now follow your OS dark/light preference on first paint, and the 3-button theme toggle still wins if you pick explicitly
+- **Underlined inline links** in body paragraphs across 74 content pages — meets WCAG 2.1 AA §1.4.1 (Use of Color)
+- **CC BY-NC-ND 4.0 attribution** backfilled into 17 handouts that were missing it — all 84 handouts are now uniform
+- **Premium topbar link** added to 11 main-site pages
+- **Language translation widget** on `climate-trace-india` and `transparency`
+- **Paper plane decoration** on `courses/gender/lexicon` and `courses/pubpol/lexicon`; footer landmark on `courses/pubpol/lexicon`
+
+### Changed
+- **WCAG AA muted-text contrast** bumped across 115 files (light and dark modes both)
+- **`catalog.html` card colours** (ratings + track labels) darker to pass WCAG AA
+- **Theme system unified** on a single `im-theme` localStorage key — picks now carry across games, account page, main site, and handouts consistently
+- **Brand fonts** — two BookSummaries pages migrated back to the canonical Inter / Amaranth / JetBrains Mono stack
+- **10 unbuilt course cards** marked "Coming Soon" with a disabled amber-pill card style
+- **39 pictographic emoji → Sargam line icons** across 10 pages
+
+### Fixed
+- **Handout 404s** — self-hosted with URL-encoded paths (was linking to a stale mirror)
+- **Duplicate headers** on 28 pages where the `im-topbar` was hiding the main site navigation
+- **121 stale `101.impactmojo.in` course links** rewritten to self-hosted equivalents
+
+## v10.13.0 — April 5, 2026
+
+**What changed for you:** Three 101 foundational course decks — Development Economics, MEL, and Climate Essentials — are now native HTML slide decks replacing the old Gamma.app embeds. Full 100-slide presentations with light/dark theme, keyboard/touch navigation, interactive Chart.js charts, and content that fills the screen properly.
+
+### Native 101 Slide Decks
+- **Development Economics 101** — 100 slides, 12 sections, 17 interactive charts covering poverty, growth, agriculture, human capital, finance, trade, evidence, South Asia, and contemporary challenges
+- **MEL 101** — 100 slides covering theory of change, indicators, data collection, evaluation methods, learning systems, and MEL failures
+- **Climate Essentials 101** — 100 slides covering climate science, adaptation, mitigation, policy, finance, and South Asian climate vulnerability
+
+### Design System
+- Shared CSS/JS template for all future native 101 decks
+- Light/dark/system theme toggle
+- Keyboard arrows, touch swipe, and fullscreen navigation
+- Responsive viewport scaling (1280×720 base, scales to any screen)
+- Proportionally sized components that fill the slide area
+
+## v10.12.0 — March 31, 2026
+
+**What changed for you:** Repository moved to the ImpactMojo GitHub org, and documentation is now self-hosted (no more GitBook). Translation support expanded to 14 South Asian languages.
+
+### Organization Migration
+- Repository moved from `Varnasr/ImpactMojo` to `ImpactMojo/ImpactMojo` — all site links updated
+- GitHub org configured with avatar, description, topics, and profile README
+- Netlify reconnected to the new org
+
+### Documentation
+- **Self-hosted Docsify** replaces GitBook at `impactmojo.in/docs/`
+- Dark/light/system theme toggle, full-text search, code copy buttons, prev/next navigation
+- **Google Translate** with 14 languages: Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Assamese, Urdu, Nepali, Sinhala
+- ImpactMojo branded design (Inter + Amaranth fonts, brand gradient, responsive)
+
+### Infrastructure
+- MCP server package scope: `@varnasr` → `@impactmojo`
+- `_redirects` updated for self-hosted docs and new GitHub Pages URLs
+
+## v10.11.0 — March 28, 2026
+
+**What changed for you:** Two new blog posts with napkin.ai-generated illustrations, and a significantly expanded Content Marketing Kit with 5 new LinkedIn posts covering all 6 learning tracks.
+
+### Blog
+- **Introducing the ImpactMojo MCP Server** — Full blog post explaining what MCP is, what our server offers (11 tools, 3 resources), how to connect it, and example prompts
+- **Open source blog illustrations** — Real napkin.ai infographics replacing placeholder images on the GitHub open dev ecosystem post
+- Both posts include 2 professionally generated infographics via Napkin.ai API
+
+### Content Marketing Kit
+- **5 new LinkedIn posts** (LI-11–LI-15): Climate & Sustainability, Gender & Inclusion, AI in Development, Book Companions, MCP Server Launch
+- **Broadened scope** — Renamed "Economics Games" to "Interactive Learning Games" across assets; ImpactMojo covers 6 tracks, not just economics
+- **Corrected counts** throughout (9 courses, 17 games, 270 dataverse tools)
+- **Redesigned brochure thumbnails** with content previews
+- Total assets: 25 → 30
+
+## v10.10.0 — March 27, 2026
+
+**What changed for you:** ImpactMojo now has its own MCP server — connect any AI assistant (Claude Desktop, Claude Code, Cursor, etc.) to search our entire knowledge base: 700+ content items, 203 BCT techniques with South Asian context, 270 dataverse tools, India climate data, 16 economics games, and practice challenges.
+
+### MCP Server (`/mcp-server/`)
+- 11 tools: search_content, lookup_bct, search_bcts, list_bct_categories, browse_dataverse, search_dataverse, list_challenges, get_challenge, list_courses, get_game_info, query_climate_data
+- 3 resources: platform overview, content catalog, learning tracks
+- TypeScript + `@modelcontextprotocol/sdk`, stdio transport
+- Published as `@impactmojo/impactmojo-mcp-server` on GitHub Packages
+- Added to Dataverse catalog as `impactmojo-mcp`
+- Auto-publishes on `mcp-server/v*` tags via GitHub Actions
 
 ## v10.9.1 — March 26, 2026
 
-### Housekeeping & Documentation Sweep
-- Fixed **lab count** from 19 → 11 across 12 files (only 11 lab HTML files exist in `/Labs/`)
-- Added **13 missing games** to sitemap.xml (was 3, now all 16 listed)
-- Fixed stale counts: docs version 10.1.0→10.9.0, Dataverse 215→247, BookSummaries 1→5, foundational courses 47→39
-- Added 4 missing games + Gender Studies Lab to content-catalog.md
-- Deleted 9 stale remote branches with no open PRs
-- Updated GitHub Wiki: Home, Content-Guide, Changelog, Roadmap, Book-Summaries
+**What changed for you:** Housekeeping release — corrected lab counts across all documentation, added 13 missing games to sitemap for better search discoverability, and cleaned up stale branches.
+
+### Documentation Consistency Sweep
+- Fixed **lab count** from 19 → 11 across 12 files (faq, why-impactmojo, mojini-guide, learning-design, getting-started, transparency, premium, platform-overview, content-catalog, welcome, catalog.html, README)
+- Fixed **foundational courses count** from 47 → 39 in platform-overview.md
+- Fixed **docs/README.md version** from 10.1.0 → 10.9.0
+- Fixed **Dataverse count** from 215 → 247 in docs/README.md and welcome.md
+- Fixed **BookSummaries count** from 1 → 5 in content-catalog.md summary table
+- Added 4 missing games (Climate Action, Gender Equity, Public Health, Digital Ethics) to content-catalog.md games table
+- Added Gender Studies Lab to content-catalog.md labs table
+
+### Sitemap
+- Added 13 missing games to sitemap.xml (was 3, now all 17 games listed)
+
+### Repository Cleanup
+- Pruned stale remote tracking refs
+- Identified 9 stale branches for deletion (no open PRs)
+- Created pre-housekeeping backup of index.html
 
 ## v10.9.0 — March 24, 2026
 
-### Sitewide Design Audit (242 pages)
-- Applied ImpactMojo font stack (Amaranth body, Inter headings, JetBrains Mono code) across all 242 inner pages
-- Added 3-mode theme toggle (System / Light / Dark) with localStorage persistence
-- Added floating paper plane SVG, sticky top bar, and full 4-section footer to all pages
-- Fixed mobile viewport meta tag on BookSummary React pages
+**What changed for you:** Every page on ImpactMojo now has a consistent look and feel — unified fonts, mobile-responsive design, 3-mode theme toggle (System/Light/Dark), floating paper plane, standardized footer, and a sticky navigation bar with a home link and Premium button.
+
+### Design System — Sitewide Audit & Fix (242 pages)
+- Applied **ImpactMojo font stack** (Amaranth body, Inter headings, JetBrains Mono code) with `!important` global overrides across all 242 inner pages
+- Added **3-mode theme toggle** (System / Light / Dark) with `localStorage` persistence and device-default loading
+- Added **floating paper plane SVG** matching the homepage design to every page
+- Added **sticky top bar** with ImpactMojo home link and Premium button on all inner pages
+- Added **full 4-section footer** (About, Legal, Quick Links, Resources) to all pages missing it
+- Fixed **mobile viewport meta tag** on BookSummary React pages that were missing it
+- Added **dark mode CSS variables** and light/dark theme support across the entire site
+- Added **GitBook documentation** link to the footer (Resources section) across all pages
+
+### Documentation
+- Updated typography docs to reflect 242-page coverage
+- Updated roadmap: moved sitewide font/theme audit to Recently Completed
+- Added GitBook docs link to index.html footer and all inner page footers
 
 ## v10.8.5 — March 22, 2026
 
+**What changed for you:** Two new econometrics book companions added, press kit page linked in site navigation and footer, and book summary counts updated to 5 books / 100+ chapters.
+
 ### Book Summaries
-- Added **Basic Econometrics** (Gujarati & Porter) — 22-chapter interactive companion
-- Added **Econometrics by Example** (Gujarati) — 20-chapter hands-on companion
+- Added **Basic Econometrics** (Gujarati & Porter, McGraw-Hill) — 22-chapter interactive companion covering regression, hypothesis testing, multicollinearity, and more
+- Added **Econometrics by Example** (Gujarati, Palgrave Macmillan) — 20-chapter hands-on companion with real-world examples
 - Updated BookSummaries landing page: 3→5 books, 55+→100+ chapters
 
 ### Press Kit
-- Added Press Kit link to navigation and footer
+- Added Press Kit link to About Us navigation dropdown
+- Added Press Kit link to footer (About ImpactMojo section)
 - Added Press Kit to search index and sitemap
+
+### Documentation
+- Added Press Kit page to GitBook navigation (About section)
+- Updated content-catalog, platform-overview, and book-summaries-guide with new book entries
 
 ## v10.8.4 — March 22, 2026
 
-### Book Summaries Expansion
+**What changed for you:** Two new interactive book companions added — Debraj Ray's *Development Economics* and Andrew Pressman's *Design Thinking*. BookSummaries page now matches site-wide theming.
+
+### Book Summaries
 - Added **Development Economics** (Debraj Ray, Princeton 1998) — 18-chapter interactive companion with models, concepts, and exercises
 - Added **Design Thinking** (Andrew Pressman, Routledge 2019) — 10-chapter interactive companion covering creative problem-solving methodology
-- Updated BookSummaries landing page: 1 to 3 books, 30+ to 55+ chapters
-- Applied ImpactMojo theming: floating paper airplane SVG, standard 4-section footer, responsive + reduced-motion support
+- Updated BookSummaries landing page: 1→3 books, 30+→55+ chapters
+- Applied ImpactMojo theming: floating paper airplane SVG, standard 4-section footer with social links, responsive + reduced-motion support
 
 ## v10.8.3 — March 22, 2026
 
+**What changed for you:** Documentation consistency sweep — fixed stale content counts across all GitBook docs and added API key management template.
+
 ### GitBook Documentation Fixes
-- Fixed stale lab counts (10 to 19) in 6 docs
-- Fixed stale game counts (12 to 16) in 3 docs
-- Fixed stale Dataverse counts (215 to 247) in 3 docs
+- Fixed stale lab counts (10→19) in 6 docs: why-impactmojo, getting-started, premium, transparency-and-commitments, mojini-guide, learning-design
+- Fixed stale game counts (12→16) in 3 docs: getting-started, premium, learning-design
+- Fixed stale Dataverse counts (215→247) in 3 docs: why-impactmojo, premium, dataverse-guide
 
 ### Developer Experience
-- Added `.claude/.env.keys.example` template documenting all 6 API keys
+- Added `.claude/.env.keys.example` template documenting all 6 API keys (GitHub, Supabase, Netlify, Gamma, Gemini, Napkin)
 
 ## v10.8.2 — March 21, 2026
 
+**What changed for you:** Housekeeping release — updated counts, fixed stale references, and refreshed documentation.
+
 ### Documentation & Consistency
-- Fixed stale content counts across admin dashboard, analytics, transparency, and catalog pages (courses: 41 to 48, games: 11 to 16, labs: 15 to 19)
+- Updated README version to 10.8.1 and date
+- Fixed stale content counts across admin dashboard, analytics, transparency, and catalog pages (courses: 41→48, games: 11→16, labs: 15→19)
 - Updated Dataverse count from 215 to 247 in index.html and transparency page
-- Updated catalog.html header to reflect 9 flagship courses and 19 labs
-- Refreshed sitemap.xml lastmod dates
+- Updated catalog.html header to reflect 13 flagship courses and 19 labs
+- Refreshed sitemap.xml lastmod dates to 2026-03-21
+- Created pre-housekeeping backup of index.html
 
 ## v10.8.1 — March 21, 2026
 
+**What changed for you:** All blog posts now display napkin.ai illustrations, and blog card thumbnails on the blog index page are fixed.
+
 ### Blog Illustrations
-- Generated 10 napkin.ai illustrations (2 per post) for 5 blog posts
-- Fixed 4 mismatched thumbnail paths in blog.html
+- Generated 10 napkin.ai illustrations (2 per post) for the 5 blog posts that were missing them: from-learner-to-leader, learning-by-doing, meal-demystified, sample-size-matters, theory-of-change-pitfalls
+- Fixed 4 mismatched thumbnail paths in blog.html (smart-vs-spiced → meal-demystified, toc-pitfalls → theory-of-change-pitfalls, qualitative-data → learning-by-doing, why-free → why-impactmojo-exists)
 
 ## v10.8.0 — March 20, 2026
 
+**What changed for you:** Two major new features — **cohort-based learning** and **notifications** — plus auth reliability improvements.
+
 ### Cohort-Based Learning (#144)
-- Organization admins can create training cohorts with start/end dates, member enrollment, and deadline tracking
-- Per-member progress bars, average cohort progress, color-coded deadline countdown
-- Discussion threads within each cohort
-- Database tables: `cohorts`, `cohort_members`, `cohort_discussions` with full RLS
+- Organization admins can now create training cohorts with start/end dates, member enrollment, and deadline tracking
+- Cohorts show per-member progress bars, average cohort progress, and a color-coded deadline countdown
+- **Discussion threads** within each cohort — members can post, view, and delete messages
+- Cohort status automatically updates (Upcoming → Active → Completed) based on dates
+- Database tables: `cohorts`, `cohort_members`, `cohort_discussions` with full row-level security
 
 ### Notification System (#145)
-- In-app notifications on account page with unread badges and mark-as-read
-- Email notifications via Resend with branded HTML templates
-- Streak reminders — automatic email when users with active streaks go inactive for 2+ days
-- Cohort deadline alerts — notifies enrolled members when cohorts end within 3 days
-- Per-user notification preferences for 6 categories plus digest frequency
-- New Edge Function: `send-notification`
+- **In-app notifications** on the account page with unread badges and mark-as-read
+- **Email notifications** via Resend (free 3K/month) with branded HTML templates
+- **Streak reminders** — automatic email when users with active streaks go inactive for 2+ days
+- **Cohort deadline alerts** — notifies enrolled members when cohorts end within 3 days
+- **Notification preferences** — per-user opt-in/out for 6 notification categories (course updates, streaks, cohort deadlines, cohort discussions, assignments, certificates) plus digest frequency (daily/weekly/never)
+- New Edge Function: `send-notification` with streak-reminders, cohort-deadlines, and manual notification endpoints
 
 ### Auth & Login Fixes
-- Faster session recovery (1.5s + 4s safety nets)
-- Increased SIGNED_OUT debounce to 1000ms for slow token refresh
-- Aggressive session recovery from localStorage
-- Window `load` event recovery for `defer` script timing
+- Faster session recovery (1.5s + 4s safety nets, reduced from 3s)
+- Increased SIGNED_OUT debounce to 1000ms to handle slow token refresh
+- Aggressive session recovery from localStorage when in-memory state is lost
+- Window `load` event recovery for `defer` script timing on homepage
+
+### Other Fixes
+- Gender equity game: SVG viewBox expanded to prevent Madhubani art head clipping
+- Info asymmetry game: Pattachitra frame images now full-width on mobile
+- API token documentation added for Gemini, DeepSeek, Grok, Sarvan.ai, Gamma
+- Git standards verified across all 29 repos (29/29 compliant, dependabot active)
+- 3 stale Claude Code branches cleaned up
 
 ## v10.7.0 — March 20, 2026
 
+**What changed for you:** A brand new content type — **BookSummaries** — is now available under Specials. Developer tooling also improved with Claude Code skills and API key management built into the repo.
+
 ### BookSummaries
 - New `BookSummaries/` directory for self-contained interactive book companions
-- First entry: **The Handbook of Social Protection** — 24 chapters, 17 evidence findings, 5 learning pathways, 40+ glossary concepts
+- First entry: The Handbook of Social Protection — 24 chapters, 17 evidence findings, 5 learning pathways, 40+ glossary concepts
 - Interactive data tools: SP Spending Explorer, Targeting Simulator, Transfer Size Calculator, Cost-Effectiveness chart
 - Added to Specials dropdown navigation, content catalog, sitemap, and search index
 
 ### Claude Code Integration
 - 6 repo-level skills for Claude Code (github-ops, netlify-ops, supabase-ops, gemini-ai, gamma-ops, housekeeping)
 - SessionStart hook auto-loads API keys for Gemini, Gamma, DeepSeek, Grok, and Sarvan.ai
+- All API tokens documented in project config
 
 ## v10.6.0 — March 19, 2026
 
-### Field Notes Pro & Workshop Pro
-- **Field Notes Pro** — 70 curated development economics field notes as premium tool
-- **Workshop Pro** — 7 interactive workshop templates (ToC, Logframe, Chart Selector, Stakeholder, Empathy, Policy Canvas, AI Canvas)
-- Both deployed as separate Netlify sites with server-side JWT auth-gate
+**What changed for you:** ImpactMojo courses are being converted to Gamma presentation decks for visual delivery.
 
-### Platform Updates
-- **19 interactive labs** (7 new: Design Thinking, Impact Partnerships, Resource Sustainability, Policy Advocacy, MEL Design, MEL Plan Builder, Gender Analysis)
-- **16 games** (3 new beyond economics: Climate Action, Gender Equity, Public Health)
-- **Admin tier protection** — database trigger prevents client-side downgrades
-- **Field Notes JSON editor** added to admin dashboard
-- **Removed `mobile-index.html`** — index.html is now fully responsive
+### Gamma API Integration
+- 23 of 38 course decks synced as Gamma presentations
+- Automated sync pipeline via `scripts/gamma-sync.js`
+- Premium tools (Field Notes Pro, Workshop Pro) launched with server-side auth-gate
 
-### Documentation
-- Updated all doc counts (labs 10→19, games 12→16, Dataverse 215→247)
-- Architecture docs updated with full tier access matrix (16 resource IDs)
-- All sitemap timestamps refreshed
+## v10.5.1 — March 19, 2026
 
-## v10.2.0 — March 17, 2026
+**What changed for you:** Admin accounts are now protected from accidental tier downgrades, and premium resource access is more reliable.
 
-### 12 Self-Hosted Economics Games
-- All 12 games now self-hosted in `/Games/` folder, replacing old Netlify-hosted apps
-- Each game is a standalone HTML file with inline CSS/JS
+### Premium Resource Gating
+- All premium tools now use server-side JWT auth-gate on Netlify Edge Functions
+- 7 new interactive workshop templates (ToC, Logframe, Chart Selector, Stakeholder Mapping, Empathy Canvas, Policy Canvas, AI Canvas) added to the premium listing
+- Field Notes Pro — 70 curated development economics field notes, now a premium tool
 
-### MiroFish AI Agent System
-- **30+ AI agent personas** — South Asian development practitioners with distinct personalities and strategies
-- **Multi-provider LLM fallback**: DeepSeek → Groq → Gemini → Together → OpenAI
-- **Supabase Edge Function** (`game-agent/index.ts`) with rate limiting and CORS
-- **Client library** (`js/game-agents.js`) with local personality engine fallback
-- **Agent data** (`data/game-agents.json`) — personality weights, backstories, strategy hints
+### Admin Fixes
+- Admin tier protection: database trigger prevents client-side downgrades
+- Profile fetch timeout increased and auto-retry added for slow connections
+- Fixed JS syntax errors that broke the org dashboard
 
-### Games Built
-- Public Good Game, Prisoners' Dilemma, Commons Crisis, Cooperation Paradox
-- Opportunity Cost, Risk & Reward Explorer, Bidding Wars, Information Asymmetry
-- Network Effects, Externality Game, The Real Middle, Econ Concepts Puzzle
+### Labs & Design
+- 7 new interactive labs (Design Thinking, Impact Partnerships, Resource Sustainability, Policy Advocacy, MEL Design, MEL Plan Builder, Gender Analysis)
+- All 19 labs aligned to ImpactMojo standard design (theme selector, floating decorations, sargamicon badges)
+- Lab count updated from 12 to 19 across the platform
+
+### Housekeeping
+- Removed `mobile-index.html` — `index.html` is now fully responsive
+- Updated all documentation counts (labs 10→19, games 12→16, Dataverse 215→247)
 
 ## v10.1.0 — March 16, 2026
 
-### Git Best Practices
-- Propagated `.gitattributes`, `.editorconfig`, hooks, templates, dependabot across all 29 repos
-- Fixed broken GitBook sidebar links (`/impactmojo/*` → `/docs/*` redirects)
+**What changed for you:** The documentation you're reading right now was completely restructured to be useful for educators, not just developers. We also standardized code quality practices across all 29 ImpactMojo repositories.
+
+### Documentation Overhaul
+- New educator-friendly docs: Welcome, Platform Overview, Getting Started, Learning Design, Workshops & Facilitation, Certificates & Progress, FAQ
+- New guides: Handouts Guide (how to use and print), Dataverse Guide (all categories explained), Glossary (plain-language tech terms)
+- Existing docs rewritten with clearer, more accessible language
+
+### Dataverse Page Update
+- Added explanations for all 7 resource types (datasets, tools, platforms, APIs, MCP servers, resources, skills)
+- Previously only 3 types were explained
+
+### Git Standards (29 repos)
+- Consistent code quality standards across all ImpactMojo repositories
+- Automated security checks prevent accidental commits of sensitive files
+
+### GitBook Docs Fix
+- Fixed broken sidebar links in the documentation
+
+## v10.1.0 — March 16, 2026
+
+### Git Standards (29 repos)
+- Propagated `.gitattributes`, `.editorconfig`, `.githooks/`, `.gitmessage`, `CODEOWNERS`, `SECURITY.md`, `dependabot.yml`, PR & issue templates across all 29 ImpactMojo repos
+- Pre-commit hook blocks secrets, debugger, conflict markers; warns on console.log and large files
+- Commit-msg hook enforces prefix convention (Add/Fix/Update/Translate/Docs/Refactor/Test/CI/Chore)
+- Dependabot auto-configured per ecosystem (npm, pip, github-actions)
+
+### GitBook Docs Fix
+- Fixed broken sidebar links — added `/impactmojo/*` → `/docs/*` Netlify redirects
 
 ## v10.0.0 — March 16, 2026
 
-### Typography Overhaul (80 files)
-- Standardized fonts: **Amaranth** (body), **Inter** (headings), **JetBrains Mono** (code)
-- Removed 6 one-off fonts (Poppins, Fraunces, Merriweather, Source Serif 4, Source Sans 3, Cormorant Garamond)
-- Standardized Google Fonts URLs and CSS fallback chains
+**What changed for you:** The site looks more consistent — fonts are unified across all 80+ pages. Mobile experience is significantly improved with new content sections and fixed navigation.
 
-### Canvas Charts
-- Admin dashboard and transparency page use smooth canvas line/area charts (Catmull-Rom splines, HiDPI support)
+### Visual Consistency
+- Standardized fonts across all pages: Amaranth (body text), Inter (headings), JetBrains Mono (code)
+- Previously, different pages used different fonts, creating an inconsistent experience
 
-### Mobile Improvements
-- What's New section and Wall of Love testimonials on mobile homepage
-- Fixed hamburger menu and logo display across 4 pages
+### Mobile Experience
+- New "What's New" section on mobile homepage — see the latest courses and features at a glance
+- New "Wall of Love" testimonials section on mobile — real feedback from learners in 6 languages
+- Fixed hamburger menu and logo display issues on mobile
 
-### Auth & Dashboard Fixes
-- Fixed race condition in admin-gate.js and auth-gate.js (profile fetch timing)
-- Fixed dashboard tabs showing wrong role/tier
-- Polished org dashboard Create Learning Path modal
+### Dashboard Improvements
+- Smoother charts on admin and transparency pages
+- Fixed a bug where dashboard tabs sometimes showed the wrong membership tier
+- Polished the "Create Learning Path" modal for organizations
 
-### Transparency Page Redesign
-- Revenue model section with tier cards
-- Simplified data model methodology (Legacy + GA4 = Totals)
-
-### Repo Housekeeping
-- Added ROADMAP.md with Q1-Q4 2026 priorities
-- Standardized logo tagline to "Development Know-How" across all pages
-- Cleaned up stale feature branches
+### Transparency
+- New revenue model section showing how ImpactMojo sustains itself
+- Clearer methodology for usage statistics
 
 ## v9.5.0 — March 15, 2026
 
-- Unified dashboard tab navigation
-- Team training packages for organizations
-- Full-text search, offline PWA, assessments
+**What changed for you:** You can now navigate between your account, organization, admin, and analytics dashboards from a single tab bar. Organizations can set up team training packages.
+
+- Unified dashboard navigation across all dashboard pages
+- Team training packages for organizations (pre-built paths, facilitator guides, assessment rubrics)
+- Full-text search, offline access, and course assessments
 
 ## v9.1.0 — March 7, 2026
 
-- PolicyDhara integration
-- Org dashboard content improvements
-- Auth gate fixes
+**What changed for you:** PolicyDhara (policy research resource) was added as the 4th free resource accessible from the homepage. Organization dashboards got a getting-started guide.
+
+- PolicyDhara integration on homepage and navigation
+- Organization dashboard: welcome guide, feature grid, roadmap preview
+- Login improvements — faster and more reliable
 
 ## v9.0.0 — March 6, 2026
 
-- JWT-based premium access control
-- Netlify Edge Functions auth-gate
-- GitHub Wiki, Discussions, CI setup
-- CHANGELOG.md added
+**What changed for you:** Premium tools are now properly secured — only subscribers with the right tier can access them. Community features launched.
+
+- Secure access control for premium tools (VaniScribe, Qual Lab Pro, etc.)
+- GitHub Wiki with 7 documentation pages
+- GitHub Discussions with 12 seed conversations
+- Automated quality checks for links and accessibility
 
 ## v8.0.0 — February 28, 2026
 
-- Performance optimization (160KB inline JS extracted)
-- Service worker upgrade
-- Community channels integration
+**What changed for you:** The homepage loads much faster — we moved 160KB of code out of the main page. The site now works better offline.
+
+- Major performance improvement — homepage loads significantly faster
+- Improved offline support with smarter caching
+- Community channels added to the premium registration flow
 
 ## v7.0.0 — February 15, 2026
 
-- Premium membership tiers
-- Supabase authentication
-- 39 foundational courses, 12 games, 10 labs
-- ImpactLex PWA, Dev Case Studies, DevDiscourses
-- Multilingual support
+**What changed for you:** This is when ImpactMojo launched as a full platform with accounts, certificates, and premium features.
+
+- Premium membership tiers (Explorer, Practitioner, Professional, Organization)
+- User accounts with Google login and magic links
+- 40 foundational courses across 6 learning tracks
+- 12 economics simulation games
+- 10 interactive labs
+- ImpactLex dictionary (500+ terms)
+- Dev Case Studies (200 cases from 117 countries)
+- DevDiscourses (500+ curated papers and books)
+- Multilingual support (English, Hindi, Tamil, Bengali, Telugu, Marathi)
+- Coaching, workshop booking, and Dojos skill sessions
+- Blog (Learning Loops) and Podcast (Between the Logframes)
