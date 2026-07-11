@@ -130,8 +130,8 @@ Practitioners and scholars who'd like to curate a Deep Dive can pitch via [/cont
 
 Native HTML slide decks for the foundational courses. **All 101 courses are now self-hosted native decks** (1280×720, ~100 slides each) in `/101-courses/` — the previous Gamma embeds have been fully migrated. Migrated decks are generated from Python specs by `scripts/deck-builder/` (exactly 100 slides each); see [101 Course Decks](101-Course-Decks).
 
-- **3 native decks** (live in repo)
-- **44 native decks**, all live (0 coming-soon)
+- **51 native decks** (live in repo)
+- **51 native decks**, all live (0 coming-soon)
 - **0** Gamma embeds remaining
 - **Access:** `https://www.impactmojo.in/101-courses/{slug}.html` (clean URL `/101-courses/{slug}` also works)
 
