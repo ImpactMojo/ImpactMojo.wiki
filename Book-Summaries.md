@@ -4,7 +4,7 @@
 
 Interactive reading companions that turn key development texts — books, papers, essays, chapters and reports — into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-**Total: 106 reading companions live** (as of v10.83.6, July 2026).
+**Total: 148 reading companions live** (current count, July 2026).
 
 > **📢 July 2026 expansion — 55 → 106.** A batch of 51 new companions was added from a curated source library, spanning:
 > - **Political & canonical theory** — Hind Swaraj, Annihilation of Caste, On Populist Reason, 1984, The Vedic People, India Unshackled, A Brief History of the Present.
@@ -32,7 +32,7 @@ Interactive reading companions that turn key development texts — books, papers
 | Capital in the Twenty-First Century | Thomas Piketty (Harvard/Belknap 2014) | 4 Parts | Development Economics (v10.78.0) |
 | India After Gandhi | Ramachandra Guha (Picador/HarperCollins 2007) | 13 | History & Politics (v10.78.0) |
 
-## Categories Covered (31 total)
+## Categories Covered (148 total)
 
 - **Development economics**: Ray, Banerjee & Duflo (Poor Economics), Acemoglu & Robinson (Why Nations Fail), Sen (Development as Freedom), Piketty (Capital in the Twenty-First Century), History of Economic Thought, Beyond Developmentality (Deb)
 - **History & politics**: Guha (India After Gandhi)
@@ -46,7 +46,7 @@ Interactive reading companions that turn key development texts — books, papers
 
 See [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the BookSummaries Q3 2026 roadmap.
 
-**Total:** 54 books, 500+ chapters, 900+ glossary concepts
+**Total:** 148 books, 500+ chapters, 900+ glossary concepts
 
 ## Features
 
@@ -69,7 +69,7 @@ We're looking for books that are:
 
 To suggest a book:
 
-1. Open a [GitHub Discussion](https://github.com/Varnasr/ImpactMojo/discussions/categories/ideas) in the **Ideas** category
+1. Open a [GitHub Discussion](https://github.com/ImpactMojo/ImpactMojo/discussions/categories/ideas) in the **Ideas** category
 2. Include the book title, author, publication year, and why it's relevant for development practitioners
 3. Briefly describe what interactive tools or data explorations would complement the book
 

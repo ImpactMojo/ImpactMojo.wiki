@@ -66,7 +66,7 @@ This is a vanilla HTML/CSS/JS project. No build step.
 
 ## Reporting Issues
 
-Use [GitHub Issues](https://github.com/Varnasr/ImpactMojo/issues) with the appropriate template:
+Use [GitHub Issues](https://github.com/ImpactMojo/ImpactMojo/issues) with the appropriate template:
 - **Bug Report** — broken links, layout issues, JS errors
 - **Feature Request** — new ideas and improvements
 - **Content Issue** — errors or outdated information
@@ -76,4 +76,4 @@ Use [GitHub Issues](https://github.com/Varnasr/ImpactMojo/issues) with the appro
 - [WhatsApp PLC](https://chat.whatsapp.com/EsBjbKaQfupG1HbtajTjHM) — Peer discussions
 - [Discord](https://discord.gg/M3ZCmUe7ab) — Tech tinkering
 - [Telegram](https://t.me/impactmojo) — Free resources
-- [GitHub Discussions](https://github.com/Varnasr/ImpactMojo/discussions) — Ideas & Q&A
+- [GitHub Discussions](https://github.com/ImpactMojo/ImpactMojo/discussions) — Ideas & Q&A

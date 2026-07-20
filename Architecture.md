@@ -165,18 +165,18 @@ scripts/deck-builder/build.py (spec -> native deck, exactly 100 slides)
   └── + 6 original bespoke decks (climate-essentials, mel-basics, ...)
 ```
 
-- **37 native HTML decks** live (1280×720, ~100 slides each) hosted directly in `/101-courses/`; 7 coming
-- **7 coming soon**; **0 Gamma embeds** remaining
+- **51 native HTML decks** live (1280×720, ~100 slides each) hosted directly in `/101-courses/`; 0 coming soon
+- **0 Gamma embeds** remaining
 - **Access:** `https://www.impactmojo.in/101-courses/{slug}.html` (clean URL `/101-courses/{slug}` rewrites via `netlify.toml`)
 - `scripts/gamma-sync.js` / `$GAMMA_API_KEY` retained only as legacy tooling
 
 ## BookSummaries Architecture
 
-**31 interactive book companions** in `/BookSummaries/`, each a self-contained HTML file with:
+**148 interactive book companions** in `/BookSummaries/`, each a self-contained HTML file with:
 
 ```
 BookSummaries/
-  ├── index.html                                ← landing page (31 books)
+  ├── index.html                                ← landing page (148 books)
   ├── social-protection-companion.html          ← Handbook of Social Protection (24 chapters)
   ├── debraj-companion.html                     ← Development Economics — Debraj Ray (18 chapters)
   ├── dt-companion.html                         ← Design Thinking — Pressman (10 chapters)
@@ -194,18 +194,18 @@ BookSummaries/
 - AI-powered Q&A via Gemini API (`$GEMINI_API_KEY`, query param auth)
 - Interactive data tools (varies by book — e.g., SP Spending Explorer, Targeting Simulator, Basudha farm explorer for *Beyond Developmentality*)
 - Glossary with 8–65 concepts per book
-- 14-item ImpactMojo brand checklist enforced across all 31 (v10.20.0 brand refresh)
+- 14-item ImpactMojo brand checklist enforced across all 148 (v10.20.0 brand refresh)
 
 **No server dependency** — runs entirely in the browser. Gemini API calls are made client-side.
 
 ## NotebookLM AI Study Companions
 
-**11 of 12 flagships** have AI Study Companion NotebookLM notebooks (Public Choice queued). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
+**12 of 18 flagships** have AI Study Companion NotebookLM notebooks (Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
 
 ## Deep Dives
 
-**5 curated annotated reading lists** at `/DeepDives/`, each ~11 readings across 4 themed sections (mixed media: books, papers, podcasts, datasets). Each reading carries 2–4 sentences explaining why it matters and how it fits the syllabus. Open call for guest curators.
+**22 curated annotated reading lists** at `/DeepDives/`, each ~11 readings across 4 themed sections (mixed media: books, papers, podcasts, datasets). Each reading carries 2–4 sentences explaining why it matters and how it fits the syllabus. Open call for guest curators.
 
 ## File Structure
 
-See [README → Project Structure](https://github.com/Varnasr/ImpactMojo#project-structure) for the full directory layout.
+See [README → Project Structure](https://github.com/ImpactMojo/ImpactMojo#project-structure) for the full directory layout.

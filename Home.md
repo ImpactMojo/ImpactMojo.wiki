@@ -16,30 +16,31 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 | [Roadmap](Roadmap) | Planned features and improvements |
 | [Changelog](Changelog) | Release history and recent updates |
 
-## What's New in v10.20 — v10.23
+## What's New (recent releases)
 
-- **Public Choice flagship (v10.23.0)** — 12th flagship course at `/courses/pubchoice/`. 13 modules + 83-term lexicon synthesising the Virginia school (rent-seeking), Bloomington school (commons), and New Institutional Economics with cases from India, Bangladesh, Pakistan, Sri Lanka, and Nepal.
-- **3 new 101-courses** — *Caste Studies 101*, *Public Finance & Budgeting 101*, *Work-Labour-Livelihoods 101* shipped as native HTML slide decks (1280×720, 12 sections each) hosted directly in `/101-courses/`.
-- **Deep Dives (v10.22.0)** — new content type: 5 curated annotated reading lists at `/DeepDives/` by Sukhmeet Bedi + ImpactMojo Editorial team. Mixed media (books, papers, podcasts, datasets), 2–4 sentence annotations per reading.
-- **Beyond Developmentality (v10.20.0)** — 31st BookSummary companion (Debal Deb, Earthscan 2009). Eco-socialist critique with 8 neo-classical myths, "developmentality" as Foucauldian epistemic apparatus, inclusive freedom, strong sustainability grounded in the Basudha farm counter-evidence.
-- **`.claude/` infrastructure (v10.21.0)** — 30+ auto-invoked skills, modular instructions, agents, commands, hooks. Persistent memory across sessions.
-- **Performance (v10.23.0)** — 215 KB inline `<style>` extracted to `/css/imx-main.css`. Repeat-visit TTFB **8× faster** (1.4s → 175 ms) via Netlify edge caching.
+See the full [Changelog](Changelog) for the release-by-release history. Recent highlights:
+
+- **Weekly backend & repo upkeep (v10.144.0)** — safe dependency refresh: `@supabase/supabase-js` CDN pin, npm lockfiles (axe-core, Playwright, MCP SDK) updated within their existing ranges; all repo guard scripts re-verified.
+- **Transparency page & dev-blog polish (v10.143.0)** — mobile chart/table fixes on the transparency page; three developer-facing blog posts rewritten for a general audience.
+- **Plain-language sweep (v10.142.0)** — engineering jargon removed from user-facing copy sitewide; a monthly routine now keeps it that way.
+- **Honest live numbers + self-hosted fonts (v10.141.x)** — transparency page shows true all-time platform numbers; 59 self-hosted web fonts remove the Google Fonts dependency; a deploy-verification guard catches silently-dropped Netlify webhooks.
+- **Findable games, honest course hours (v10.140.0)** — search/filter across the 135-game library; every flagship course states its time-to-complete up front.
 
 ## About ImpactMojo
 
 ImpactMojo is a free learning platform providing rigorous, practical educational content on MEAL, Theory of Change, research methods, gender studies, and development economics for NGOs, impact practitioners, and students across South Asia.
 
-**Current version:** v10.23.10 (May 2026)
+**Current version:** v10.144.0 (July 2026)
 
 - **Live site:** [impactmojo.in](https://www.impactmojo.in)
-- **Repository:** [github.com/Varnasr/ImpactMojo](https://github.com/Varnasr/ImpactMojo)
-- **Issues:** [Bug Tracker](https://github.com/Varnasr/ImpactMojo/issues)
-- **Discussions:** [Community Forum](https://github.com/Varnasr/ImpactMojo/discussions)
+- **Repository:** [github.com/ImpactMojo/ImpactMojo](https://github.com/ImpactMojo/ImpactMojo)
+- **Issues:** [Bug Tracker](https://github.com/ImpactMojo/ImpactMojo/issues)
+- **Discussions:** [Community Forum](https://github.com/ImpactMojo/ImpactMojo/discussions)
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/Varnasr/ImpactMojo.git
+git clone https://github.com/ImpactMojo/ImpactMojo.git
 cd ImpactMojo
 python -m http.server 8000
 # Open http://localhost:8000
@@ -47,4 +48,4 @@ python -m http.server 8000
 
 ## License
 
-Dual license: **MIT** for source code, **CC BY-NC-ND 4.0** for educational content. See [LICENSE](https://github.com/Varnasr/ImpactMojo/blob/main/LICENSE).
+Dual license: **MIT** for source code, **CC BY-NC-ND 4.0** for educational content. See [LICENSE](https://github.com/ImpactMojo/ImpactMojo/blob/main/LICENSE).
