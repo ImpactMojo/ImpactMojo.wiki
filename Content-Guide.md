@@ -6,7 +6,7 @@ This page documents how educational content is structured in ImpactMojo, for con
 
 | Type | Count | Format | Access |
 |------|-------|--------|--------|
-| Flagship Courses | 18 | Multi-module (11–16 modules each) + interactive lexicon | Free |
+| Flagship Courses | 19 | Multi-module (11–16 modules each) + interactive lexicon | Free |
 | Foundational Courses | 51 | Native HTML slide decks (all live) | Free |
 | Interactive Labs | 36 | HTML/JS workbenches | Free |
 | Learning Games | 135 | HTML/JS simulations | Free |
@@ -36,7 +36,7 @@ Each flagship course follows a consistent structure:
 
 - **12–16 modules** (12 Media/SEL/Dataviz/DevAI; 13 Gandhi/Devecon/POA/Law/PubChoice; 14 MEL; 16 PubPol/Gender)
 - **Lexicon** of 50–83 key terms (interactive)
-- **AI Study Companion** — NotebookLM-powered (12 of 18 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued)
+- **AI Study Companion** — NotebookLM-powered (12 of 19 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the newest flagship, Social Movements & Protests, not yet in the registry)
 - **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka, Pakistan
 - **Case studies** — real development programs and evaluations
 - **Reflection prompts** — for practitioners to connect to their work

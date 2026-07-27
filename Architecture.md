@@ -200,7 +200,7 @@ BookSummaries/
 
 ## NotebookLM AI Study Companions
 
-**12 of 18 flagships** have AI Study Companion NotebookLM notebooks (Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
+**12 of 19 flagships** have AI Study Companion NotebookLM notebooks (Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the newest flagship, Social Movements & Protests, not yet in the registry). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
 
 ## Deep Dives
 
