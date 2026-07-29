@@ -4,7 +4,15 @@
 
 Interactive reading companions that turn key development texts — books, papers, essays, chapters and reports — into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-**Total: 148 reading companions live** (current count, July 2026).
+**Total: 163 reading companions live** (current count, July 2026).
+
+> **📢 July 28, 2026 expansion — 149 → 163.** Fourteen new full-text-grounded companions from the latest source library:
+> - **Politics & nonviolence** — From Dictatorship to Democracy and The Technique of Nonviolent Action (Gene Sharp); Walking with the Comrades (Arundhati Roy).
+> - **History & society** — Who Owns the Past? (Shaan Kashyap); The Range of the River (Iftekhar Iqbal); The Monster in Your Path (Sharika Thiranagama, caste in Kerala); Fantasy and the Politics of Subversion (Mayurika Chakravorty); First Helpings (Albon & Palmer).
+> - **Science & health** — The Body Electric (Becker & Selden, contested claims framed as argument); the WHO Framework for Health Tech in Low-Resource Settings.
+> - **Teaching & Learning** (new category) — The Science of Learning (Deans for Impact); Understanding Memory and Learning (Evidence Based Education); Cognitive Load Theory in Practice (CESE, NSW); The Science and Application of Positive Psychology (Cheavens & Feldman).
+>
+> Also a full-text upgrade to the **Education for Social Purpose** companion (Azim Premji University), now 25 sections. Shipped in v10.160.0 (#865).
 
 > **📢 July 2026 expansion — 55 → 106.** A batch of 51 new companions was added from a curated source library, spanning:
 > - **Political & canonical theory** — Hind Swaraj, Annihilation of Caste, On Populist Reason, 1984, The Vedic People, India Unshackled, A Brief History of the Present.
@@ -32,7 +40,7 @@ Interactive reading companions that turn key development texts — books, papers
 | Capital in the Twenty-First Century | Thomas Piketty (Harvard/Belknap 2014) | 4 Parts | Development Economics (v10.78.0) |
 | India After Gandhi | Ramachandra Guha (Picador/HarperCollins 2007) | 13 | History & Politics (v10.78.0) |
 
-## Categories Covered (148 total)
+## Categories Covered (163 total)
 
 - **Development economics**: Ray, Banerjee & Duflo (Poor Economics), Acemoglu & Robinson (Why Nations Fail), Sen (Development as Freedom), Piketty (Capital in the Twenty-First Century), History of Economic Thought, Beyond Developmentality (Deb)
 - **History & politics**: Guha (India After Gandhi)
@@ -46,7 +54,7 @@ Interactive reading companions that turn key development texts — books, papers
 
 See [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the BookSummaries Q3 2026 roadmap.
 
-**Total:** 148 books, 500+ chapters, 900+ glossary concepts
+**Total:** 163 books, 500+ chapters, 900+ glossary concepts
 
 ## Features
 

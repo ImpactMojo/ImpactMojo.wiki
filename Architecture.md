@@ -172,11 +172,11 @@ scripts/deck-builder/build.py (spec -> native deck, exactly 100 slides)
 
 ## BookSummaries Architecture
 
-**148 interactive book companions** in `/BookSummaries/`, each a self-contained HTML file with:
+**163 interactive book companions** in `/BookSummaries/`, each a self-contained HTML file with:
 
 ```
 BookSummaries/
-  ├── index.html                                ← landing page (148 books)
+  ├── index.html                                ← landing page (163 books)
   ├── social-protection-companion.html          ← Handbook of Social Protection (24 chapters)
   ├── debraj-companion.html                     ← Development Economics — Debraj Ray (18 chapters)
   ├── dt-companion.html                         ← Design Thinking — Pressman (10 chapters)
@@ -194,7 +194,7 @@ BookSummaries/
 - AI-powered Q&A via Gemini API (`$GEMINI_API_KEY`, query param auth)
 - Interactive data tools (varies by book — e.g., SP Spending Explorer, Targeting Simulator, Basudha farm explorer for *Beyond Developmentality*)
 - Glossary with 8–65 concepts per book
-- 14-item ImpactMojo brand checklist enforced across all 148 (v10.20.0 brand refresh)
+- 14-item ImpactMojo brand checklist enforced across all 163 (v10.20.0 brand refresh)
 
 **No server dependency** — runs entirely in the browser. Gemini API calls are made client-side.
 
