@@ -112,7 +112,7 @@ organization:  [same as professional]
 
 ## MiroFish AI Agent System (Games)
 
-The 16 self-hosted games (12 economics + 3 social impact + 1 digital ethics) in `/Games/` use the MiroFish AI agent system for AI-powered opponents.
+The 18 self-hosted games (12 economics + 1 each climate, ethics, gender, health, education, MEL) in `/Games/` use the MiroFish AI agent system for AI-powered opponents.
 
 ```
 ┌──────────────────────────────────────────────────────────┐

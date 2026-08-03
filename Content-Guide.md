@@ -8,9 +8,9 @@ This page documents how educational content is structured in ImpactMojo, for con
 |------|-------|--------|--------|
 | Flagship Courses | 19 | Multi-module (11–16 modules each) + interactive lexicon | Free |
 | Foundational Courses | 51 | Native HTML slide decks (all live) | Free |
-| Interactive Labs | 36 | HTML/JS workbenches | Free |
+| Interactive Labs | 34 | HTML/JS workbenches | Free |
 | Learning Games | 135 | HTML/JS simulations | Free |
-| BookSummaries | 148 | Interactive HTML companions with AI Q&A | Free |
+| BookSummaries | 163 | Interactive HTML companions with AI Q&A | Free |
 | Deep Dives | 22 | Curated annotated reading lists | Free |
 | Reference Libraries | 6 | ImpactLex, DevDiscourses, FieldCases, PolicyDhara, Dataverse, NudgeKit | Free |
 | Premium Tools | 13 | Separate Netlify sites | Paid tiers |
@@ -110,7 +110,7 @@ Translation contributions are welcome. See [Contributing](Contributing) for guid
 
 Interactive reading companions (books, papers, essays, chapters and reports) that turn key development texts into self-guided learning experiences. Each summary includes chapter-by-chapter navigation, AI-powered Q&A (via Gemini), interactive data tools, and glossary concepts. Files are self-contained HTML in `/BookSummaries/`.
 
-**148 companion pages live**, spanning development economics (Debraj Ray, Banerjee/Duflo Poor Economics — coming, History of Economic Thought, *Beyond Developmentality* — Debal Deb), social protection (Hanna & Olken Handbook), econometrics (Basic Econometrics, Econometrics by Example, Naked Statistics, Damned Lies), data viz (Tufte, Truthful Art, SWD), management/productivity (Atomic Habits, Deep Work, Eat the Frog, 4-Hour Workweek, Ultralearning, Grit, 21 Laws of Leadership, 22 Laws of Marketing, Influence, Pre-suasion, Radical Candor, To Sell Is Human), systems (Thinking in Systems), climate communication (Storytelling Climate Solutions, IPCC Climate Comms), narrative (Info We Trust, RSOE, GoG, TED Talks).
+**163 companion pages live**, spanning development economics (Debraj Ray, Banerjee/Duflo Poor Economics — coming, History of Economic Thought, *Beyond Developmentality* — Debal Deb), social protection (Hanna & Olken Handbook), econometrics (Basic Econometrics, Econometrics by Example, Naked Statistics, Damned Lies), data viz (Tufte, Truthful Art, SWD), management/productivity (Atomic Habits, Deep Work, Eat the Frog, 4-Hour Workweek, Ultralearning, Grit, 21 Laws of Leadership, 22 Laws of Marketing, Influence, Pre-suasion, Radical Candor, To Sell Is Human), systems (Thinking in Systems), climate communication (Storytelling Climate Solutions, IPCC Climate Comms), narrative (Info We Trust, RSOE, GoG, TED Talks).
 
 See the full [Reading Companions](Book-Summaries) wiki page for features and how to suggest new books. See open issue [#272](https://github.com/ImpactMojo/ImpactMojo/issues/272) for the Q3 2026 BookSummaries roadmap.
 
