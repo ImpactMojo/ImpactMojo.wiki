@@ -6,8 +6,8 @@ This page documents how educational content is structured in ImpactMojo, for con
 
 | Type | Count | Format | Access |
 |------|-------|--------|--------|
-| Flagship Courses | 19 | Multi-module (11–16 modules each) + interactive lexicon | Free |
-| Foundational Courses | 51 | Native HTML slide decks (all live) | Free |
+| Flagship Courses | 20 | Multi-module (11–16 modules each) + interactive lexicon | Free |
+| Foundational Courses | 52 | Native HTML slide decks (all live) | Free |
 | Interactive Labs | 34 | HTML/JS workbenches | Free |
 | Learning Games | 135 | HTML/JS simulations | Free |
 | BookSummaries | 163 | Interactive HTML companions with AI Q&A | Free |
@@ -36,7 +36,7 @@ Each flagship course follows a consistent structure:
 
 - **12–16 modules** (12 Media/SEL/Dataviz/DevAI; 13 Gandhi/Devecon/POA/Law/PubChoice; 14 MEL; 16 PubPol/Gender)
 - **Lexicon** of 50–83 key terms (interactive)
-- **AI Study Companion** — NotebookLM-powered (12 of 19 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the newest flagship, Social Movements & Protests, not yet in the registry)
+- **AI Study Companion** — NotebookLM-powered (12 of 20 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the two newest flagships, Social Movements & Protests and Sustainability, ESG & Corporate Responsibility, not yet in the registry)
 - **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka, Pakistan
 - **Case studies** — real development programs and evaluations
 - **Reflection prompts** — for practitioners to connect to their work
@@ -131,8 +131,8 @@ Practitioners and scholars who'd like to curate a Deep Dive can pitch via [/cont
 
 Native HTML slide decks for the foundational courses. **All 101 courses are now self-hosted native decks** (1280×720, ~100 slides each) in `/101-courses/` — the previous Gamma embeds have been fully migrated. Migrated decks are generated from Python specs by `scripts/deck-builder/` (exactly 100 slides each); see [101 Course Decks](101-Course-Decks).
 
-- **51 native decks** (live in repo)
-- **51 native decks**, all live (0 coming-soon)
+- **52 native decks** (live in repo)
+- **52 native decks**, all live (0 coming-soon)
 - **0** Gamma embeds remaining
 - **Access:** `https://www.impactmojo.in/101-courses/{slug}.html` (clean URL `/101-courses/{slug}` also works)
 

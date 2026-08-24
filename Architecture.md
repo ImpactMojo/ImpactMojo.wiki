@@ -165,7 +165,7 @@ scripts/deck-builder/build.py (spec -> native deck, exactly 100 slides)
   └── + 6 original bespoke decks (climate-essentials, mel-basics, ...)
 ```
 
-- **51 native HTML decks** live (1280×720, ~100 slides each) hosted directly in `/101-courses/`; 0 coming soon
+- **52 native HTML decks** live (1280×720, ~100 slides each) hosted directly in `/101-courses/`; 0 coming soon
 - **0 Gamma embeds** remaining
 - **Access:** `https://www.impactmojo.in/101-courses/{slug}.html` (clean URL `/101-courses/{slug}` rewrites via `netlify.toml`)
 - `scripts/gamma-sync.js` / `$GAMMA_API_KEY` retained only as legacy tooling
@@ -200,7 +200,7 @@ BookSummaries/
 
 ## NotebookLM AI Study Companions
 
-**12 of 19 flagships** have AI Study Companion NotebookLM notebooks (Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the newest flagship, Social Movements & Protests, not yet in the registry). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
+**12 of 20 flagships** have AI Study Companion NotebookLM notebooks (Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the two newest flagships, Social Movements & Protests and Sustainability, ESG & Corporate Responsibility, not yet in the registry). Registry in `data/notebooklm-registry.json`. Managed via `notebooklm-py` and `scripts/notebooklm-manage.py`.
 
 ## Deep Dives
 
