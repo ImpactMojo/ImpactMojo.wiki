@@ -5,6 +5,32 @@ _Mirrored automatically from [docs/changelog.md](https://github.com/ImpactMojo/I
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.269.0 — August 26, 2026 (The NFHS explorer in the Dataverse now covers states too)
+
+### Changed
+
+- **The NFHS-5 vs NFHS-6 explorer in the Dataverse has grown a state layer**, and our entry had not caught up. It now carries 101 indicators for states and UTs alongside the 93 district ones, and a second author. The entry is renamed to *NFHS State & District Explorer*, credited to Nand Lal Mishra and Swati Sneha, and still says plainly that it is an independent project rather than an official IIPS or MoHFW release, and that NFHS-6 district results are still being released.
+
+## v10.268.0 — August 26, 2026 (Rewriting the two new posts, and a button nobody could read)
+
+### Fixed
+
+- **The newsletter button on both new posts was unreadable** (#1033). Assembling the pages from an existing post's shell dropped the `</div>` that closes `.article-content`, so the share and newsletter blocks ended up inside the article body and inherited its `.article-content a { color: var(--accent-color); text-decoration: underline }` rule — blue link text on the blue gradient, underlined. Both posts now close the div, and the button matches every other post.
+
+### Changed
+
+- **Both posts rewritten.** The first drafts read as machine-written: a bolded lead-in on almost every paragraph, aphoristic fragment closers, "it is not X, it is Y" constructions, and rhetorical imperatives. They are now ordinary prose, and the titles are plainer — *The judgment you cited may have been overruled* and *What India's unemployment rate hides about who works*. No figure, source or argument changed; the diagrams are the same.
+
+## v10.267.0 — August 26, 2026 (Duplicate ids in the search index)
+
+### Fixed
+
+- Three ids in `data/search-index.json` were each carrying two different pages (#1031). `BLOG037` predated today; `BLOG038` and `BLOG039` were introduced yesterday by the same mistake that produced the first — the next id was taken from the id of the *last* blog entry in the array rather than the maximum over the file, and the array is not sorted by id, so the last blog entry read `BLOG037` while the highest in the file was `BLOG061`. A fourth collision (`nfhs-district-explorer`, used by both the in-house explorer and the independent NFHS-5-vs-6 project) is fixed too.
+
+### Added
+
+- `scripts/check-search-coverage.py` now fails on any repeated `id`. Coverage is compared by url, so id collisions were invisible to every guard we had, and nothing else in the repo reads the id field at all — search kept working throughout, which is why nobody noticed. Urls are deliberately not checked for uniqueness: many entries point at the same page under different fragments (every judgment at the docket, every dataverse resource at `dataverse.html`), so a url check would fail on correct data. Proved by re-introducing the exact `BLOG038` collision and confirming the guard caught it.
+
 ## v10.266.0 — August 26, 2026 (Two posts: the law that moved, and the column nobody prints)
 
 ### For Learners
