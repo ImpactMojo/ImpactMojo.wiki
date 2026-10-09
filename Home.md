@@ -9,7 +9,7 @@ Welcome to the ImpactMojo documentation wiki — the central knowledge base for 
 | [Architecture](Architecture) | System design, JWT auth flow, deck-builder pipeline, tech stack |
 | [Content Guide](Content-Guide) | Courses, labs, games, BookSummaries, 101 Decks |
 | [Book Summaries](Book-Summaries) | Interactive book companions with AI Q&A |
-| [101 Course Decks](101-Course-Decks) | Native interactive slide decks for the 79 foundational courses |
+| [101 Course Decks](101-Course-Decks) | Native interactive slide decks for the 80 foundational courses |
 | [Premium & Business Models](Premium-and-Business-Models) | Tiers, workshops, coaching, dojos |
 | [Deployment Guide](Deployment-Guide) | Netlify setup, Supabase config, environment variables |
 | [Contributing](Contributing) | How to contribute code, content, and translations |
