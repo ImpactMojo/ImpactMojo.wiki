@@ -36,7 +36,7 @@ Each flagship course follows a consistent structure:
 
 - **12–16 modules** (12 Media/SEL/Dataviz/DevAI; 13 Gandhi/Devecon/POA/Law/PubChoice; 14 MEL; 16 PubPol/Gender)
 - **Lexicon** of 50–83 key terms (interactive)
-- **AI Study Companion** — NotebookLM-powered (12 of 20 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, and Public Choice queued; the two newest flagships, Social Movements & Protests and Sustainability, ESG & Corporate Responsibility, not yet in the registry)
+- **AI Study Companion** — NotebookLM-powered (12 of 22 flagships; Nothing About Us, Causal, Intervention, Livelihoods, NVC & RJ, Public Choice, Social Movements & Protests, Sustainability, ESG & Corporate Responsibility, Gender-Sensitive MEL and Social Protection still to be made)
 - **South Asian context** — examples from India, Bangladesh, Nepal, Sri Lanka, Pakistan
 - **Case studies** — real development programs and evaluations
 - **Reflection prompts** — for practitioners to connect to their work
