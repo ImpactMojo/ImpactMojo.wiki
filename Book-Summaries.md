@@ -4,7 +4,7 @@
 
 Interactive reading companions that turn key development texts — books, papers, essays, chapters and reports — into self-guided learning experiences. Each summary is a self-contained HTML page in `/BookSummaries/` with chapter navigation, AI-powered Q&A, interactive tools, and glossary concepts.
 
-**Total: 184 reading companions live** (current count, July 2026).
+**Total: 185 reading companions live** (current count, July 2026).
 
 > **📢 July 28, 2026 expansion — 149 → 163.** Fourteen new full-text-grounded companions from the latest source library:
 > - **Politics & nonviolence** — From Dictatorship to Democracy and The Technique of Nonviolent Action (Gene Sharp); Walking with the Comrades (Arundhati Roy).
