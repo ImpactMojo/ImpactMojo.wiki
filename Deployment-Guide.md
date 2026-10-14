@@ -4,11 +4,12 @@
 
 ### Netlify Setup
 
-The main site deploys automatically from the `main` branch on GitHub.
+Every merge to `main` builds on Netlify, but since 13 October 2026 a build does not go live on its own. Auto-publishing is locked to save Netlify credits, and the "Publish locked sites" workflow in the Democracy-by-Design repository publishes the newest build at 07:47 and 19:47 IST. To publish at once, run that workflow by hand with the site `impactmojo`.
 
-- **Build command:** None (static site)
+- **Build command:** `bash scripts/stamp-version.sh` (stamps the service worker version; there is no site build)
 - **Publish directory:** `.` (root)
 - **Custom domain:** `www.impactmojo.in`
+- **Related sites:** Development Discourses and PolicyDhara are GitHub Pages sites at `devdiscourses.impactmojo.in` and `policydhara.impactmojo.in`. The old `/devdiscourses` and `/policydhara` paths on the main site redirect there.
 
 ### Clean URL Routing
 
