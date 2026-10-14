@@ -6,7 +6,7 @@ ImpactMojo is a static HTML/CSS/JS site with no build step, backed by Supabase f
 
 ### How it works today (October 2026)
 
-- **Pro Studio tools live on the main site**, under `/premium-tools/` (Field Notes, VaniScribe, ToR Builder, Qual Insights Lab and the rest). Anyone can open and use them. Exporting is the paid step, and it is checked in the browser by `js/premium.js`. The separate Pro Studio workshop site works the same way.
+- **Pro Studio tools live on the main site**, under `/premium-tools/` (Field Notes, VaniScribe, ToR Builder, Qual Insights Lab and the rest). Membership is checked in the browser by `js/premium.js`. On the separate Pro Studio workshop site anyone can use the tools and exporting is the paid step, checked the same way.
 - **Paid Practice Pack modules** are not in the page. A Netlify function, `/api/pack-content`, checks the reader's account and then serves them.
 - **Netlify functions** handle orders and product delivery, subscriptions, the paid Practice Pack modules, live translation and a few other jobs (about 20 in `netlify/functions/`). Their keys are Netlify environment variables, set for production only.
 - **Translation** in five languages uses saved translations for the menus and the flagship course pages, and Sarvam for everything else the first time a reader asks, cached once per phrase.
