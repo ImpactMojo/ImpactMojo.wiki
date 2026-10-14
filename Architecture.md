@@ -2,7 +2,17 @@
 
 ## Overview
 
-ImpactMojo is a static HTML/CSS/JS site with no build step, backed by Supabase for authentication and Netlify for hosting. Premium tools are deployed as separate Netlify sites, each protected by a JWT auth-gate.
+ImpactMojo is a static HTML/CSS/JS site with no build step, backed by Supabase for accounts and data and Netlify for hosting.
+
+### How it works today (October 2026)
+
+- **Pro Studio tools live on the main site**, under `/premium-tools/` (Field Notes, VaniScribe, ToR Builder, Qual Insights Lab and the rest). Anyone can open and use them. Exporting is the paid step, and it is checked in the browser by `js/premium.js`. The separate Pro Studio workshop site works the same way.
+- **Paid Practice Pack modules** are not in the page. A Netlify function, `/api/pack-content`, checks the reader's account and then serves them.
+- **Netlify functions** handle orders and product delivery, subscriptions, the paid Practice Pack modules, live translation and a few other jobs (about 20 in `netlify/functions/`). Their keys are Netlify environment variables, set for production only.
+- **Translation** in five languages uses saved translations for the menus and the flagship course pages, and Sarvam for everything else the first time a reader asks, cached once per phrase.
+- **Development Discourses and PolicyDhara** are separate GitHub Pages sites at `devdiscourses.impactmojo.in` and `policydhara.impactmojo.in`.
+
+The diagram and sections below describe the original design for separately hosted premium tools behind a signed token. The `mint-resource-token` function still exists, but the tools listed above no longer depend on it.
 
 ## System Diagram
 
@@ -82,7 +92,7 @@ Each premium tool (VaniScribe, Qual Lab, etc.) was built independently. Hosting 
 ## Environment Variables
 
 ### Main site (impactmojo.in)
-No server-side env vars needed — Supabase credentials are in `js/auth.js` (public anon key only).
+The browser uses only the public Supabase key, from `js/config.js`. The Netlify functions read their keys from Netlify environment variables, scoped to production.
 
 ### Supabase Edge Function (mint-resource-token)
 | Variable | Description |
