@@ -74,7 +74,7 @@ Currently using manual UPI payments (keeps 100% for platform development). Razor
 
 ## Pricing Philosophy
 
-- **Free tier is genuinely useful** — not a teaser. All 101 courses (22 flagship + 84 foundational), 135 games, 36 labs, 192 BookSummaries, 29 Deep Dives, 84 handouts, 6 reference libraries are free.
+- **Free tier is genuinely useful** — not a teaser. All 101 courses (22 flagship + 84 foundational), 135 games, 37 labs, 192 BookSummaries, 29 Deep Dives, 84 handouts, 6 reference libraries are free.
 - **Sliding scale** for coaching and workshops — no one turned away for inability to pay.
 - **Annual discounts** — 2 months free on yearly plans.
 - **Cohort pricing** for workshops — flat rate per team, not per person.
