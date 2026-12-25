@@ -5,6 +5,13 @@ _Mirrored automatically from [docs/changelog.md](https://github.com/ImpactMojo/I
 
 What's new on ImpactMojo. For the full technical changelog, see [CHANGELOG.md](https://github.com/ImpactMojo/ImpactMojo/blob/main/CHANGELOG.md) in the repository.
 
+## v10.444.0 - December 25, 2026 (One top bar across the family of sites)
+
+### Changed
+
+- **The ImpactMojo top bar on six more sites**: Climate Emissions, Development Indicators, SDG Progress, How India Lives, Adani and Ambani, and PolicyDhara. Learn, Tools, Data, Read, search and the settings for theme and reading font are in the same place on each. Every site keeps its own menu below the bar.
+- **Climate Emissions, Development Indicators and SDG Progress redesigned** to match ImpactLex, Dev Case Studies and Development Discourses. Maps, tiles and grouped shapes replace the long bar charts. Every chart still has its data table and downloads.
+
 ## v10.443.0 - December 25, 2026 (All the blog covers in one style)
 
 ### Changed
